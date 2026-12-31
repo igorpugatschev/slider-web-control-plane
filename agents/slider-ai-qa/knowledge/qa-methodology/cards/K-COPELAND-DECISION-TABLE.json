@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "knowledge_id": "K-COPELAND-DECISION-TABLE",
+  "title_ru": "Сокращать бизнес-комбинации таблицей решений",
+  "statement_ru": "Свести условия и действия в компактные правила и удалить только те комбинации, для которых несущественность условия доказана.",
+  "source_refs": [
+    {
+      "source_id": "SRC-COPELAND",
+      "locator": "локальный PDF, страницы PDF 35–39, глава о decision table testing"
+    }
+  ],
+  "risk_tags": [
+    "decision-rules"
+  ],
+  "technique_ids": [
+    "decision-table"
+  ],
+  "coverage_criteria": [
+    "each-significant-decision-rule"
+  ],
+  "applicability": [
+    "Несколько условий совместно определяют одно из разных действий."
+  ],
+  "rejection_conditions": [
+    "Поведение определяется последовательностью событий, а не комбинацией условий."
+  ],
+  "limitations": [
+    "Ошибочная отметка don't care может скрыть отдельное правило."
+  ],
+  "conflict_ids": [],
+  "freshness": {
+    "status": "current",
+    "normative": true,
+    "reviewed_at": "2026-07-30"
+  },
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "slider_example_ids": [
+    "EX-DECISION-SHAPE-STYLES"
+  ]
+}

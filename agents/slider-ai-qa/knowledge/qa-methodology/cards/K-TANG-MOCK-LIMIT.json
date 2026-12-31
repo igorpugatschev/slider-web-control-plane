@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "knowledge_id": "K-TANG-MOCK-LIMIT",
+  "title_ru": "Не подменять runtime product proof мокированным ответом",
+  "statement_ru": "Mock подходит для локальной ошибки, но реальный API, persistence и hydration подтверждаются отдельным интеграционным или E2E evidence.",
+  "source_refs": [
+    {
+      "source_id": "SRC-TANG-FRONTEND-2025",
+      "locator": "локальный PDF, страницы PDF 54–58, раздел о mocks и test doubles"
+    }
+  ],
+  "risk_tags": [
+    "oracle-metamorphic"
+  ],
+  "technique_ids": [
+    "scenario-testing"
+  ],
+  "coverage_criteria": [
+    "vertical-user-flow"
+  ],
+  "applicability": [
+    "Нужно доказать пользовательский workflow на deployed приложении."
+  ],
+  "rejection_conditions": [
+    "Проверяется чистая локальная обработка редкой ошибки."
+  ],
+  "limitations": [
+    "Реальный runtime может быть дороже и требовать bounded preflight."
+  ],
+  "conflict_ids": [],
+  "freshness": {
+    "status": "current",
+    "normative": true,
+    "reviewed_at": "2026-07-30"
+  },
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "slider_example_ids": [
+    "EX-METAMORPHIC-SCALE"
+  ]
+}

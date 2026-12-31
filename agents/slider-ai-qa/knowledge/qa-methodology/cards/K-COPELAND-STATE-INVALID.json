@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "knowledge_id": "K-COPELAND-STATE-INVALID",
+  "title_ru": "Добавлять запрещённые state/event пары высокого риска",
+  "statement_ru": "Помимо разрешённых переходов проверить события, недопустимые в текущем состоянии, и отсутствие нежелательного изменения.",
+  "source_refs": [
+    {
+      "source_id": "SRC-COPELAND",
+      "locator": "локальный PDF, страницы PDF 70–77, глава о state transition testing"
+    }
+  ],
+  "risk_tags": [
+    "lifecycle"
+  ],
+  "technique_ids": [
+    "state-transition-testing"
+  ],
+  "coverage_criteria": [
+    "invalid-transition-coverage"
+  ],
+  "applicability": [
+    "Есть явные состояния и события, допустимость которых различается."
+  ],
+  "rejection_conditions": [
+    "Система не хранит состояние между действиями."
+  ],
+  "limitations": [
+    "Не требуется исчерпывать все пути в циклической модели."
+  ],
+  "conflict_ids": [],
+  "freshness": {
+    "status": "current",
+    "normative": true,
+    "reviewed_at": "2026-07-30"
+  },
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "slider_example_ids": [
+    "EX-LIFECYCLE-TEMPLATE-INSTRUCTION"
+  ]
+}

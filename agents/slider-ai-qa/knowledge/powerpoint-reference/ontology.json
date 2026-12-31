@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "language": "ru",
+  "scope": "Reference-модель PowerPoint и PPTX; не утверждает parity Slider AI.",
+  "entities": [
+    {"entity_id": "presentation", "description_ru": "Контейнер слайдов и presentation-level свойств.", "source_ids": ["SRC-MS-POWERPOINT-JS", "SRC-ECMA-376"]},
+    {"entity_id": "template", "description_ru": "Повторно используемая основа для создания новой презентации с оформлением и структурой.", "source_ids": ["SRC-MS-SUPPORT"]},
+    {"entity_id": "theme", "description_ru": "Набор theme colors, fonts и format scheme, участвующий в разрешении оформления.", "source_ids": ["SRC-ECMA-376", "SRC-MS-SUPPORT"]},
+    {"entity_id": "slide-master", "description_ru": "Master-level источник общих свойств и набора layouts.", "source_ids": ["SRC-MS-POWERPOINT-JS", "SRC-ECMA-376"]},
+    {"entity_id": "slide-layout", "description_ru": "Layout связывает slide с master и задаёт организованное размещение placeholder-ов.", "source_ids": ["SRC-MS-POWERPOINT-JS", "SRC-ECMA-376"]},
+    {"entity_id": "slide", "description_ru": "Страница презентации, содержащая shapes и ссылку на layout.", "source_ids": ["SRC-MS-POWERPOINT-JS", "SRC-ECMA-376"]},
+    {"entity_id": "placeholder", "description_ru": "Специализированный shape с типом и наследуемой ролью для содержимого.", "source_ids": ["SRC-MS-SUPPORT", "SRC-ECMA-376"]},
+    {"entity_id": "shape", "description_ru": "Canvas-элемент: auto shape, text box, line, picture, table, chart, group или media-представление.", "source_ids": ["SRC-MS-POWERPOINT-JS", "SRC-ECMA-376"]},
+    {"entity_id": "text", "description_ru": "Текстовый контент и форматирование внутри text-bearing shape.", "source_ids": ["SRC-MS-POWERPOINT-JS", "SRC-MS-POWERPOINT-VBA"]},
+    {"entity_id": "picture", "description_ru": "Изображение с geometry и crop/fit-related representation.", "source_ids": ["SRC-MS-SUPPORT", "SRC-ECMA-376"]},
+    {"entity_id": "line-connector", "description_ru": "Линия или connector с концами, outline и возможной привязкой к shapes.", "source_ids": ["SRC-MS-POWERPOINT-VBA", "SRC-ECMA-376"]},
+    {"entity_id": "group", "description_ru": "Shape-контейнер, объединяющий дочерние shapes и преобразования.", "source_ids": ["SRC-MS-POWERPOINT-VBA", "SRC-ECMA-376"]},
+    {"entity_id": "table", "description_ru": "Табличная сетка cells внутри graphic frame.", "source_ids": ["SRC-MS-POWERPOINT-JS", "SRC-ECMA-376"]},
+    {"entity_id": "chart", "description_ru": "Chart graphic frame, связанный с chart parts и данными.", "source_ids": ["SRC-MS-POWERPOINT-VBA", "SRC-ECMA-376"]},
+    {"entity_id": "media", "description_ru": "Аудио/видео и связанные package relationships или внешние ссылки.", "source_ids": ["SRC-MS-PPT", "SRC-ECMA-376"]},
+    {"entity_id": "animation-transition-action", "description_ru": "Timing, slide transition и интерактивное действие, привязанное к slide/shape.", "source_ids": ["SRC-MS-PPT", "SRC-MS-POWERPOINT-VBA"]}
+  ],
+  "relations": [
+    {"relation_id": "presentation-contains-slides", "description_ru": "Presentation содержит упорядоченную коллекцию slides.", "source_ids": ["SRC-MS-POWERPOINT-JS", "SRC-ECMA-376"]},
+    {"relation_id": "template-instantiates-presentation", "description_ru": "Template используется как исходная основа новой presentation, а не как та же пользовательская сущность.", "source_ids": ["SRC-MS-SUPPORT"]},
+    {"relation_id": "master-owns-layouts", "description_ru": "Slide master предоставляет layouts и master-level оформление.", "source_ids": ["SRC-MS-POWERPOINT-JS", "SRC-ECMA-376"]},
+    {"relation_id": "slide-uses-layout", "description_ru": "Slide ссылается на slide layout, который связан с master.", "source_ids": ["SRC-MS-POWERPOINT-JS", "SRC-ECMA-376"]},
+    {"relation_id": "placeholder-inherits", "description_ru": "Placeholder может получать свойства по цепочке slide → layout → master, если нет локального override.", "source_ids": ["SRC-ECMA-376", "SRC-MS-SUPPORT"]},
+    {"relation_id": "group-contains-shapes", "description_ru": "Group содержит дочерние shapes с nested transform semantics.", "source_ids": ["SRC-ECMA-376", "SRC-MS-POWERPOINT-VBA"]},
+    {"relation_id": "shape-participates-z-order", "description_ru": "Shapes внутри одного контейнера имеют порядок наложения.", "source_ids": ["SRC-MS-POWERPOINT-VBA", "SRC-ECMA-376"]},
+    {"relation_id": "pptx-part-relationships", "description_ru": "PresentationML parts связываются package relationships с layouts, masters, themes, media и charts.", "source_ids": ["SRC-ECMA-376", "SRC-OPENXML-SDK"]}
+  ],
+  "operations": [
+    {"operation_id": "create-insert", "description_ru": "Создать presentation/slide/shape или вставить содержимое.", "source_ids": ["SRC-MS-POWERPOINT-JS", "SRC-MS-POWERPOINT-VBA"]},
+    {"operation_id": "select-edit", "description_ru": "Выбрать entity и изменить поддерживаемые content/style свойства.", "source_ids": ["SRC-MS-SUPPORT", "SRC-MS-POWERPOINT-JS"]},
+    {"operation_id": "move-resize-rotate", "description_ru": "Изменить geometry и orientation shape.", "source_ids": ["SRC-MS-POWERPOINT-VBA", "SRC-ECMA-376"]},
+    {"operation_id": "group-layer-copy-delete", "description_ru": "Группировать, менять z-order, копировать или удалять shapes.", "source_ids": ["SRC-MS-POWERPOINT-VBA", "SRC-MS-SUPPORT"]},
+    {"operation_id": "save-reopen", "description_ru": "Сохранить package и повторно открыть для проверки persisted model.", "source_ids": ["SRC-MS-POWERPOINT-VBA", "SRC-ECMA-376"]},
+    {"operation_id": "export-roundtrip", "description_ru": "Сохранить/экспортировать PPTX и проверить повторную редактируемость и деградации.", "source_ids": ["SRC-ECMA-376", "SRC-PPT-EVAL"]}
+  ],
+  "states": [
+    {"state_id": "absent-present-deleted", "description_ru": "Lifecycle существования entity.", "source_ids": ["SRC-MS-POWERPOINT-JS", "SRC-MS-POWERPOINT-VBA"]},
+    {"state_id": "unselected-selected-editing", "description_ru": "Interaction state выбора и редактирования.", "source_ids": ["SRC-MS-SUPPORT", "SRC-PPT-EVAL"]},
+    {"state_id": "inherited-overridden", "description_ru": "Свойство разрешается по inheritance chain либо заменяется локальным override.", "source_ids": ["SRC-ECMA-376", "SRC-MS-SUPPORT"]},
+    {"state_id": "ungrouped-grouped", "description_ru": "Shape находится вне group либо в group hierarchy.", "source_ids": ["SRC-MS-POWERPOINT-VBA", "SRC-ECMA-376"]},
+    {"state_id": "dirty-saved-reloaded", "description_ru": "Изменение ещё не сохранено, записано или восстановлено после reopen.", "source_ids": ["SRC-MS-POWERPOINT-VBA", "SRC-ECMA-376"]},
+    {"state_id": "rendering-rendered-degraded", "description_ru": "Render ещё выполняется, завершён или отличается от PowerPoint ground truth.", "source_ids": ["SRC-PPTX-RENDERER", "SRC-SLIDESGEN-BENCH"]}
+  ],
+  "comparison_axes": [
+    {"axis_id": "identity", "description_ru": "Новая сущность, in-place conversion, copy или shared reference.", "source_ids": ["SRC-MS-SUPPORT", "SRC-ECMA-376"]},
+    {"axis_id": "inheritance", "description_ru": "Master/layout/theme/placeholder chain и local override.", "source_ids": ["SRC-ECMA-376", "SRC-MS-SUPPORT"]},
+    {"axis_id": "visible-fidelity", "description_ru": "Геометрия, стиль, текст, порядок слоёв и media representation относительно PowerPoint ground truth.", "source_ids": ["SRC-PPT-EVAL", "SRC-SLIDESGEN-BENCH"]},
+    {"axis_id": "structural-editability", "description_ru": "Сохранение редактируемых entities/relationships отдельно от pixel similarity.", "source_ids": ["SRC-ECMA-376", "SRC-SLIDESGEN-BENCH"]},
+    {"axis_id": "persistence-roundtrip", "description_ru": "Состояние после save/reopen и инвентаризация потерь при повторном PPTX round-trip.", "source_ids": ["SRC-ECMA-376", "SRC-DECKBENCH"]},
+    {"axis_id": "platform-version", "description_ru": "Windows/macOS/web и API requirement-set различия фиксируются отдельно.", "source_ids": ["SRC-MS-POWERPOINT-JS", "SRC-MS-SUPPORT"]}
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "applicability": [
+    "API mutation влияет на пользовательский ресурс."
+  ],
+  "conflict_ids": [],
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "coverage_criteria": [
+    "auth-ownership-negative-side-effect"
+  ],
+  "example_ids": [],
+  "freshness": {
+    "normative": true,
+    "reviewed_at": "2026-07-30",
+    "status": "current"
+  },
+  "knowledge_id": "K-JAIN-API-CONTRACT-BUSINESS",
+  "limitations": [
+    "Schema не доказывает корректность бизнес-значений."
+  ],
+  "rejection_conditions": [
+    "Endpoint является stateless health-check без бизнес-состояния."
+  ],
+  "risk_tags": [
+    "api-negative-contract"
+  ],
+  "schema_version": 1,
+  "source_refs": [
+    {
+      "locator": "локальный PDF, страницы PDF 99–102, разделы о schema и API validation",
+      "source_id": "SRC-JAIN-API-2022"
+    }
+  ],
+  "statement_ru": "Успешный status и schema дополняются проверкой значимых полей, ownership, изменения состояния и отсутствия лишних изменений.",
+  "technique_ids": [
+    "api-contract-testing"
+  ],
+  "title_ru": "Проверять schema вместе с бизнес-значениями и side effect"
+}

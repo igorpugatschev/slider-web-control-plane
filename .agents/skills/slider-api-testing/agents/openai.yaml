@@ -1,0 +1,5 @@
+interface:
+  display_name: "Slider API Testing"
+  short_description: "pytest/HTTPX/Pydantic/Allure API automation for Slider AI"
+policy:
+  allow_implicit_invocation: false

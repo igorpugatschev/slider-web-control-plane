@@ -1,0 +1,5 @@
+interface:
+  display_name: "Slider UI Testing"
+  short_description: "pytest-playwright UI automation for Slider AI"
+policy:
+  allow_implicit_invocation: true

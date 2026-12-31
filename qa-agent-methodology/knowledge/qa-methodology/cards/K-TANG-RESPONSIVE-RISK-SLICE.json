@@ -1,0 +1,41 @@
+{
+  "applicability": [
+    "Поведение зависит от viewport, browser или input mode."
+  ],
+  "conflict_ids": [],
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "coverage_criteria": [
+    "selected-t-way-coverage"
+  ],
+  "example_ids": [],
+  "freshness": {
+    "normative": true,
+    "reviewed_at": "2026-07-30",
+    "status": "current"
+  },
+  "knowledge_id": "K-TANG-RESPONSIVE-RISK-SLICE",
+  "limitations": [
+    "Risk slice не гарантирует полную кросс-браузерную совместимость."
+  ],
+  "rejection_conditions": [
+    "Функция не использует layout и одинакова во всех поддерживаемых средах."
+  ],
+  "risk_tags": [
+    "canvas-geometry"
+  ],
+  "schema_version": 1,
+  "source_refs": [
+    {
+      "locator": "локальный PDF, страницы PDF 181 и 191–205, разделы о viewport и responsive testing",
+      "source_id": "SRC-TANG-FRONTEND-2025"
+    }
+  ],
+  "statement_ru": "Матрица окружений должна включать базовый профиль и отдельные slices, способные изменить layout или interaction.",
+  "technique_ids": [
+    "combinatorial-testing"
+  ],
+  "title_ru": "Выбирать browser и viewport по риску, а не полным произведением"
+}

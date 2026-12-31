@@ -1,0 +1,5 @@
+interface:
+  display_name: "Slider Evidence-driven Bug Hunt"
+  short_description: "Проверка достижимых bug-гипотез на olddev"
+policy:
+  allow_implicit_invocation: false

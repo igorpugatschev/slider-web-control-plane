@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "knowledge_id": "K-TANG-VISUAL-STABLE-PROPERTIES",
+  "title_ru": "Сравнивать только стабильные визуальные свойства",
+  "statement_ru": "Visual oracle должен проверять продуктово значимую геометрию или стиль, исключая нестабильные декоративные детали.",
+  "source_refs": [
+    {
+      "source_id": "SRC-TANG-FRONTEND-2025",
+      "locator": "локальный PDF, страницы PDF 20–26, раздел о visual testing"
+    }
+  ],
+  "risk_tags": [
+    "canvas-geometry"
+  ],
+  "technique_ids": [
+    "scenario-testing"
+  ],
+  "coverage_criteria": [
+    "geometry-boundary-overlap"
+  ],
+  "applicability": [
+    "Есть подтверждённое требование к размеру, положению, overlap или стилю."
+  ],
+  "rejection_conditions": [
+    "Нет design/source oracle для визуального отличия."
+  ],
+  "limitations": [
+    "Screenshot сам по себе не объясняет функциональную причину расхождения."
+  ],
+  "conflict_ids": [],
+  "freshness": {
+    "status": "current",
+    "normative": true,
+    "reviewed_at": "2026-07-30"
+  },
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "slider_example_ids": [
+    "EX-CANVAS-GEOMETRY-FILL"
+  ]
+}

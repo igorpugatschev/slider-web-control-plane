@@ -1,0 +1,41 @@
+{
+  "applicability": [
+    "Риск проявляется только при совместной работе UI, API и состояния."
+  ],
+  "conflict_ids": [],
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "coverage_criteria": [
+    "vertical-user-flow"
+  ],
+  "example_ids": [],
+  "freshness": {
+    "normative": true,
+    "reviewed_at": "2026-07-30",
+    "status": "current"
+  },
+  "knowledge_id": "K-COPELAND-USE-CASE-VERTICAL",
+  "limitations": [
+    "Вертикальный happy path не покрывает ошибочные и отменённые ветви."
+  ],
+  "rejection_conditions": [
+    "Достаточен локальный детерминированный unit-контракт."
+  ],
+  "risk_tags": [
+    "persistence"
+  ],
+  "schema_version": 1,
+  "source_refs": [
+    {
+      "locator": "локальный PDF, страницы PDF 97–102, глава о use case testing",
+      "source_id": "SRC-COPELAND"
+    }
+  ],
+  "statement_ru": "Сценарий должен пройти от пользовательской цели через действие до наблюдаемого результата и значимого postcondition.",
+  "technique_ids": [
+    "scenario-testing"
+  ],
+  "title_ru": "Проверять полный пользовательский use case вертикально"
+}

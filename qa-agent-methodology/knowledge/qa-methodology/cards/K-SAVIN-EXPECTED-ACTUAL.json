@@ -1,0 +1,41 @@
+{
+  "applicability": [
+    "Нужно вынести продуктовый verdict по пользовательскому поведению."
+  ],
+  "conflict_ids": [],
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "coverage_criteria": [
+    "vertical-user-flow"
+  ],
+  "example_ids": [],
+  "freshness": {
+    "normative": true,
+    "reviewed_at": "2026-07-30",
+    "status": "current"
+  },
+  "knowledge_id": "K-SAVIN-EXPECTED-ACTUAL",
+  "limitations": [
+    "Формат отчёта не доказывает правильность самого oracle."
+  ],
+  "rejection_conditions": [
+    "Нет независимого источника ожидания."
+  ],
+  "risk_tags": [
+    "oracle-metamorphic"
+  ],
+  "schema_version": 1,
+  "source_refs": [
+    {
+      "locator": "локальный PDF, страницы PDF 19–22, разделы о структуре теста и результата",
+      "source_id": "SRC-SAVIN"
+    }
+  ],
+  "statement_ru": "Тест-кейс и bug report явно показывают внешний источник ожидания и отдельно наблюдаемый симптом.",
+  "technique_ids": [
+    "scenario-testing"
+  ],
+  "title_ru": "Разделять ожидаемый и фактический результат"
+}

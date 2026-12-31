@@ -1,0 +1,41 @@
+{
+  "applicability": [
+    "Результат зависит от сочетания двух или более условий."
+  ],
+  "conflict_ids": [],
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "coverage_criteria": [
+    "each-significant-decision-rule"
+  ],
+  "example_ids": [],
+  "freshness": {
+    "normative": true,
+    "reviewed_at": "2026-07-30",
+    "status": "current"
+  },
+  "knowledge_id": "K-KULIKOV-DECISION-RULES",
+  "limitations": [
+    "Таблица не доказывает переходы между состояниями во времени."
+  ],
+  "rejection_conditions": [
+    "Условия независимы и не меняют итог совместно."
+  ],
+  "risk_tags": [
+    "decision-rules"
+  ],
+  "schema_version": 1,
+  "source_refs": [
+    {
+      "locator": "локальный PDF, страницы PDF 100–106, раздел о таблицах решений",
+      "source_id": "SRC-KULIKOV-327"
+    }
+  ],
+  "statement_ru": "Для зависимых условий составить правила и выполнить по одному сценарию на каждый различающийся результат.",
+  "technique_ids": [
+    "decision-table"
+  ],
+  "title_ru": "Разделять комбинации условий по правилам решения"
+}

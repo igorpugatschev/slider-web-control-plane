@@ -1,0 +1,41 @@
+{
+  "applicability": [
+    "Выбирается или ревьюится кандидат unit-теста в тестовом framework."
+  ],
+  "conflict_ids": [],
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "coverage_criteria": [
+    "four-quality-attributes"
+  ],
+  "example_ids": [],
+  "freshness": {
+    "normative": true,
+    "reviewed_at": "2026-08-07",
+    "status": "current"
+  },
+  "knowledge_id": "K-KHORIKOV-QUALITY-ATTRIBUTES",
+  "limitations": [
+    "Критерии требуют инженерной оценки и не сводятся к одному числовому score."
+  ],
+  "rejection_conditions": [
+    "Проверка относится к runtime-интеграции и не может быть быстрой изолированной проверкой."
+  ],
+  "risk_tags": [
+    "unit-test-value"
+  ],
+  "schema_version": 1,
+  "source_refs": [
+    {
+      "locator": "локальный PDF, страницы PDF 91–108, глава 4",
+      "source_id": "SRC-KHORIKOV-UNIT-TESTING"
+    }
+  ],
+  "statement_ru": "Оставлять unit-тест, только если он сочетает защиту от значимых регрессий, устойчивость к рефакторингу, быструю обратную связь и приемлемую стоимость сопровождения; нулевой результат по одному атрибуту обесценивает тест.",
+  "technique_ids": [
+    "behavior-based-unit-testing"
+  ],
+  "title_ru": "Оценивать ценность каждого unit-теста по четырём атрибутам"
+}

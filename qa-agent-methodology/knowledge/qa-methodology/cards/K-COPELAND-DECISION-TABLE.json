@@ -1,0 +1,41 @@
+{
+  "applicability": [
+    "Несколько условий совместно определяют одно из разных действий."
+  ],
+  "conflict_ids": [],
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "coverage_criteria": [
+    "each-significant-decision-rule"
+  ],
+  "example_ids": [],
+  "freshness": {
+    "normative": true,
+    "reviewed_at": "2026-07-30",
+    "status": "current"
+  },
+  "knowledge_id": "K-COPELAND-DECISION-TABLE",
+  "limitations": [
+    "Ошибочная отметка don't care может скрыть отдельное правило."
+  ],
+  "rejection_conditions": [
+    "Поведение определяется последовательностью событий, а не комбинацией условий."
+  ],
+  "risk_tags": [
+    "decision-rules"
+  ],
+  "schema_version": 1,
+  "source_refs": [
+    {
+      "locator": "локальный PDF, страницы PDF 35–39, глава о decision table testing",
+      "source_id": "SRC-COPELAND"
+    }
+  ],
+  "statement_ru": "Свести условия и действия в компактные правила и удалить только те комбинации, для которых несущественность условия доказана.",
+  "technique_ids": [
+    "decision-table"
+  ],
+  "title_ru": "Сокращать бизнес-комбинации таблицей решений"
+}

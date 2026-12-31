@@ -1,0 +1,852 @@
+{
+  "generated_at": "2026-12-24T23:50:32Z",
+  "generated_from_commit": "5545c18e1e251f258f8c06d92c2cdd9a1f35cde5",
+  "scope": [
+    "AGENTS.md",
+    ".agents/",
+    "agents/",
+    "configs/",
+    "docs/",
+    "scripts/",
+    "qa-agent-methodology/",
+    ".opencode/",
+    "tools/agent-telemetry-dashboard/"
+  ],
+  "nodes": [
+    {
+      "id": "governance",
+      "path": "AGENTS.md",
+      "role": "Глобальные правила workspace, маршрутизация проектов и границы доступа",
+      "entrypoints": [
+        "Главное правило",
+        "Маршрутизация проектов QA",
+        "Интерактивная карта репозитория"
+      ],
+      "tests": [
+        "scripts/check-agent-prompt-regression.js"
+      ],
+      "constraints": [
+        "Русский язык",
+        "read-only product source",
+        "секреты только во внешнем vault"
+      ],
+      "evidence": [
+        {
+          "path": "AGENTS.md",
+          "symbol": "## Маршрутизация проектов QA"
+        }
+      ]
+    },
+    {
+      "id": "agent-layer",
+      "path": "agents/slider-ai-qa/",
+      "role": "Роли, prompts, skills и evidence-контракты Slider AI QA",
+      "entrypoints": [
+        "agents/slider-ai-qa/README.md",
+        "agents/slider-ai-qa/prompts/"
+      ],
+      "tests": [
+        "scripts/check-agent-prompt-regression.js",
+        "scripts/check-codex-skills.js"
+      ],
+      "constraints": [
+        "Reviewer/executor separation",
+        "bounded write scopes"
+      ],
+      "evidence": [
+        {
+          "path": "agents/slider-ai-qa/README.md",
+          "symbol": "Slider AI QA"
+        }
+      ]
+    },
+    {
+      "id": "skill-router",
+      "path": "scripts/codex-skill-router.js",
+      "role": "Определяет проектный контекст и предлагает применимые skills",
+      "entrypoints": [
+        "main",
+        "run",
+        "matchDirections"
+      ],
+      "tests": [
+        "scripts/tests/test_codex_skill_router.py"
+      ],
+      "constraints": [
+        "Только routing hints",
+        "не заменяет skill instructions"
+      ],
+      "evidence": [
+        {
+          "path": "scripts/codex-skill-router.js",
+          "symbol": "function matchDirections"
+        }
+      ]
+    },
+    {
+      "id": "powerpoint-knowledge",
+      "path": "scripts/powerpoint-reference-knowledge.mjs",
+      "role": "Валидирует PowerPoint reference knowledge и независимые oracle-категории",
+      "entrypoints": [
+        "loadKnowledgeStore",
+        "validateKnowledgeStore",
+        "fingerprintKnowledgeStore"
+      ],
+      "tests": [
+        "scripts/tests/test-powerpoint-reference-knowledge.mjs"
+      ],
+      "constraints": [
+        "Analog source не нормативен",
+        "Slider status только UNKNOWN/CANDIDATE"
+      ],
+      "evidence": [
+        {
+          "path": "scripts/powerpoint-reference-knowledge.mjs",
+          "symbol": "export function validateKnowledgeStore"
+        }
+      ]
+    },
+    {
+      "id": "qa-harness",
+      "path": "scripts/qa_harness/",
+      "role": "Risk map, coverage watchdog, bug reproduction и evidence reports",
+      "entrypoints": [
+        "scripts/qa_risk_map.py",
+        "scripts/qa_coverage_watchdog.py",
+        "scripts/qa_bug_repro.py"
+      ],
+      "tests": [],
+      "constraints": [
+        "Product verdict только по task oracle",
+        "reports в ignored workspace",
+        "Прямое test coverage не доказано"
+      ],
+      "evidence": [
+        {
+          "path": "scripts/qa_harness/risk_map.py",
+          "symbol": "def build_risk_map"
+        }
+      ]
+    },
+    {
+      "id": "qa-memory",
+      "path": "scripts/slider_ai_qa_memory.py",
+      "role": "Task-neutral process memory с fail-closed запретом product evidence",
+      "entrypoints": [
+        "context_entries",
+        "search_entries",
+        "main"
+      ],
+      "tests": [],
+      "constraints": [
+        "Программная permanent-запись отключена",
+        "без task IDs и product oracle",
+        "Прямое test coverage не доказано"
+      ],
+      "evidence": [
+        {
+          "path": "scripts/slider_ai_qa_memory.py",
+          "symbol": "def validate_reusable_process_knowledge"
+        }
+      ]
+    },
+    {
+      "id": "secrets-vault",
+      "path": "scripts/sync-secrets-to-env.js",
+      "role": "Синхронизирует локальные секреты во внешний vault без раскрытия значений",
+      "entrypoints": [
+        "upsert"
+      ],
+      "tests": [
+        "scripts/tests/test_sync_secrets_to_env.py"
+      ],
+      "constraints": [
+        "Vault вне git",
+        "mode 600",
+        "значения не логируются"
+      ],
+      "evidence": [
+        {
+          "path": "scripts/sync-secrets-to-env.js",
+          "symbol": "function upsert"
+        }
+      ]
+    },
+    {
+      "id": "external-intake",
+      "path": "scripts/bitrix_readonly_intake.py",
+      "role": "Безопасное чтение Bitrix task context и связанных требований",
+      "entrypoints": [
+        "read_task_context_with_recovery",
+        "validate_task_context",
+        "extract_links_from_task_context"
+      ],
+      "tests": [
+        "scripts/tests/test_bitrix_readonly_intake.py",
+        "scripts/tests/test-bitrix-iab-auth.mjs"
+      ],
+      "constraints": [
+        "Allowlisted hosts",
+        "read-only intake",
+        "redacted credentials"
+      ],
+      "evidence": [
+        {
+          "path": "scripts/bitrix_readonly_intake.py",
+          "symbol": "def read_task_context_with_recovery"
+        }
+      ]
+    },
+    {
+      "id": "validation-gates",
+      "path": "scripts/check-agent-layer.sh",
+      "role": "Объединённый smoke, QA task-state и cross-repo consistency gate",
+      "entrypoints": [
+        "scripts/check-agent-layer.sh",
+        "scripts/validate-slider-qa-task-state.mjs",
+        "scripts/check-slider-autotests.sh",
+        "scripts/check-agent-execution-policy.js",
+        "scripts/finalize-control-plane-change.mjs",
+        "scripts/render-slider-qa-gate-status.mjs"
+      ],
+      "tests": [
+        "scripts/tests/test-slider-qa-task-state.mjs",
+        "scripts/tests/test_unified_slider_autotests_gate.py",
+        "scripts/tests/test-agent-prompt-regression.mjs",
+        "scripts/tests/test-agent-execution-policy.mjs",
+        "scripts/tests/test-finalize-control-plane-change.mjs",
+        "scripts/tests/test-slider-qa-gate-status.mjs",
+        "scripts/tests/test-slider-qa-active-records.mjs"
+      ],
+      "constraints": [
+        "Repository .venv only",
+        "cross-repo запуск только явно"
+      ],
+      "evidence": [
+        {
+          "path": "scripts/check-agent-layer.sh",
+          "symbol": "node scripts/check-codex-skills.js"
+        },
+        {
+          "path": "scripts/check-agent-layer.sh",
+          "symbol": "node --test scripts/tests/test-slider-qa-task-state.mjs"
+        },
+        {
+          "path": "scripts/validate-slider-qa-task-state.mjs",
+          "symbol": "validateTaskState"
+        },
+        {
+          "path": "scripts/check-agent-layer.sh",
+          "symbol": "node scripts/check-agent-execution-policy.js"
+        },
+        {
+          "path": "scripts/finalize-control-plane-change.mjs",
+          "symbol": "function generateAll"
+        }
+      ]
+    },
+    {
+      "id": "task-state-validator",
+      "path": "scripts/validate-slider-qa-task-state.mjs",
+      "role": "Проверка согласованности terminal QA task-state до verdict и delivery",
+      "entrypoints": [
+        "scripts/validate-slider-qa-task-state.mjs"
+      ],
+      "tests": [
+        "scripts/tests/test-slider-qa-task-state.mjs",
+        "scripts/tests/test-slider-qa-active-records.mjs"
+      ],
+      "constraints": [
+        "Не разрешает terminal verdict без согласованного requirement, hypothesis, aggregate и blocker state"
+      ],
+      "evidence": [
+        {
+          "path": "scripts/validate-slider-qa-task-state.mjs",
+          "symbol": "validateTaskState"
+        },
+        {
+          "path": "scripts/tests/test-slider-qa-task-state.mjs",
+          "symbol": "test"
+        },
+        {
+          "path": "scripts/validate-slider-qa-task-state.mjs",
+          "symbol": "validateActiveRecords"
+        }
+      ]
+    },
+    {
+      "id": "execution-ledger",
+      "path": "scripts/qa-execution-ledger.mjs",
+      "role": "Неизменяемые receipts запусков и привязанных поручений OpenCode до ревью Controller",
+      "entrypoints": [
+        "initRun",
+        "finishRun",
+        "reviewRun",
+        "ledgerStatus",
+        "executorObservation"
+      ],
+      "tests": [
+        "scripts/tests/test-qa-execution-ledger.mjs"
+      ],
+      "constraints": [
+        "REVIEW_DUE не меняет product verdict и пользовательскую приёмку",
+        "Session без task anchor не доказывает границу поручения"
+      ],
+      "evidence": [
+        {
+          "path": "scripts/qa-execution-ledger.mjs",
+          "symbol": "export function finishRun"
+        },
+        {
+          "path": "scripts/qa-execution-ledger.mjs",
+          "symbol": "export function executorObservation"
+        }
+      ]
+    },
+    {
+      "id": "opencode-qa-launcher",
+      "path": "scripts/launch-opencode-qa-v2.mjs",
+      "role": "Запускает отдельный API V2 с проектным env и TUI закреплённой сессии",
+      "entrypoints": [
+        "launchPlan",
+        "prepareSession",
+        "runtimeReady",
+        "main"
+      ],
+      "tests": [
+        "scripts/tests/test-launch-opencode-v2.mjs",
+        "scripts/tests/test_launch_opencode_qa.py"
+      ],
+      "constraints": [
+        "Только loopback",
+        "Не создаёт сессию",
+        "Не отправляет prompt",
+        "Пустой реестр и pending не PASS"
+      ],
+      "evidence": [
+        {
+          "path": "scripts/launch-opencode-qa-v2.mjs",
+          "symbol": "launchPlan"
+        }
+      ]
+    },
+    {
+      "id": "opencode-mcp-launcher",
+      "path": "scripts/run-opencode-project-mcp.mjs",
+      "role": "Разрешает MCP-пути checkout и локального профиля; Windows UNC направляет в WSL",
+      "entrypoints": [
+        "main",
+        "launchPlan"
+      ],
+      "tests": [
+        "scripts/tests/test-opencode-project-mcp.mjs"
+      ],
+      "constraints": [
+        "Локальный профиль ignored",
+        "Не запускает Windows CMD из UNC"
+      ],
+      "evidence": [
+        {
+          "path": "scripts/run-opencode-project-mcp.mjs",
+          "symbol": "launchPlan"
+        }
+      ]
+    },
+    {
+      "id": "opencode-figma-context",
+      "path": ".opencode/plugins/figma-context-gate.js",
+      "role": "Требует официальный Figma design context и screenshot перед записью файлов по макету",
+      "entrypoints": [
+        "FigmaContextGate",
+        "setup",
+        "chat.message",
+        "tool.execute.before",
+        "tool.execute.after"
+      ],
+      "tests": [
+        "scripts/tests/test-opencode-figma-context-gate.mjs",
+        "scripts/tests/test-opencode-v2-plugins.mjs"
+      ],
+      "constraints": [
+        "Gate активируется по actionable Figma URL",
+        "figma-design-to-code загружается до get_design_context",
+        "Truncated output не создаёт receipt",
+        "Write-to-canvas не разрешается автоматически"
+      ],
+      "evidence": [
+        {
+          "path": ".opencode/plugins/figma-context-gate.js",
+          "symbol": "export const FigmaContextGate"
+        },
+        {
+          "path": ".agents/skills/figma-design-to-code/SKILL.md",
+          "symbol": "# Figma design context для QA"
+        },
+        {
+          "path": "opencode.json",
+          "symbol": "mcp.slider-context"
+        }
+      ]
+    },
+    {
+      "id": "qa-methodology",
+      "path": "qa-agent-methodology",
+      "role": "Переносимая QA-методология, автономный skill bundle и локальный полнотекстовый literature corpus",
+      "entrypoints": [
+        "qa-agent-methodology/skills/qa-test-design/SKILL.md",
+        "qa-agent-methodology/scripts/install.mjs:target",
+        "scripts/build-qa-literature-corpus.py:build"
+      ],
+      "tests": [
+        "qa-agent-methodology/scripts/validate.mjs",
+        "qa-agent-methodology/scripts/test-retrieval.mjs",
+        "qa-agent-methodology/scripts/test-install.mjs",
+        "scripts/tests/test_build_qa_literature_corpus.py"
+      ],
+      "constraints": [
+        "Project-neutral knowledge",
+        "LF-normalized portable files",
+        "Atomic personal skill install",
+        "Commercial fulltext remains local and git-ignored"
+      ],
+      "evidence": [
+        {
+          "path": "qa-agent-methodology/skills/qa-test-design/SKILL.md",
+          "symbol": "## Обязательный порядок"
+        },
+        {
+          "path": "qa-agent-methodology/scripts/install.mjs",
+          "symbol": "const target"
+        },
+        {
+          "path": "scripts/build-qa-literature-corpus.py",
+          "symbol": "def build"
+        }
+      ]
+    },
+    {
+      "id": "graphify-mcp",
+      "path": "scripts/run-graphify-mcp.mjs",
+      "role": "Проектное подключение штатного локального Graphify MCP на qa-pc",
+      "entrypoints": [
+        "main",
+        "launchPlan",
+        "configureText",
+        "scripts/graphify-workspace.mjs"
+      ],
+      "tests": [
+        "scripts/tests/test-graphify-mcp.mjs",
+        "scripts/tests/test-graphify-workspace.mjs",
+        "scripts/tests/test-graphify-locks.mjs",
+        "scripts/tests/smoke-graphify-workspace-mcp.mjs"
+      ],
+      "constraints": [
+        "stdio без фоновой пересборки",
+        "Центральные графы в ignored .reports без записи в product checkout",
+        "Единый launcher Codex и OpenCode без изменения глобальных конфигураций"
+      ],
+      "evidence": [
+        {
+          "path": "scripts/run-graphify-mcp.mjs",
+          "symbol": "export function launchPlan"
+        },
+        {
+          "path": "scripts/graphify-workspace.mjs",
+          "symbol": "export function repositoryPaths"
+        }
+      ]
+    },
+    {
+      "id": "telemetry-dashboard",
+      "path": "scripts/agent-telemetry-dashboard.mjs",
+      "role": "Локальная read-only панель истории, здоровья сбора и структурных трейсов агентов",
+      "entrypoints": [
+        "createDashboardServer",
+        "history",
+        "trace",
+        "tools/agent-telemetry-dashboard/index.html"
+      ],
+      "tests": [
+        "scripts/tests/test-agent-telemetry-dashboard.mjs"
+      ],
+      "constraints": [
+        "Только loopback GET",
+        "SQLite readOnly + query_only",
+        "Без контента промптов и ответов",
+        "Полнота и завершение не предполагаются"
+      ],
+      "evidence": [
+        {
+          "path": "scripts/agent-telemetry-dashboard.mjs",
+          "symbol": "export function createDashboardServer"
+        },
+        {
+          "path": "scripts/lib/agent-telemetry-dashboard.cjs",
+          "symbol": "function withDatabase"
+        },
+        {
+          "path": "tools/agent-telemetry-dashboard/dashboard.js",
+          "symbol": "async function openSession"
+        }
+      ]
+    },
+    {
+      "id": "qa-runtime-launcher",
+      "path": "scripts/run-slider-qa-task-tests.mjs",
+      "role": "Проверяет локальные контракты изменённых helpers и передаёт разрешённый runtime в контекстный runner",
+      "entrypoints": [
+        "scripts/run-slider-qa-task-tests.mjs",
+        "scripts/qa_helper_preflight.py",
+        "scripts/slider_context_test_run.py"
+      ],
+      "tests": [
+        "scripts/tests/test_qa_helper_preflight.py",
+        "scripts/tests/test-run-slider-qa-task-tests.mjs"
+      ],
+      "constraints": [
+        "Контракты исполняются через venv до pytest, probe или matrix",
+        "Область — файлы волны и статические локальные зависимости; динамические связи требуют явного review",
+        "Локальный контракт не является продуктовым verdict"
+      ],
+      "evidence": [
+        {
+          "path": "scripts/run-slider-qa-task-tests.mjs",
+          "symbol": "function executeWithContext"
+        },
+        {
+          "path": "scripts/qa_helper_preflight.py",
+          "symbol": "def run_preflight"
+        },
+        {
+          "path": "scripts/slider_context_test_run.py",
+          "symbol": "def execute"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "governance",
+      "to": "agent-layer",
+      "type": "reads",
+      "evidence": [
+        {
+          "path": "AGENTS.md",
+          "symbol": "agents/slider-ai-qa/"
+        }
+      ]
+    },
+    {
+      "from": "skill-router",
+      "to": "agent-layer",
+      "type": "reads",
+      "evidence": [
+        {
+          "path": "scripts/codex-skill-router.js",
+          "symbol": "projectText"
+        }
+      ]
+    },
+    {
+      "from": "agent-layer",
+      "to": "powerpoint-knowledge",
+      "type": "reads",
+      "evidence": [
+        {
+          "path": "scripts/check-agent-prompt-regression.js",
+          "symbol": "powerpoint-reference-knowledge"
+        }
+      ]
+    },
+    {
+      "from": "agent-layer",
+      "to": "qa-memory",
+      "type": "reads",
+      "evidence": [
+        {
+          "path": "agents/slider-ai-qa/skills/context-engineering/SKILL.md",
+          "symbol": "scripts/slider_ai_qa_memory.py context"
+        }
+      ]
+    },
+    {
+      "from": "validation-gates",
+      "to": "skill-router",
+      "type": "calls",
+      "evidence": [
+        {
+          "path": "scripts/check-agent-layer.sh",
+          "symbol": "node scripts/codex-skill-router.js --self-test"
+        }
+      ]
+    },
+    {
+      "from": "validation-gates",
+      "to": "powerpoint-knowledge",
+      "type": "calls",
+      "evidence": [
+        {
+          "path": "scripts/check-agent-layer.sh",
+          "symbol": "test-powerpoint-reference-knowledge.mjs"
+        }
+      ]
+    },
+    {
+      "from": "validation-gates",
+      "to": "agent-layer",
+      "type": "reads",
+      "evidence": [
+        {
+          "path": "scripts/check-codex-skills.js",
+          "symbol": "canonicalRoot"
+        }
+      ]
+    },
+    {
+      "from": "agent-layer",
+      "to": "validation-gates",
+      "type": "calls",
+      "evidence": [
+        {
+          "path": "agents/slider-ai-qa/prompts/slider-qa-task-full-cycle.md",
+          "symbol": "node scripts/validate-slider-qa-task-state.mjs"
+        }
+      ]
+    },
+    {
+      "from": "validation-gates",
+      "to": "task-state-validator",
+      "type": "calls",
+      "evidence": [
+        {
+          "path": "scripts/check-agent-layer.sh",
+          "symbol": "node --test scripts/tests/test-slider-qa-task-state.mjs"
+        }
+      ]
+    },
+    {
+      "from": "task-state-validator",
+      "to": "validation-gates",
+      "type": "verified-by",
+      "evidence": [
+        {
+          "path": "scripts/tests/test-slider-qa-task-state.mjs",
+          "symbol": "validateTaskState"
+        }
+      ]
+    },
+    {
+      "from": "external-intake",
+      "to": "qa-harness",
+      "type": "writes",
+      "evidence": [
+        {
+          "path": "scripts/bitrix_readonly_intake.py",
+          "symbol": "def write_task_context"
+        }
+      ]
+    },
+    {
+      "from": "qa-harness",
+      "to": "validation-gates",
+      "type": "calls",
+      "evidence": [
+        {
+          "path": "scripts/qa_harness/report.py",
+          "symbol": "def resolve_pytest_runner"
+        }
+      ]
+    },
+    {
+      "from": "validation-gates",
+      "to": "execution-ledger",
+      "type": "verified-by",
+      "evidence": [
+        {
+          "path": "scripts/check-agent-layer.sh",
+          "symbol": "node --test scripts/tests/test-qa-execution-ledger.mjs"
+        }
+      ]
+    },
+    {
+      "from": "governance",
+      "to": "opencode-qa-launcher",
+      "type": "launches",
+      "evidence": [
+        {
+          "path": "scripts/launch-opencode-qa.sh",
+          "symbol": "exec node \"$ROOT/scripts/launch-opencode-qa-v2.mjs\""
+        }
+      ]
+    },
+    {
+      "from": "governance",
+      "to": "opencode-mcp-launcher",
+      "type": "configures",
+      "evidence": [
+        {
+          "path": "opencode.json",
+          "symbol": "mcp.graphify.command"
+        }
+      ]
+    },
+    {
+      "from": "governance",
+      "to": "opencode-figma-context",
+      "type": "governs",
+      "evidence": [
+        {
+          "path": "AGENTS.md",
+          "symbol": "figma-design-to-code"
+        }
+      ]
+    },
+    {
+      "from": "skill-router",
+      "to": "opencode-figma-context",
+      "type": "selects",
+      "evidence": [
+        {
+          "path": "configs/codex-skill-router.directions.json",
+          "symbol": "figma-design-context"
+        }
+      ]
+    },
+    {
+      "from": "governance",
+      "to": "qa-methodology",
+      "type": "reads",
+      "evidence": [
+        {
+          "path": "AGENTS.md",
+          "symbol": "## Маршрутизация проектов QA"
+        }
+      ]
+    },
+    {
+      "from": "qa-methodology",
+      "to": "skill-router",
+      "type": "writes",
+      "evidence": [
+        {
+          "path": "qa-agent-methodology/scripts/install.mjs",
+          "symbol": "const target"
+        }
+      ]
+    },
+    {
+      "from": "governance",
+      "to": "graphify-mcp",
+      "type": "configures",
+      "evidence": [
+        {
+          "path": "configs/mcp/graphify.json",
+          "symbol": "launcher"
+        },
+        {
+          "path": "opencode.json",
+          "symbol": "mcp.graphify.command"
+        }
+      ]
+    },
+    {
+      "from": "agent-layer",
+      "to": "qa-runtime-launcher",
+      "type": "launches",
+      "evidence": [
+        {
+          "path": "docs/slider-ai/slider-autotests/qa/agent-evidence-contract.md",
+          "symbol": "### Локальный контракт изменённых helpers до runtime"
+        }
+      ]
+    },
+    {
+      "from": "agent-layer",
+      "to": "graphify-mcp",
+      "type": "reads",
+      "evidence": [
+        {
+          "path": "AGENTS.md",
+          "symbol": "graphify-first"
+        }
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "trigger": "Новая QA/SDET задача",
+      "steps": [
+        "governance",
+        "skill-router",
+        "agent-layer",
+        "qa-memory",
+        "graphify-mcp"
+      ],
+      "outcome": "Контекстный пакет и выбранный bounded workflow"
+    },
+    {
+      "trigger": "Разбор Bitrix-задачи",
+      "steps": [
+        "external-intake",
+        "qa-harness",
+        "graphify-mcp",
+        "agent-layer"
+      ],
+      "outcome": "Risk map, requirements evidence и test design"
+    },
+    {
+      "trigger": "Проверка управляющего слоя",
+      "steps": [
+        "validation-gates",
+        "skill-router",
+        "agent-layer",
+        "qa-methodology",
+        "powerpoint-knowledge"
+      ],
+      "outcome": "Единый smoke/cross-repo verdict"
+    },
+    {
+      "id": "opencode-source-discovery",
+      "name": "OpenCode source discovery",
+      "trigger": "Прямое чтение исходников или файловый поиск в OpenCode",
+      "steps": [
+        "governance",
+        "graphify-mcp"
+      ],
+      "outcome": "Единый маршрут graphify-first: проверка свежести, Graphify query, точные исходники и scoped fallback"
+    },
+    {
+      "id": "opencode-figma-design-context",
+      "name": "OpenCode Figma design context",
+      "trigger": "Actionable Figma design URL в prompt или task context",
+      "steps": [
+        "governance",
+        "skill-router",
+        "opencode-figma-context",
+        "agent-layer"
+      ],
+      "outcome": "Запись файлов разрешена после skill receipt и полного design context со screenshot"
+    },
+    {
+      "id": "qa-methodology-installation",
+      "name": "Установка QA-методологии",
+      "trigger": "Проектирование или ревью тестов",
+      "steps": [
+        "governance",
+        "qa-methodology",
+        "skill-router"
+      ],
+      "outcome": "Доступен автономный qa-test-design с проверенной базой знаний"
+    },
+    {
+      "id": "qa-helper-contract-runtime",
+      "name": "Локальный контракт перед runtime",
+      "trigger": "Запуск адресной волны pytest, probe или matrix",
+      "steps": [
+        "agent-layer",
+        "qa-runtime-launcher"
+      ],
+      "outcome": "Проверенные локально helpers допускаются к контекстному runtime; неполный или устаревший контракт блокирует запуск"
+    }
+  ]
+}

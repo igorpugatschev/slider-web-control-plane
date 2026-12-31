@@ -1,0 +1,5 @@
+interface:
+  display_name: "Slider Adversarial QA Audit"
+  short_description: "Security-oriented adversarial QA scenarios for Slider AI"
+policy:
+  allow_implicit_invocation: false

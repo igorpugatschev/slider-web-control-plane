@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "knowledge_id": "K-COPELAND-BOUNDARY-TRIPLE",
+  "title_ru": "Проверять ниже, на и выше доказанной границы",
+  "statement_ru": "Для каждой подтверждённой границы выполнить значения непосредственно ниже, на границе и непосредственно выше в правильной единице.",
+  "source_refs": [
+    {
+      "source_id": "SRC-COPELAND",
+      "locator": "локальный PDF, страницы PDF 28–33, глава о boundary value testing"
+    }
+  ],
+  "risk_tags": [
+    "boundaries"
+  ],
+  "technique_ids": [
+    "boundary-value-analysis"
+  ],
+  "coverage_criteria": [
+    "below-on-above"
+  ],
+  "applicability": [
+    "Числовая или порядковая граница подтверждена контрактом."
+  ],
+  "rejection_conditions": [
+    "Лимит не доказан или единица измерения неизвестна."
+  ],
+  "limitations": [
+    "Не покрывает комбинацию этой границы с независимыми условиями."
+  ],
+  "conflict_ids": [],
+  "freshness": {
+    "status": "current",
+    "normative": true,
+    "reviewed_at": "2026-07-30"
+  },
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "slider_example_ids": [
+    "EX-BOUNDARY-WIDTH-ZERO"
+  ]
+}

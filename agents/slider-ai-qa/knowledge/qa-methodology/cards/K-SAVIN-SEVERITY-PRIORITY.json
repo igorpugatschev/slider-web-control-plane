@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "knowledge_id": "K-SAVIN-SEVERITY-PRIORITY",
+  "title_ru": "Разделять влияние дефекта и порядок исправления",
+  "statement_ru": "Severity описывает ущерб продукту, priority — срочность решения; тестовый verdict не подменяет продуктовое решение.",
+  "source_refs": [
+    {
+      "source_id": "SRC-SAVIN",
+      "locator": "локальный PDF, страницы PDF 32–36, разделы о серьёзности и приоритете"
+    }
+  ],
+  "risk_tags": [
+    "defect-regression"
+  ],
+  "technique_ids": [
+    "exploratory-charter"
+  ],
+  "coverage_criteria": [
+    "vertical-user-flow"
+  ],
+  "applicability": [
+    "Подтверждённый дефект требует triage и передачи владельцу."
+  ],
+  "rejection_conditions": [
+    "Наблюдение классифицировано как framework или environment failure."
+  ],
+  "limitations": [
+    "Методика не задаёт бизнес-приоритет без product owner."
+  ],
+  "conflict_ids": [],
+  "freshness": {
+    "status": "current",
+    "normative": true,
+    "reviewed_at": "2026-07-30"
+  },
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "slider_example_ids": [
+    "EX-DEFECT-REGRESSION-COLOR-GRADIENT"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "knowledge_id": "K-GOOGLE-TESTABILITY-EARLY",
+  "title_ru": "Проектировать проверяемость до дорогого E2E",
+  "statement_ru": "Для сложного поведения заранее определить наблюдаемые состояния, controls и диагностические сигналы, не превращая их в product oracle.",
+  "source_refs": [
+    {
+      "source_id": "SRC-GOOGLE-TESTS",
+      "locator": "локальный PDF, страницы PDF 13–19, разделы о роли разработки и тестируемости"
+    }
+  ],
+  "risk_tags": [
+    "keyboard-accessibility"
+  ],
+  "technique_ids": [
+    "interaction-reachability-testing"
+  ],
+  "coverage_criteria": [
+    "reachable-action-visible-result"
+  ],
+  "applicability": [
+    "Критичное действие или состояние трудно наблюдать через UI."
+  ],
+  "rejection_conditions": [
+    "Доступен стабильный пользовательский oracle без дополнительных controls."
+  ],
+  "limitations": [
+    "Технический control остаётся supporting evidence."
+  ],
+  "conflict_ids": [],
+  "freshness": {
+    "status": "current",
+    "normative": true,
+    "reviewed_at": "2026-07-30"
+  },
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "slider_example_ids": [
+    "EX-KEYBOARD-GROUP-SELECTION"
+  ]
+}

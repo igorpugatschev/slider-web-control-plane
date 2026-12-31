@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "knowledge_id": "K-KANER-METAMORPHIC-RELATION",
+  "title_ru": "Применять только доказанную metamorphic relation",
+  "statement_ru": "При отсутствии простого ожидаемого значения сравнить связанные запуски только по relation, подтверждённой внешним контрактом или инвариантом.",
+  "source_refs": [
+    {
+      "source_id": "SRC-KANER-FALK-NGUYEN",
+      "locator": "локальный PDF, страницы PDF 170–176, раздел об oracle problem"
+    }
+  ],
+  "risk_tags": [
+    "oracle-metamorphic"
+  ],
+  "technique_ids": [
+    "metamorphic-testing"
+  ],
+  "coverage_criteria": [
+    "metamorphic-relation-holds"
+  ],
+  "applicability": [
+    "Прямой oracle недоступен, но отношение между входами и результатами доказано."
+  ],
+  "rejection_conditions": [
+    "Relation выведена из текущей реализации или субъективного наблюдения."
+  ],
+  "limitations": [
+    "Metamorphic relation не определяет абсолютную корректность каждого результата."
+  ],
+  "conflict_ids": [],
+  "freshness": {
+    "status": "current",
+    "normative": true,
+    "reviewed_at": "2026-07-30"
+  },
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "slider_example_ids": [
+    "EX-METAMORPHIC-SCALE"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "server": "context7",
+  "purpose": "Hosted MCP актуальной документации библиотек для Codex context gate.",
+  "transport": "http",
+  "url": "https://mcp.context7.com/mcp",
+  "required": true
+}

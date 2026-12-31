@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "knowledge_id": "K-COPELAND-USE-CASE-VERTICAL",
+  "title_ru": "Проверять полный пользовательский use case вертикально",
+  "statement_ru": "Сценарий должен пройти от пользовательской цели через действие до наблюдаемого результата и значимого postcondition.",
+  "source_refs": [
+    {
+      "source_id": "SRC-COPELAND",
+      "locator": "локальный PDF, страницы PDF 97–102, глава о use case testing"
+    }
+  ],
+  "risk_tags": [
+    "persistence"
+  ],
+  "technique_ids": [
+    "scenario-testing"
+  ],
+  "coverage_criteria": [
+    "vertical-user-flow"
+  ],
+  "applicability": [
+    "Риск проявляется только при совместной работе UI, API и состояния."
+  ],
+  "rejection_conditions": [
+    "Достаточен локальный детерминированный unit-контракт."
+  ],
+  "limitations": [
+    "Вертикальный happy path не покрывает ошибочные и отменённые ветви."
+  ],
+  "conflict_ids": [],
+  "freshness": {
+    "status": "current",
+    "normative": true,
+    "reviewed_at": "2026-07-30"
+  },
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "slider_example_ids": [
+    "EX-PERSISTENCE-GROUP-TEXT"
+  ]
+}

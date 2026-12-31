@@ -1,0 +1,41 @@
+{
+  "applicability": [
+    "Один behavior проверяется на нескольких независимых data/model rows."
+  ],
+  "conflict_ids": [],
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "coverage_criteria": [
+    "deterministic-parameter-identity"
+  ],
+  "example_ids": [],
+  "freshness": {
+    "normative": true,
+    "reviewed_at": "2026-08-26",
+    "status": "current-with-version-check"
+  },
+  "knowledge_id": "K-OKKEN-PARAMETER-IDENTITY",
+  "limitations": [
+    "Параметризация не доказывает, что сами выбранные строки дают достаточное combinatorial coverage."
+  ],
+  "rejection_conditions": [
+    "Шаги образуют один неделимый stateful scenario и не являются независимыми rows."
+  ],
+  "risk_tags": [
+    "test-suite-maintainability"
+  ],
+  "schema_version": 1,
+  "source_refs": [
+    {
+      "locator": "локальный PDF, страницы PDF 82–93, parametrization",
+      "source_id": "SRC-OKKEN-PYTEST"
+    }
+  ],
+  "statement_ru": "Комбинации объединяются общей тестовой функцией, но каждая строка должна выполняться и отчитываться независимо с осмысленным id; цикл внутри одного теста скрывает точную причину и оставшиеся результаты после первого падения.",
+  "technique_ids": [
+    "combinatorial-testing"
+  ],
+  "title_ru": "Сохранять отдельную диагностичную строку для каждой параметризации"
+}

@@ -1,0 +1,294 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://slider-ai.local/schemas/qa-knowledge-delta.schema.json",
+  "title": "Slider AI QA knowledge delta",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "task_run_id",
+    "terminal_verdict",
+    "source_report_path",
+    "source_report_sha256",
+    "requirements",
+    "product_decisions",
+    "findings",
+    "coverage_scenarios",
+    "testability_gaps",
+    "automation_drift",
+    "sync"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "task_run_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "terminal_verdict": {
+      "enum": ["PASS", "PASS_WITH_LIMITATION", "FAIL", "BLOCKED"]
+    },
+    "source_report_path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_report_sha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/requirement"
+      }
+    },
+    "product_decisions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/productDecision"
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/finding"
+      }
+    },
+    "coverage_scenarios": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/scenario"
+      }
+    },
+    "testability_gaps": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/gap"
+      }
+    },
+    "automation_drift": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/drift"
+      }
+    },
+    "sync": {
+      "$ref": "#/$defs/sync"
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "requirementId": {
+      "type": "string",
+      "pattern": "^REQ-[A-Z0-9]+(?:-[A-Z0-9]+)+$"
+    },
+    "scenarioId": {
+      "type": "string",
+      "pattern": "^SCN-[A-Z0-9]+(?:-[A-Z0-9]+)+$"
+    },
+    "testCaseId": {
+      "type": "string",
+      "pattern": "^TC-[A-Z0-9]+(?:-[A-Z0-9]+)+$"
+    },
+    "requirement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requirement_id", "scenario_ids", "status"],
+      "properties": {
+        "requirement_id": {
+          "$ref": "#/$defs/requirementId"
+        },
+        "scenario_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/scenarioId"
+          },
+          "uniqueItems": true
+        },
+        "gap_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^GAP-[A-Z0-9]+(?:-[A-Z0-9]+)+$"
+          },
+          "uniqueItems": true
+        },
+        "status": {
+          "enum": ["candidate", "accepted", "superseded", "rejected"]
+        }
+      }
+    },
+    "productDecision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["decision_id", "status", "requirement_ids"],
+      "properties": {
+        "decision_id": {
+          "type": "string",
+          "pattern": "^DEC-[A-Z0-9]+(?:-[A-Z0-9]+)+$"
+        },
+        "status": {
+          "enum": ["proposed", "accepted", "superseded", "rejected"]
+        },
+        "requirement_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/requirementId"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "finding_id",
+        "kind",
+        "status",
+        "requirement_ids",
+        "manual_package_ref"
+      ],
+      "properties": {
+        "finding_id": {
+          "type": "string",
+          "pattern": "^(?:BUG|DRIFT|OBS|GAP)-[A-Z0-9]+(?:-[A-Z0-9]+)+$"
+        },
+        "kind": {
+          "enum": [
+            "product_bug",
+            "automation_drift",
+            "observation",
+            "testability_gap"
+          ]
+        },
+        "status": {
+          "enum": ["observed", "confirmed", "fixed", "rejected"]
+        },
+        "requirement_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/requirementId"
+          },
+          "uniqueItems": true
+        },
+        "manual_package_ref": {
+          "type": "string"
+        }
+      }
+    },
+    "scenario": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scenario_id",
+        "requirement_id",
+        "test_case_id",
+        "coverage_decision"
+      ],
+      "properties": {
+        "scenario_id": {
+          "$ref": "#/$defs/scenarioId"
+        },
+        "requirement_id": {
+          "$ref": "#/$defs/requirementId"
+        },
+        "test_case_id": {
+          "$ref": "#/$defs/testCaseId"
+        },
+        "coverage_decision": {
+          "enum": [
+            "existing_automation",
+            "new_automation",
+            "manual",
+            "characterization",
+            "blocked_by_testability",
+            "not_applicable"
+          ]
+        },
+        "automation_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^tests/.+\\.py::.+"
+          }
+        },
+        "manual_reason": {
+          "type": "string"
+        },
+        "gap_id": {
+          "type": "string",
+          "pattern": "^GAP-[A-Z0-9]+(?:-[A-Z0-9]+)+$"
+        },
+        "applicability_reason": {
+          "type": "string"
+        }
+      }
+    },
+    "gap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["gap_id", "requirement_ids", "reason"],
+      "properties": {
+        "gap_id": {
+          "type": "string",
+          "pattern": "^GAP-[A-Z0-9]+(?:-[A-Z0-9]+)+$"
+        },
+        "requirement_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/requirementId"
+          }
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "drift": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["drift_id", "requirement_ids", "summary"],
+      "properties": {
+        "drift_id": {
+          "type": "string",
+          "pattern": "^DRIFT-[A-Z0-9]+(?:-[A-Z0-9]+)+$"
+        },
+        "requirement_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/requirementId"
+          }
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "sync": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "reason", "target_repository_sha"],
+      "properties": {
+        "status": {
+          "enum": ["complete", "blocked", "not_applicable"]
+        },
+        "reason": {
+          "type": "string"
+        },
+        "target_repository_sha": {
+          "$ref": "#/$defs/sha"
+        }
+      }
+    }
+  }
+}

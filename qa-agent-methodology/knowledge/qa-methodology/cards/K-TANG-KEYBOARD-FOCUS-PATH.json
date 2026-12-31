@@ -1,0 +1,41 @@
+{
+  "applicability": [
+    "Функция заявлена доступной с клавиатуры или зависит от focus."
+  ],
+  "conflict_ids": [],
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "coverage_criteria": [
+    "keyboard-focus-semantics"
+  ],
+  "example_ids": [],
+  "freshness": {
+    "normative": true,
+    "reviewed_at": "2026-07-30",
+    "status": "current"
+  },
+  "knowledge_id": "K-TANG-KEYBOARD-FOCUS-PATH",
+  "limitations": [
+    "Keyboard path не заменяет отдельную проверку accessibility name и role."
+  ],
+  "rejection_conditions": [
+    "Поддерживается только pointer interaction по подтверждённому product contract."
+  ],
+  "risk_tags": [
+    "keyboard-accessibility"
+  ],
+  "schema_version": 1,
+  "source_refs": [
+    {
+      "locator": "локальный PDF, страницы PDF 31–45, разделы о focus и browser interaction",
+      "source_id": "SRC-TANG-FRONTEND-2025"
+    }
+  ],
+  "statement_ru": "Для критичного действия пройти семантический keyboard path, подтвердить focus до события и тот же пользовательский результат после него.",
+  "technique_ids": [
+    "interaction-reachability-testing"
+  ],
+  "title_ru": "Проверять keyboard path и видимое состояние focus"
+}

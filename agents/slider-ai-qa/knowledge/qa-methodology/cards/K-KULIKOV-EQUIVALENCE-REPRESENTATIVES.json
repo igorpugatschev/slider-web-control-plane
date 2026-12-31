@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "knowledge_id": "K-KULIKOV-EQUIVALENCE-REPRESENTATIVES",
+  "title_ru": "Выбирать представителя каждого значимого класса",
+  "statement_ru": "Разделить входы на классы с одинаковым ожидаемым поведением и проверить по представителю каждого класса.",
+  "source_refs": [
+    {
+      "source_id": "SRC-KULIKOV-327",
+      "locator": "локальный PDF, страницы PDF 95–97, раздел о классах эквивалентности"
+    }
+  ],
+  "risk_tags": [
+    "boundaries"
+  ],
+  "technique_ids": [
+    "equivalence-partitioning"
+  ],
+  "coverage_criteria": [
+    "representative-per-equivalence-class"
+  ],
+  "applicability": [
+    "Есть доказанные группы входов с одинаковым правилом обработки."
+  ],
+  "rejection_conditions": [
+    "Различия внутри класса меняют продуктовый результат."
+  ],
+  "limitations": [
+    "Не проверяет поведение непосредственно около числовой границы."
+  ],
+  "conflict_ids": [],
+  "freshness": {
+    "status": "current",
+    "normative": true,
+    "reviewed_at": "2026-07-30"
+  },
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "slider_example_ids": [
+    "EX-BOUNDARY-WIDTH-ZERO"
+  ]
+}

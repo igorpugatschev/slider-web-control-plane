@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "knowledge_id": "K-KULIKOV-STATE-SEQUENCE",
+  "title_ru": "Проверять значимые состояния и события как последовательность",
+  "statement_ru": "Для stateful-функции зафиксировать исходное состояние, событие, наблюдаемый переход и конечное состояние.",
+  "source_refs": [
+    {
+      "source_id": "SRC-KULIKOV-327",
+      "locator": "локальный PDF, страницы PDF 123 и 164, разделы о сценариях и переходах состояния"
+    }
+  ],
+  "risk_tags": [
+    "lifecycle"
+  ],
+  "technique_ids": [
+    "state-transition-testing"
+  ],
+  "coverage_criteria": [
+    "each-significant-transition"
+  ],
+  "applicability": [
+    "Поведение зависит от порядка событий или текущего состояния."
+  ],
+  "rejection_conditions": [
+    "Функция является чистым вычислением без состояния."
+  ],
+  "limitations": [
+    "Покрытие переходов не означает покрытие всех циклических путей."
+  ],
+  "conflict_ids": [],
+  "freshness": {
+    "status": "current",
+    "normative": true,
+    "reviewed_at": "2026-07-30"
+  },
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "slider_example_ids": [
+    "EX-LIFECYCLE-TEMPLATE-INSTRUCTION"
+  ]
+}

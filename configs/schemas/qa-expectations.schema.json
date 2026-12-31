@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "qa-expectations.schema.json",
+  "title": "Реестр ожиданий QA-задачи Slider AI",
+  "description": "Что именно докажет каждое actionable требование до первого runtime-прогона. Пилот ведёт файл вне task-state; интеграция в v6 только после метрик пилота.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "task_id", "basis_id", "expectations"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "task_id": {"type": "string", "minLength": 1},
+    "basis_id": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "expectations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/expectation"}
+    }
+  },
+  "$defs": {
+    "expectation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "requirement_id",
+        "priority",
+        "statement",
+        "scenario_ids",
+        "evidence",
+        "status"
+      ],
+      "properties": {
+        "id": {"type": "string", "pattern": "^EXP-[A-Z0-9][A-Z0-9-]*$"},
+        "requirement_id": {"type": "string", "minLength": 1},
+        "oracle_decision_id": {"type": ["string", "null"]},
+        "priority": {"enum": ["P0", "P1", "P2", "P3"]},
+        "statement": {"type": "string", "minLength": 1},
+        "scenario_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "min_records", "relation", "required_fields"],
+          "properties": {
+            "kind": {"enum": ["runtime", "test", "source", "manual"]},
+            "min_records": {"type": "integer", "minimum": 1},
+            "relation": {"const": "latest_seq"},
+            "required_fields": {
+              "type": "array",
+              "minItems": 3,
+              "uniqueItems": true,
+              "items": {
+                "enum": ["status", "artifact_ref", "basis_id", "summary", "author"]
+              },
+              "allOf": [
+                {"contains": {"const": "status"}},
+                {"contains": {"const": "basis_id"}},
+                {"contains": {"const": "artifact_ref"}}
+              ]
+            }
+          }
+        },
+        "status": {"enum": ["pending", "satisfied", "waived"]},
+        "waiver": {
+          "oneOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["owner", "reason", "trigger"],
+              "properties": {
+                "owner": {"type": "string", "minLength": 1},
+                "reason": {"type": "string", "minLength": 1},
+                "trigger": {"type": "string", "minLength": 1}
+              }
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"status": {"const": "waived"}}},
+          "then": {"required": ["waiver"], "properties": {"waiver": {"type": "object"}}}
+        },
+        {
+          "if": {"properties": {"evidence": {"properties": {"kind": {"const": "manual"}}}}},
+          "then": {"required": ["waiver"], "properties": {"waiver": {"type": "object"}}}
+        },
+        {
+          "if": {"properties": {"priority": {"enum": ["P2", "P3"]}}},
+          "then": {"required": ["waiver"], "properties": {"waiver": {"type": "object"}}}
+        }
+      ]
+    }
+  }
+}

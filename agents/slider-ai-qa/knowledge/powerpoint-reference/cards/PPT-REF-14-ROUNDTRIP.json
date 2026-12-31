@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "reference_id": "PPT-REF-14-ROUNDTRIP",
+  "category": "pptx-round-trip-editability",
+  "title_ru": "Полный PPTX round-trip и редактируемость",
+  "entities": ["presentation", "slide", "shape", "theme", "media"],
+  "claims": [{"claim_id": "C01", "text_ru": "Round-trip quality включает structural validity, видимый результат и сохранение редактируемых entities; эти измерения не взаимозаменяемы.", "source_ids": ["SRC-ECMA-376", "SRC-SLIDESGEN-BENCH", "SRC-PPT-EVAL"], "normative": true}],
+  "invariants": [{"invariant_id": "I01", "text_ru": "Pixel similarity не доказывает сохранение object identity, relationships и editability.", "source_ids": ["SRC-SLIDESGEN-BENCH", "SRC-ECMA-376"]}],
+  "states": [{"state_id": "source-exported-opened-edited-reexported", "description_ru": "Presentation проходит export, PowerPoint open, edit и повторный export.", "source_ids": ["SRC-PPT-EVAL", "SRC-DECKBENCH"]}],
+  "transitions": [{"transition_id": "T01", "description_ru": "Source model → PPTX export → PowerPoint open/edit/save → independent read-back и degradation inventory.", "source_ids": ["SRC-ECMA-376", "SRC-PPT-EVAL", "SRC-DECKBENCH"]}],
+  "oracle_chain": {
+    "visible": {"expectation_ru": "PowerPoint ground truth сравнивается по task-specific visible properties.", "source_ids": ["SRC-PPT-EVAL", "SRC-PRESENTBENCH"]},
+    "model": {"expectation_ru": "Entity types, identity, hierarchy и properties сравниваются до и после round-trip.", "source_ids": ["SRC-ECMA-376", "SRC-APACHE-POI"]},
+    "persistence": {"expectation_ru": "После PowerPoint edit/save изменение остаётся при повторном открытии.", "source_ids": ["SRC-PPT-EVAL"]},
+    "pptx_readback": {"expectation_ru": "Независимый parser подтверждает package/relationships/entities; PptxGenJS не используется как независимый oracle той же export chain.", "source_ids": ["SRC-APACHE-POI", "SRC-PYTHON-PPTX", "SRC-PPTXGENJS"]},
+    "runtime": {"expectation_ru": "Реальный PowerPoint выполняет open/edit/save без недоказанной подмены renderer-only evidence.", "source_ids": ["SRC-PPT-EVAL"]}
+  },
+  "platform_caveats": [{"caveat_id": "P01", "description_ru": "PowerPoint Windows/macOS/web могут давать разные feature support; platform фиксируется в evidence.", "source_ids": ["SRC-MS-SUPPORT", "SRC-MS-POWERPOINT-JS"]}],
+  "slider_mapping": {"status": "CANDIDATE", "notes_ru": "Главная comparison vertical для Slider export/import, без готового product verdict."}
+}

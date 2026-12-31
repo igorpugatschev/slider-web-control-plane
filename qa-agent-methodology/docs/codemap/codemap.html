@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>QA Agent Methodology Codemap</title><style>body{font:16px system-ui;max-width:1100px;margin:2rem auto;padding:0 1rem}code,pre{background:#f3f4f6;padding:.2rem .4rem}pre{overflow:auto}</style></head><body><h1>QA Agent Methodology Codemap</h1><p>Самодостаточная карта: nodes, edges и flows встроены ниже.</p><div id="summary"></div><pre id="map"></pre><script id="codemap-data" type="application/json">{
+  "edges": [
+    {
+      "evidence": [
+        ".codex-plugin/plugin.json::skills"
+      ],
+      "from": "plugin",
+      "to": "skill",
+      "type": "reads"
+    },
+    {
+      "evidence": [
+        "skills/qa-test-design/SKILL.md::cards"
+      ],
+      "from": "skill",
+      "to": "knowledge",
+      "type": "reads"
+    },
+    {
+      "evidence": [
+        "scripts/export-from-codexcli.mjs::DEST"
+      ],
+      "from": "exporter",
+      "to": "knowledge",
+      "type": "writes"
+    },
+    {
+      "evidence": [
+        "scripts/validate.mjs::KNOWLEDGE"
+      ],
+      "from": "validator",
+      "to": "knowledge",
+      "type": "reads"
+    },
+    {
+      "evidence": [
+        "scripts/test-retrieval.mjs::cards"
+      ],
+      "from": "retrieval",
+      "to": "knowledge",
+      "type": "reads"
+    },
+    {
+      "evidence": [
+        "scripts/install.mjs::target"
+      ],
+      "from": "installer",
+      "to": "skill",
+      "type": "writes"
+    },
+    {
+      "evidence": [
+        "scripts/install.mjs::knowledgeSource"
+      ],
+      "from": "installer",
+      "to": "knowledge",
+      "type": "reads"
+    },
+    {
+      "evidence": [
+        "README.md::Подключение к проекту"
+      ],
+      "from": "adapter",
+      "to": "skill",
+      "type": "reads"
+    },
+    {
+      "evidence": [
+        "docs/codex-installation-and-usage.md::Установка на чистом ПК"
+      ],
+      "from": "runbook",
+      "to": "installer",
+      "type": "calls"
+    },
+    {
+      "evidence": [
+        "docs/codex-installation-and-usage.md::Настройка проекта"
+      ],
+      "from": "runbook",
+      "to": "adapter",
+      "type": "reads"
+    },
+    {
+      "evidence": [
+        "docs/codex-installation-and-usage.md::Регулярный цикл тестирования"
+      ],
+      "from": "runbook",
+      "to": "skill",
+      "type": "reads"
+    }
+  ],
+  "flows": [
+    {
+      "outcome": "portable validated projection",
+      "steps": [
+        "exporter",
+        "knowledge",
+        "validator",
+        "retrieval"
+      ],
+      "trigger": "methodology update"
+    },
+    {
+      "outcome": "discoverable QA methodology",
+      "steps": [
+        "runbook",
+        "installer",
+        "skill",
+        "knowledge"
+      ],
+      "trigger": "clean PC install"
+    },
+    {
+      "outcome": "project-bound design without methodology fork",
+      "steps": [
+        "adapter",
+        "skill",
+        "knowledge"
+      ],
+      "trigger": "project test design"
+    }
+  ],
+  "nodes": [
+    {
+      "entrypoints": [
+        "plugin.json::skills"
+      ],
+      "evidence": [
+        ".codex-plugin/plugin.json::plugin.json::skills"
+      ],
+      "id": "plugin",
+      "path": ".codex-plugin/plugin.json",
+      "role": "Codex plugin entry",
+      "tests": [
+        "scripts/validate.mjs"
+      ]
+    },
+    {
+      "entrypoints": [
+        "SKILL.md::Обязательный порядок"
+      ],
+      "evidence": [
+        "skills/qa-test-design/SKILL.md::SKILL.md::Обязательный порядок"
+      ],
+      "id": "skill",
+      "path": "skills/qa-test-design/SKILL.md",
+      "role": "test design workflow",
+      "tests": [
+        "scripts/validate.mjs"
+      ]
+    },
+    {
+      "entrypoints": [
+        "taxonomy.json",
+        "cards/*.json"
+      ],
+      "evidence": [
+        "knowledge/qa-methodology::taxonomy.json"
+      ],
+      "id": "knowledge",
+      "path": "knowledge/qa-methodology",
+      "role": "methodology cards and taxonomy",
+      "tests": [
+        "scripts/validate.mjs",
+        "scripts/test-retrieval.mjs"
+      ]
+    },
+    {
+      "entrypoints": [
+        "main"
+      ],
+      "evidence": [
+        "scripts/export-from-codexcli.mjs::main"
+      ],
+      "id": "exporter",
+      "path": "scripts/export-from-codexcli.mjs",
+      "role": "one-way sanitized export",
+      "tests": [
+        "scripts/validate.mjs"
+      ]
+    },
+    {
+      "entrypoints": [
+        "main"
+      ],
+      "evidence": [
+        "scripts/validate.mjs::main"
+      ],
+      "id": "validator",
+      "path": "scripts/validate.mjs",
+      "role": "portability and integrity gate",
+      "tests": [
+        "npm test"
+      ]
+    },
+    {
+      "entrypoints": [
+        "main"
+      ],
+      "evidence": [
+        "scripts/test-retrieval.mjs::main"
+      ],
+      "id": "retrieval",
+      "path": "scripts/test-retrieval.mjs",
+      "role": "evaluation corpus gate",
+      "tests": [
+        "npm test"
+      ]
+    },
+    {
+      "entrypoints": [
+        "main"
+      ],
+      "evidence": [
+        "scripts/install.mjs::main"
+      ],
+      "id": "installer",
+      "path": "scripts/install.mjs",
+      "role": "atomic autonomous Codex skill bundle install",
+      "tests": [
+        "npm run install:dry",
+        "scripts/test-install.mjs"
+      ]
+    },
+    {
+      "entrypoints": [
+        "project-profile.yaml"
+      ],
+      "evidence": [
+        "templates/project-adapter/project-profile.yaml::project-profile.yaml"
+      ],
+      "id": "adapter",
+      "path": "templates/project-adapter/project-profile.yaml",
+      "role": "project-specific boundary",
+      "tests": [
+        "scripts/validate.mjs"
+      ]
+    },
+    {
+      "entrypoints": [
+        "Установка на чистом ПК",
+        "Регулярный цикл тестирования"
+      ],
+      "evidence": [
+        "docs/codex-installation-and-usage.md::Установка на чистом ПК"
+      ],
+      "id": "runbook",
+      "path": "docs/codex-installation-and-usage.md",
+      "role": "Codex install and recurring QA operation",
+      "tests": [
+        "scripts/validate.mjs"
+      ]
+    }
+  ],
+  "schema_version": 1
+}</script><script>const m=JSON.parse(document.getElementById('codemap-data').textContent);document.getElementById('summary').textContent='Nodes '+m.nodes.length+' · Edges '+m.edges.length+' · Flows '+m.flows.length;document.getElementById('map').textContent=JSON.stringify(m,null,2);</script></body></html>

@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "knowledge_id": "K-MOHAN-EXPLORATORY-LAYER-SLICE",
+  "title_ru": "Исследовать функцию последовательно через API, UI и среду",
+  "statement_ru": "Строить exploratory charter вокруг риска, исследовать отдельные части системы и повторять проход после уточнения модели; API и UI observations связывать, не подменяя одно другим.",
+  "source_refs": [
+    {
+      "source_id": "SRC-MOHAN-FULL-STACK-TESTING",
+      "locator": "локальный PDF, страницы PDF 39–73, глава 2"
+    }
+  ],
+  "risk_tags": [
+    "full-stack-layering"
+  ],
+  "technique_ids": [
+    "exploratory-charter",
+    "scenario-testing"
+  ],
+  "coverage_criteria": [
+    "vertical-user-flow"
+  ],
+  "applicability": [
+    "Поведение реализовано, но полная модель и границы ещё не доказаны."
+  ],
+  "rejection_conditions": [
+    "Проводится детерминированный regression run по уже принятому контракту."
+  ],
+  "limitations": [
+    "Exploration создаёт гипотезы и evidence, но не нормативный expected result."
+  ],
+  "conflict_ids": [],
+  "freshness": {
+    "status": "current",
+    "normative": true,
+    "reviewed_at": "2026-08-07"
+  },
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "slider_example_ids": []
+}

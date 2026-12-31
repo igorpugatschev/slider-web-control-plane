@@ -1,0 +1,41 @@
+{
+  "applicability": [
+    "Есть комбинаторный взрыв независимых факторов и ограничения комбинаций."
+  ],
+  "conflict_ids": [],
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "coverage_criteria": [
+    "selected-t-way-coverage"
+  ],
+  "example_ids": [],
+  "freshness": {
+    "normative": true,
+    "reviewed_at": "2026-07-30",
+    "status": "current"
+  },
+  "knowledge_id": "K-COPELAND-PAIRWISE-SEEDS",
+  "limitations": [
+    "Pairwise не гарантирует покрытие взаимодействий выше выбранной силы."
+  ],
+  "rejection_conditions": [
+    "Комбинаций мало либо каждая задаёт отдельное бизнес-правило."
+  ],
+  "risk_tags": [
+    "decision-rules"
+  ],
+  "schema_version": 1,
+  "source_refs": [
+    {
+      "locator": "локальный PDF, страницы PDF 45–51, глава о pairwise testing",
+      "source_id": "SRC-COPELAND"
+    }
+  ],
+  "statement_ru": "Pairwise сокращает большую матрицу, но частые, исторически дефектные и критичные комбинации добавляются как обязательные seeds.",
+  "technique_ids": [
+    "combinatorial-testing"
+  ],
+  "title_ru": "Дополнять pairwise обязательными риск-сценариями"
+}

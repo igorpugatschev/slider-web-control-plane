@@ -1,0 +1,43 @@
+{
+  "applicability": [
+    "Проверяется пользовательская функция с бизнес-критичным workflow."
+  ],
+  "conflict_ids": [],
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "coverage_criteria": [
+    "critical-cfr-per-feature",
+    "keyboard-focus-semantics"
+  ],
+  "example_ids": [],
+  "freshness": {
+    "normative": true,
+    "reviewed_at": "2026-08-07",
+    "status": "current"
+  },
+  "knowledge_id": "K-MOHAN-CFR-PER-FEATURE",
+  "limitations": [
+    "Методика требует внешних принятых порогов; сама книга не задаёт product oracle конкретного приложения."
+  ],
+  "rejection_conditions": [
+    "Категория доказанно не относится к выбранному поведению и residual risk записан."
+  ],
+  "risk_tags": [
+    "cross-functional-quality",
+    "keyboard-accessibility"
+  ],
+  "schema_version": 1,
+  "source_refs": [
+    {
+      "locator": "локальный PDF, страницы PDF 250–344, главы 8–10",
+      "source_id": "SRC-MOHAN-FULL-STACK-TESTING"
+    }
+  ],
+  "statement_ru": "Для критичного пользовательского сценария явно классифицировать применимость performance, security, accessibility, usability и observability, выбрать измеримый критерий либо зафиксировать обоснованное NOT_APPLICABLE.",
+  "technique_ids": [
+    "cross-functional-scenario-testing"
+  ],
+  "title_ru": "Привязывать cross-functional риски к каждой функции"
+}

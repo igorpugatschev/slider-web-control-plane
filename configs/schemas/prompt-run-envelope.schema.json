@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "prompt-run-envelope.schema.json",
+  "title": "Общий конверт запуска prompt-флоу",
+  "type": "object",
+  "required": ["schema_version", "run_id", "prompt_id", "mode", "status", "source_refs", "artifact_refs", "gaps", "payload"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "run_id": {"type": "string", "minLength": 1},
+    "prompt_id": {"type": "string", "minLength": 1},
+    "mode": {"type": "string", "minLength": 1},
+    "status": {"enum": ["PREPARING", "ACTIVE", "BLOCKED", "COMPLETE", "FAILED"]},
+    "started_at": {"type": ["string", "null"]},
+    "completed_at": {"type": ["string", "null"]},
+    "source_refs": {"type": "array", "items": {"type": "string"}},
+    "artifact_refs": {"type": "array", "items": {"type": "string"}},
+    "gaps": {"type": "array", "items": {"type": "object"}},
+    "payload": {"type": "object"}
+  },
+  "additionalProperties": false
+}

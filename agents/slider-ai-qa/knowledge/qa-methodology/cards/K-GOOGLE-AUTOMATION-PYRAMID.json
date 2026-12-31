@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "knowledge_id": "K-GOOGLE-AUTOMATION-PYRAMID",
+  "title_ru": "Сохранять быстрый локальный слой и точечные вертикали",
+  "statement_ru": "Основное детерминированное покрытие размещается ниже, а E2E подтверждает только ключевые сквозные риски.",
+  "source_refs": [
+    {
+      "source_id": "SRC-GOOGLE-TESTS",
+      "locator": "локальный PDF, страницы PDF 35–42, разделы об automation и test sizes"
+    }
+  ],
+  "risk_tags": [
+    "persistence"
+  ],
+  "technique_ids": [
+    "scenario-testing"
+  ],
+  "coverage_criteria": [
+    "vertical-user-flow"
+  ],
+  "applicability": [
+    "Функция имеет локальную логику и отдельный интеграционный риск."
+  ],
+  "rejection_conditions": [
+    "Результат доступен только через реальный внешний интерфейс."
+  ],
+  "limitations": [
+    "Нижний слой не заменяет deployed runtime evidence."
+  ],
+  "conflict_ids": [],
+  "freshness": {
+    "status": "current",
+    "normative": true,
+    "reviewed_at": "2026-07-30"
+  },
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "slider_example_ids": [
+    "EX-PERSISTENCE-GROUP-TEXT"
+  ]
+}

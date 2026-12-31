@@ -1,0 +1,41 @@
+{
+  "applicability": [
+    "Функция имеет локальную логику и отдельный интеграционный риск."
+  ],
+  "conflict_ids": [],
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "coverage_criteria": [
+    "vertical-user-flow"
+  ],
+  "example_ids": [],
+  "freshness": {
+    "normative": true,
+    "reviewed_at": "2026-07-30",
+    "status": "current"
+  },
+  "knowledge_id": "K-GOOGLE-AUTOMATION-PYRAMID",
+  "limitations": [
+    "Нижний слой не заменяет deployed runtime evidence."
+  ],
+  "rejection_conditions": [
+    "Результат доступен только через реальный внешний интерфейс."
+  ],
+  "risk_tags": [
+    "persistence"
+  ],
+  "schema_version": 1,
+  "source_refs": [
+    {
+      "locator": "локальный PDF, страницы PDF 35–42, разделы об automation и test sizes",
+      "source_id": "SRC-GOOGLE-TESTS"
+    }
+  ],
+  "statement_ru": "Основное детерминированное покрытие размещается ниже, а E2E подтверждает только ключевые сквозные риски.",
+  "technique_ids": [
+    "scenario-testing"
+  ],
+  "title_ru": "Сохранять быстрый локальный слой и точечные вертикали"
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "knowledge_id": "K-SAVIN-EXPECTED-ACTUAL",
+  "title_ru": "Разделять ожидаемый и фактический результат",
+  "statement_ru": "Тест-кейс и bug report явно показывают внешний источник ожидания и отдельно наблюдаемый симптом.",
+  "source_refs": [
+    {
+      "source_id": "SRC-SAVIN",
+      "locator": "локальный PDF, страницы PDF 19–22, разделы о структуре теста и результата"
+    }
+  ],
+  "risk_tags": [
+    "oracle-metamorphic"
+  ],
+  "technique_ids": [
+    "scenario-testing"
+  ],
+  "coverage_criteria": [
+    "vertical-user-flow"
+  ],
+  "applicability": [
+    "Нужно вынести продуктовый verdict по пользовательскому поведению."
+  ],
+  "rejection_conditions": [
+    "Нет независимого источника ожидания."
+  ],
+  "limitations": [
+    "Формат отчёта не доказывает правильность самого oracle."
+  ],
+  "conflict_ids": [],
+  "freshness": {
+    "status": "current",
+    "normative": true,
+    "reviewed_at": "2026-07-30"
+  },
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "slider_example_ids": [
+    "EX-METAMORPHIC-SCALE"
+  ]
+}

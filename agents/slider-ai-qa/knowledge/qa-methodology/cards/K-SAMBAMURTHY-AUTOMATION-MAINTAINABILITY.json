@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "knowledge_id": "K-SAMBAMURTHY-AUTOMATION-MAINTAINABILITY",
+  "title_ru": "Включать диагностичность и сопровождение в automation strategy",
+  "statement_ru": "Автоматизированная проверка считается готовой только при воспроизводимом окружении, изолированных данных, понятном failure evidence, контролируемом cleanup и владельце поддержки; скорость запуска сама по себе недостаточна.",
+  "source_refs": [{"source_id": "SRC-SAMBAMURTHY-AUTOMATION", "locator": "локальный PDF, страницы PDF 41–50 и 313–345, strategy и common pitfalls"}],
+  "risk_tags": ["test-suite-maintainability", "automation-value"],
+  "technique_ids": ["automation-candidate-analysis"],
+  "coverage_criteria": ["automation-benefit-cost-fit", "order-independent-repeatable"],
+  "applicability": ["Проектируется постоянный regression test или изменяется test framework."],
+  "rejection_conditions": ["Краткоживущий characterization probe, который явно не переносится в regression suite."],
+  "limitations": ["Организационный owner и бюджет задаются проектом, а не методологией."],
+  "conflict_ids": [],
+  "freshness": {"status": "current", "normative": true, "reviewed_at": "2026-08-26"},
+  "copyright": {"form": "own-paraphrase", "verbatim_quote": false},
+  "slider_example_ids": []
+}

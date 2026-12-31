@@ -1,0 +1,15 @@
+[
+  {
+    "providerID": "openai",
+    "label": "Codex",
+    "email": "first@example.test",
+    "credentialID": "cred_REPLACEFIRST"
+  },
+  {
+    "providerID": "openai-chatgpt",
+    "label": "ChatGPT",
+    "modelLabel": "ChatGPT: second@example.test",
+    "email": "second@example.test",
+    "credentialID": "cred_REPLACESECOND"
+  }
+]

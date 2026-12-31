@@ -1,0 +1,41 @@
+{
+  "applicability": [
+    "Симптом зависит от браузера, viewport или способа ввода."
+  ],
+  "conflict_ids": [],
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "coverage_criteria": [
+    "selected-t-way-coverage"
+  ],
+  "example_ids": [],
+  "freshness": {
+    "normative": true,
+    "reviewed_at": "2026-07-30",
+    "status": "current"
+  },
+  "knowledge_id": "K-SAVIN-BROWSER-ENVIRONMENT",
+  "limitations": [
+    "Полное декартово произведение окружений обычно избыточно."
+  ],
+  "rejection_conditions": [
+    "Поведение воспроизводится на уровне API независимо от UI-среды."
+  ],
+  "risk_tags": [
+    "keyboard-accessibility"
+  ],
+  "schema_version": 1,
+  "source_refs": [
+    {
+      "locator": "локальный PDF, страницы PDF 100–124, разделы о web-окружении и браузерах",
+      "source_id": "SRC-SAVIN"
+    }
+  ],
+  "statement_ru": "Для UI-дефекта сохранить browser, viewport и входной режим только там, где они способны изменить результат.",
+  "technique_ids": [
+    "combinatorial-testing"
+  ],
+  "title_ru": "Фиксировать релевантное browser-окружение воспроизведения"
+}

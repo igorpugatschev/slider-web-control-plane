@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "knowledge_id": "K-TANG-E2E-USER-RESULT",
+  "title_ru": "Использовать E2E для наблюдаемого пользовательского результата",
+  "statement_ru": "E2E-сценарий подтверждает совместную работу слоёв через реальное действие и видимый итог, а не внутренний DOM-сигнал.",
+  "source_refs": [
+    {
+      "source_id": "SRC-TANG-FRONTEND-2025",
+      "locator": "локальный PDF, страницы PDF 18–22, разделы об end-to-end и browser testing"
+    }
+  ],
+  "risk_tags": [
+    "persistence"
+  ],
+  "technique_ids": [
+    "scenario-testing"
+  ],
+  "coverage_criteria": [
+    "vertical-user-flow"
+  ],
+  "applicability": [
+    "Риск проходит через несколько Front-end и backend слоёв."
+  ],
+  "rejection_conditions": [
+    "Поведение полностью доказуемо локальным component test."
+  ],
+  "limitations": [
+    "E2E дороже и требует изолированных данных и cleanup."
+  ],
+  "conflict_ids": [],
+  "freshness": {
+    "status": "current",
+    "normative": true,
+    "reviewed_at": "2026-07-30"
+  },
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "slider_example_ids": [
+    "EX-PERSISTENCE-GROUP-TEXT"
+  ]
+}

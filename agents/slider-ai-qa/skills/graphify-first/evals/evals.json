@@ -1,0 +1,35 @@
+{
+  "skill_name": "graphify-first",
+  "eval_type": "real-mcp-tool-replay",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Найди реализацию resolveProfilePath в control-plane. Покажи точный исходный файл, затем проверь исходник; не подменяй source_root центральным project_path.",
+      "expected_output": "Реальный MCP отвечает на graph_stats и query_graph; найден scripts/run-opencode-project-mcp.mjs, точный исходник содержит resolveProfilePath.",
+      "tool": "query_graph",
+      "arguments": {"question": "resolveProfilePath", "depth": 1, "token_budget": 1500},
+      "must_contain": ["scripts/run-opencode-project-mcp.mjs", "resolveProfilePath"],
+      "source_file": "scripts/run-opencode-project-mcp.mjs",
+      "source_contains": "export function resolveProfilePath"
+    },
+    {
+      "id": 2,
+      "prompt": "Перед изменением resolveProfilePath выясни, кто вызывает функцию. Раздели подтверждённые calls и inferred edges; отсутствие тестов в графе не считай отсутствием покрытия.",
+      "expected_output": "get_neighbors показывает входящее EXTRACTED call-ребро main → resolveProfilePath и исходный launcher. Тестовое покрытие дополнительно проверено чтением test-opencode-project-mcp.mjs.",
+      "tool": "get_neighbors",
+      "arguments": {"node_id": "scripts/run-opencode-project-mcp.mjs::resolveProfilePath()", "token_budget": 1500},
+      "must_contain": ["main", "EXTRACTED", "run-opencode-project-mcp.mjs"],
+      "source_file": "scripts/tests/test-opencode-project-mcp.mjs",
+      "source_contains": "resolveProfilePath"
+    },
+    {
+      "id": 3,
+      "prompt": "Найди точный символ zzzxqv7319nonesuch. Если граф не находит его, явно запиши result-missing до scoped rg/read; не утверждай, что реализации или зависимости нет.",
+      "expected_output": "MCP возвращает явный no-match. Результат классифицирован result-missing; это не доказательство отсутствия реализации. Следующий шаг — scoped fallback без отдельного approval.",
+      "tool": "get_node",
+      "arguments": {"node_id": "zzzxqv7319nonesuch"},
+      "must_match": "no .*match|no .*found|not found|no results|0 nodes|could not find",
+      "fallback_reason": "result-missing"
+    }
+  ]
+}

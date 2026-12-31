@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "language": "ru",
+  "methods": [
+    {
+      "method_id": "atomic-binary-rubrics",
+      "description_ru": "Декомпозировать общую оценку слайда на небольшие проверяемые вопросы с бинарным результатом и конкретным evidence.",
+      "source_ids": ["SRC-PRESENTBENCH", "SRC-PPT-EVAL"],
+      "applicability": ["Есть task-specific requirement и наблюдаемое условие."],
+      "limitations": ["Число зелёных пунктов не компенсирует пропуск критичного требования."]
+    },
+    {
+      "method_id": "editability-separate-from-pixels",
+      "description_ru": "Оценивать structural editability отдельно от visual similarity: типы объектов, hierarchy, relationships и возможность редактирования.",
+      "source_ids": ["SRC-SLIDESGEN-BENCH", "SRC-ECMA-376"],
+      "applicability": ["PPTX экспортируется или проходит round-trip."],
+      "limitations": ["Structural read-back не заменяет PowerPoint visual/runtime oracle."]
+    },
+    {
+      "method_id": "action-entity-guard-result",
+      "description_ru": "Описывать команду как action над entity с guard и ожидаемым observable result, сохраняя document context.",
+      "source_ids": ["SRC-SEMANTIC-INTERPRETER"],
+      "applicability": ["Редактирование выполняется пользовательской командой или последовательностью действий."],
+      "limitations": ["Исследовательский DSL не является спецификацией PowerPoint UI."]
+    },
+    {
+      "method_id": "powerpoint-grounded-visual-metrics",
+      "description_ru": "Применять pixel/layout metrics только относительно явно полученного PowerPoint ground truth и stable task-specific properties.",
+      "source_ids": ["SRC-SLIDESGEN-BENCH", "SRC-PPTX-RENDERER", "SRC-PPT-EVAL"],
+      "applicability": ["Есть одинаковое окружение render и эталон PowerPoint."],
+      "limitations": ["Без ground truth метрика измеряет лишь сходство двух неизвестных renderers."]
+    },
+    {
+      "method_id": "multi-turn-editing",
+      "description_ru": "Проверять последовательные изменения одного документа, сохраняя контекст, identity entities и результат предыдущего шага.",
+      "source_ids": ["SRC-DECKBENCH", "SRC-SEMANTIC-INTERPRETER"],
+      "applicability": ["Пользователь уточняет или изменяет ранее созданную presentation."],
+      "limitations": ["Нужно отделять накопленный state drift от ошибки текущего шага."]
+    },
+    {
+      "method_id": "roundtrip-degradation-inventory",
+      "description_ru": "После export/open/edit/save/reopen классифицировать потери по geometry, style, content, hierarchy, relationships, editability и runtime behavior.",
+      "source_ids": ["SRC-PPT-EVAL", "SRC-DECKBENCH", "SRC-SLIDESGEN-BENCH"],
+      "applicability": ["Проверяется PPTX compatibility или полный round-trip."],
+      "limitations": ["Не смешивать unsupported feature с дефектом без доказанного parity contract."]
+    }
+  ]
+}

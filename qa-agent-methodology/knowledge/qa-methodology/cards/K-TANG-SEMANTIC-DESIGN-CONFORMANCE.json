@@ -1,0 +1,43 @@
+{
+  "applicability": [
+    "Есть Figma, design system или принятый визуальный baseline."
+  ],
+  "conflict_ids": [],
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "coverage_criteria": [
+    "semantic-design-conformance",
+    "stable-visual-region"
+  ],
+  "example_ids": [],
+  "freshness": {
+    "normative": true,
+    "reviewed_at": "2026-08-26",
+    "status": "current"
+  },
+  "knowledge_id": "K-TANG-SEMANTIC-DESIGN-CONFORMANCE",
+  "limitations": [
+    "Manual review сохраняется, когда автоматическая проверка не может надёжно отличить существенное расхождение от browser rendering noise."
+  ],
+  "rejection_conditions": [
+    "Нет нормативного design oracle либо сравниваются только нестабильные декоративные пиксели."
+  ],
+  "risk_tags": [
+    "canvas-geometry",
+    "cross-functional-quality"
+  ],
+  "schema_version": 1,
+  "source_refs": [
+    {
+      "locator": "локальный PDF, страницы PDF 20–27 и разделы о visual testing",
+      "source_id": "SRC-TANG-FRONTEND-2025"
+    }
+  ],
+  "statement_ru": "Design oracle проверяет композицию, взаимное расположение, размеры, отступы, типографическую роль, состояния, overlap и overflow; естественные различия raster rendering не являются дефектом, а стабильное заметное нарушение макета является visual regression.",
+  "technique_ids": [
+    "scenario-testing"
+  ],
+  "title_ru": "Проверять существенное соответствие UI макету без pixel-perfect"
+}

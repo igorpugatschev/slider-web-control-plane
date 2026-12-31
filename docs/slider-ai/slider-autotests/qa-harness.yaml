@@ -1,0 +1,36 @@
+projects:
+  codexcli:
+    path: /Volumes/SliderCS/slider/slider-web-control-plane
+    writable: true
+  slider_autotests:
+    path_resolver: scripts/resolve-slider-autotests-path.sh
+    writable: true
+    impact_mapping: impact_mapping.json
+  slider_qa_docs:
+    path: /Volumes/SliderCS/slider/slider-qa-docs
+    writable: true
+  slider_sources:
+    writable: false
+    repos:
+      slider_web_editor: /Volumes/SliderCS/slider/slider-web-editor
+      flask_webeditor: /Volumes/SliderCS/slider/flask-slider-webeditor
+      dashboard_frontend: /Volumes/SliderCS/slider/slider-ai-dashboard-frontend
+      landing_frontend: /Volumes/SliderCS/slider/slider-ai-frontend-landing
+      web_search_yandex: /Volumes/SliderCS/slider/web_search_yandex
+      pptx_converter_service: /Volumes/SliderCS/slider/pptx-converter-service
+
+reports:
+  root: /Volumes/SliderCS/slider/slider-web-control-plane/.reports/qa-harness
+
+risk_domains:
+  auth: P0
+  user: P0
+  payment: P0
+  editor: P1
+  dashboard: P1
+  pptx: P2
+  template: P2
+  notification: P2
+  admin: P3
+  internal: P3
+  health: NONE

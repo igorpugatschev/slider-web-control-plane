@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "knowledge_id": "K-MOHAN-DATA-END-TO-END",
+  "title_ru": "Проверять качество данных по всей цепочке",
+  "statement_ru": "Для data-flow моделировать источник, преобразования, промежуточное хранение, конечного потребителя и независимый read-back; отдельно проверять полноту, корректность, согласованность и своевременность данных.",
+  "source_refs": [
+    {
+      "source_id": "SRC-MOHAN-FULL-STACK-TESTING",
+      "locator": "локальный PDF, страницы PDF 151–186, глава 5"
+    }
+  ],
+  "risk_tags": [
+    "data-quality",
+    "persistence"
+  ],
+  "technique_ids": [
+    "data-pipeline-testing",
+    "scenario-testing"
+  ],
+  "coverage_criteria": [
+    "source-transform-sink-readback",
+    "persistence-reload-readback"
+  ],
+  "applicability": [
+    "Функция импортирует, генерирует, преобразует или сохраняет пользовательские данные."
+  ],
+  "rejection_conditions": [
+    "Проверяется чистая функция без persistence или передачи данных."
+  ],
+  "limitations": [
+    "Необходимо различать product data defect и задержку или недоступность инфраструктуры."
+  ],
+  "conflict_ids": [],
+  "freshness": {
+    "status": "current",
+    "normative": true,
+    "reviewed_at": "2026-08-07"
+  },
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "slider_example_ids": []
+}

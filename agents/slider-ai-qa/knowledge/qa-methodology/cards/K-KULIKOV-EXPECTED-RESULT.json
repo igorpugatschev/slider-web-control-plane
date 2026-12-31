@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "knowledge_id": "K-KULIKOV-EXPECTED-RESULT",
+  "title_ru": "Фиксировать проверяемый ожидаемый результат до запуска",
+  "statement_ru": "Ожидание должно быть наблюдаемым и происходить из требования, исходного кода или подтверждённого runtime-контракта.",
+  "source_refs": [
+    {
+      "source_id": "SRC-KULIKOV-327",
+      "locator": "локальный PDF, страницы PDF 116–124, раздел об ожидаемых результатах теста"
+    }
+  ],
+  "risk_tags": [
+    "oracle-metamorphic"
+  ],
+  "technique_ids": [
+    "scenario-testing"
+  ],
+  "coverage_criteria": [
+    "vertical-user-flow"
+  ],
+  "applicability": [
+    "Для действия существует внешний источник ожидаемого поведения."
+  ],
+  "rejection_conditions": [
+    "Ожидание сформулировано только по фактическому результату текущего запуска."
+  ],
+  "limitations": [
+    "Методика помогает оформить oracle, но сама не является product oracle."
+  ],
+  "conflict_ids": [],
+  "freshness": {
+    "status": "current",
+    "normative": true,
+    "reviewed_at": "2026-07-30"
+  },
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "slider_example_ids": [
+    "EX-METAMORPHIC-SCALE"
+  ]
+}

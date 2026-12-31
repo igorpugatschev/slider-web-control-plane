@@ -1,0 +1,10 @@
+interface:
+  display_name: "Slider Context Engineering"
+  short_description: "Graphify и Context7 для QA/SDET-контекста"
+policy:
+  allow_implicit_invocation: true
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "graphify"
+      description: "Локальный граф реализации, зависимостей и документов"

@@ -1,0 +1,58 @@
+pilot:
+  status: NOT_RUN
+  status_enum: [NOT_RUN, PASS, FAIL, BLOCKED]
+  availability_enum: [NOT_RUN, AVAILABLE, UNAVAILABLE]
+  source_ref: "<FEATURE_REF>"
+  source_sha: "<FEATURE_SHA>"
+  remote_alias: "<REMOTE_ALIAS>"
+  remote_host_verified: NOT_RUN
+  local_codex_config: NOT_RUN
+  local_codex_config_enum: [IGNORED_PRESENT, ABSENT, BLOCKED]
+  windows_version: "<WINDOWS_VERSION>"
+  pwsh_version: "<POWERSHELL_VERSION>"
+  local_paths_redacted: NOT_RUN
+profile:
+  ignored_check: NOT_RUN
+  zones:
+    codexCli: NOT_RUN
+    chartsAutotests: NOT_RUN
+    sliderChartsMsOffice: NOT_RUN
+    sliderChartsCore: NOT_RUN
+syntax:
+  invoke_codex_hook: NOT_RUN
+  credential_helper: NOT_RUN
+  credential_helper_executed: NOT_RUN
+cases:
+  pre_task:
+    status: NOT_RUN
+    exit: "<EXIT_CODE>"
+  malformed_profile:
+    status: NOT_RUN
+    exit: "<EXIT_CODE>"
+  readonly_product_write:
+    status: NOT_RUN
+    exit: "<EXIT_CODE>"
+  traversal:
+    status: NOT_RUN
+    exit: "<EXIT_CODE>"
+  charts_write:
+    status: NOT_RUN
+    exit: "<EXIT_CODE>"
+  product_read:
+    status: NOT_RUN
+    exit: "<EXIT_CODE>"
+  staged_secret_filenames:
+    status: NOT_RUN
+    exit: "<EXIT_CODE>"
+    contents_exposed: NOT_RUN
+guards:
+  execution_policy: NOT_RUN
+  path_environment: NOT_RUN
+  registry: NOT_RUN
+  services: NOT_RUN
+  credential_state: NOT_RUN
+cleanup:
+  temporary_profile: NOT_RUN
+  temporary_repository: NOT_RUN
+  ignored_result_retained: NOT_RUN
+verdict: NOT_RUN

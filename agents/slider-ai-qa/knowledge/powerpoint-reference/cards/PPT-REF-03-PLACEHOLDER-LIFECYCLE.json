@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "reference_id": "PPT-REF-03-PLACEHOLDER-LIFECYCLE",
+  "category": "placeholder-lifecycle",
+  "title_ru": "Жизненный цикл placeholder",
+  "entities": ["placeholder", "slide-layout", "slide", "shape"],
+  "claims": [{"claim_id": "C01", "text_ru": "Placeholder является типизированным shape, связанным с layout/master role и предназначенным для определённого вида содержимого.", "source_ids": ["SRC-MS-SUPPORT", "SRC-ECMA-376"], "normative": true}],
+  "invariants": [{"invariant_id": "I01", "text_ru": "Placeholder identity/type и вставленное содержимое проверяются как разные свойства.", "source_ids": ["SRC-ECMA-376"]}],
+  "states": [{"state_id": "empty-filled-overridden", "description_ru": "Placeholder пуст, заполнен содержимым либо имеет локальные overrides.", "source_ids": ["SRC-MS-SUPPORT", "SRC-ECMA-376"]}],
+  "transitions": [{"transition_id": "T01", "description_ru": "Пустой placeholder → вставка содержимого → заполненный placeholder с сохраняемой role/type linkage.", "source_ids": ["SRC-MS-SUPPORT", "SRC-ECMA-376"]}],
+  "oracle_chain": {
+    "visible": {"expectation_ru": "Подсказка пустого placeholder сменяется вставленным содержимым.", "source_ids": ["SRC-MS-SUPPORT"]},
+    "model": {"expectation_ru": "Placeholder type/index и содержимое читаются раздельно.", "source_ids": ["SRC-ECMA-376"]},
+    "persistence": {"expectation_ru": "После reopen сохраняются содержимое и применимая placeholder linkage.", "source_ids": ["SRC-ECMA-376"]},
+    "pptx_readback": {"expectation_ru": "Read-back подтверждает placeholder properties и shape content.", "source_ids": ["SRC-OPENXML-SDK", "SRC-ECMA-376"]},
+    "runtime": {"expectation_ru": "PowerPoint позволяет продолжить редактирование заполненного placeholder.", "source_ids": ["SRC-MS-SUPPORT"]}
+  },
+  "platform_caveats": [{"caveat_id": "P01", "description_ru": "Набор placeholder controls зависит от layout и platform UI.", "source_ids": ["SRC-MS-SUPPORT"]}],
+  "slider_mapping": {"status": "CANDIDATE", "notes_ru": "При тест-дизайне шаблонов требуется доказать собственную Slider identity model."}
+}

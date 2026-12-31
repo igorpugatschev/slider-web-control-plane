@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "reference_id": "PPT-REF-01-TEMPLATE-IDENTITY",
+  "category": "template-identity-instantiate",
+  "title_ru": "Идентичность шаблона и создание презентации",
+  "entities": ["template", "presentation"],
+  "claims": [{"claim_id": "C01", "text_ru": "Шаблон служит исходной основой для создания новой презентации; идентичность результата нужно проверять отдельно от исходного шаблона.", "source_ids": ["SRC-MS-SUPPORT"], "normative": true}],
+  "invariants": [{"invariant_id": "I01", "text_ru": "Созданная презентация должна иметь собственное сохраняемое состояние, не подменяемое идентичностью шаблона.", "source_ids": ["SRC-MS-SUPPORT", "SRC-ECMA-376"]}],
+  "states": [{"state_id": "template-selected", "description_ru": "Выбран шаблон до создания новой presentation.", "source_ids": ["SRC-MS-SUPPORT"]}],
+  "transitions": [{"transition_id": "T01", "description_ru": "Выбор template → создание → новая presentation с перенесённой основой оформления.", "source_ids": ["SRC-MS-SUPPORT"]}],
+  "oracle_chain": {
+    "visible": {"expectation_ru": "Новая presentation визуально стартует с выбранной template-основы.", "source_ids": ["SRC-MS-SUPPORT"]},
+    "model": {"expectation_ru": "Модель различает template source и созданную presentation.", "source_ids": ["SRC-MS-SUPPORT", "SRC-MS-POWERPOINT-JS"]},
+    "persistence": {"expectation_ru": "Изменения новой presentation сохраняются как её состояние.", "source_ids": ["SRC-MS-POWERPOINT-VBA"]},
+    "pptx_readback": {"expectation_ru": "PPTX package содержит presentation/slide parts результата.", "source_ids": ["SRC-ECMA-376"]},
+    "runtime": {"expectation_ru": "PowerPoint открывает результат как presentation, пригодную для дальнейшего редактирования.", "source_ids": ["SRC-MS-SUPPORT"]}
+  },
+  "platform_caveats": [{"caveat_id": "P01", "description_ru": "UI создания из template может различаться между Windows, macOS и web.", "source_ids": ["SRC-MS-SUPPORT"]}],
+  "slider_mapping": {"status": "UNKNOWN", "notes_ru": "Parity Slider AI не исследована этой карточкой."}
+}

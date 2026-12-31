@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "knowledge_id": "K-KANER-REGRESSION-CHANGE",
+  "title_ru": "Связывать регрессию с причиной и областью изменения",
+  "statement_ru": "Повторная проверка должна включать исходный дефект, соседние входы и функции, затронутые той же причиной.",
+  "source_refs": [
+    {
+      "source_id": "SRC-KANER-FALK-NGUYEN",
+      "locator": "локальный PDF, страницы PDF 101–104, раздел о regression testing"
+    }
+  ],
+  "risk_tags": [
+    "defect-regression"
+  ],
+  "technique_ids": [
+    "defect-based-regression"
+  ],
+  "coverage_criteria": [
+    "minimal-counterexample-and-neighbors"
+  ],
+  "applicability": [
+    "Есть подтверждённый дефект либо изменение с известной причинной областью."
+  ],
+  "rejection_conditions": [
+    "Область изменения неизвестна и impact analysis не выполнен."
+  ],
+  "limitations": [
+    "Не заменяет независимое воспроизведение исходного дефекта."
+  ],
+  "conflict_ids": [],
+  "freshness": {
+    "status": "current",
+    "normative": true,
+    "reviewed_at": "2026-07-30"
+  },
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "slider_example_ids": [
+    "EX-DEFECT-REGRESSION-COLOR-GRADIENT"
+  ]
+}

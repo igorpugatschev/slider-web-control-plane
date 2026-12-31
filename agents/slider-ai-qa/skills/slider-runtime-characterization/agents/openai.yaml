@@ -1,0 +1,4 @@
+interface:
+  display_name: "Slider AI Runtime Characterization"
+  short_description: "Исследует поведение исполняемыми probes всех слоёв"
+  default_prompt: "Используй $slider-runtime-characterization для выполнения unit, component, API, UI или E2E probes одной задачи Slider AI и анализа actual behavior без product verdict."

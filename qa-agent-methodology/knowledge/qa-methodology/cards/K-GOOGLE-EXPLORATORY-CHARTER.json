@@ -1,0 +1,41 @@
+{
+  "applicability": [
+    "Поведение неизвестно, требования неполны или риск новый."
+  ],
+  "conflict_ids": [],
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "coverage_criteria": [
+    "vertical-user-flow"
+  ],
+  "example_ids": [],
+  "freshness": {
+    "normative": true,
+    "reviewed_at": "2026-07-30",
+    "status": "current"
+  },
+  "knowledge_id": "K-GOOGLE-EXPLORATORY-CHARTER",
+  "limitations": [
+    "Исследовательское наблюдение не является подтверждённым дефектом."
+  ],
+  "rejection_conditions": [
+    "Контракт стабилен и уже покрыт воспроизводимыми сценариями."
+  ],
+  "risk_tags": [
+    "oracle-metamorphic"
+  ],
+  "schema_version": 1,
+  "source_refs": [
+    {
+      "locator": "локальный PDF, страницы PDF 24 и 43–45, разделы об exploratory testing",
+      "source_id": "SRC-GOOGLE-TESTS"
+    }
+  ],
+  "statement_ru": "Exploratory charter фиксирует цель, данные, наблюдения и stop condition; finding требует отдельного воспроизведения.",
+  "technique_ids": [
+    "exploratory-charter"
+  ],
+  "title_ru": "Ограничивать исследование конкретным риском и временем"
+}

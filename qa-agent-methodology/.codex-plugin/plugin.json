@@ -1,0 +1,32 @@
+{
+  "name": "qa-agent-methodology",
+  "version": "0.1.0",
+  "description": "Переносимая методология проектирования, ревью и оценки достаточности тестов.",
+  "author": {
+    "name": "igorpugatschev"
+  },
+  "repository": "https://github.com/igorpugatschev/qa-agent-methodology",
+  "license": "UNLICENSED",
+  "keywords": [
+    "qa",
+    "sdet",
+    "test-design",
+    "codex",
+    "graphify"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "QA Agent Methodology",
+    "shortDescription": "Проектирование тестов с доказуемым покрытием и oracle",
+    "longDescription": "Используйте универсальную QA-методологию для построения risk model, выбора техники тест-дизайна, определения независимого oracle, размещения проверок по пирамиде и доказательства достаточности покрытия.",
+    "developerName": "igorpugatschev",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read"
+    ],
+    "defaultPrompt": [
+      "Спроектируй минимальный достаточный набор тестов для этой функциональности",
+      "Проверь качество test design и найди недоказанные oracle или риски"
+    ]
+  }
+}

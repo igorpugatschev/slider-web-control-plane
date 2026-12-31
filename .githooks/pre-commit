@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+
+ROOT=$(git rev-parse --show-toplevel)
+cd "$ROOT"
+
+# Коммиты в main сериализуются main-lease (docs/slider-ai/parallel-writers.md).
+sh scripts/check-main-lease.sh
+
+node scripts/finalize-control-plane-change.mjs --check --fast --staged

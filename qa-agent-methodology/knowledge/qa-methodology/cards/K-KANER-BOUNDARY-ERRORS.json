@@ -1,0 +1,41 @@
+{
+  "applicability": [
+    "Известна допустимая область и её край."
+  ],
+  "conflict_ids": [],
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "coverage_criteria": [
+    "below-on-above"
+  ],
+  "example_ids": [],
+  "freshness": {
+    "normative": true,
+    "reviewed_at": "2026-07-30",
+    "status": "current"
+  },
+  "knowledge_id": "K-KANER-BOUNDARY-ERRORS",
+  "limitations": [
+    "Не покрывает ошибки взаимодействия нескольких границ."
+  ],
+  "rejection_conditions": [
+    "Граница предполагается без требования или source evidence."
+  ],
+  "risk_tags": [
+    "boundaries"
+  ],
+  "schema_version": 1,
+  "source_refs": [
+    {
+      "locator": "локальный PDF, страницы PDF 90–93, раздел о граничных проверках",
+      "source_id": "SRC-KANER-FALK-NGUYEN"
+    }
+  ],
+  "statement_ru": "После основного класса проверить значения и состояния около края, где чаще расходятся сравнения и преобразования.",
+  "technique_ids": [
+    "boundary-value-analysis"
+  ],
+  "title_ru": "Искать ошибки на краях допустимой области"
+}

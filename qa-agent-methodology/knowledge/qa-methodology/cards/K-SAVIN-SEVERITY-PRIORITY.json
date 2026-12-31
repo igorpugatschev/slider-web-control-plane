@@ -1,0 +1,41 @@
+{
+  "applicability": [
+    "Подтверждённый дефект требует triage и передачи владельцу."
+  ],
+  "conflict_ids": [],
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "coverage_criteria": [
+    "vertical-user-flow"
+  ],
+  "example_ids": [],
+  "freshness": {
+    "normative": true,
+    "reviewed_at": "2026-07-30",
+    "status": "current"
+  },
+  "knowledge_id": "K-SAVIN-SEVERITY-PRIORITY",
+  "limitations": [
+    "Методика не задаёт бизнес-приоритет без product owner."
+  ],
+  "rejection_conditions": [
+    "Наблюдение классифицировано как framework или environment failure."
+  ],
+  "risk_tags": [
+    "defect-regression"
+  ],
+  "schema_version": 1,
+  "source_refs": [
+    {
+      "locator": "локальный PDF, страницы PDF 32–36, разделы о серьёзности и приоритете",
+      "source_id": "SRC-SAVIN"
+    }
+  ],
+  "statement_ru": "Severity описывает ущерб продукту, priority — срочность решения; тестовый verdict не подменяет продуктовое решение.",
+  "technique_ids": [
+    "exploratory-charter"
+  ],
+  "title_ru": "Разделять влияние дефекта и порядок исправления"
+}

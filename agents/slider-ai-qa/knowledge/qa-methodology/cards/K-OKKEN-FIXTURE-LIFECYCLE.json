@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "knowledge_id": "K-OKKEN-FIXTURE-LIFECYCLE",
+  "title_ru": "Согласовывать scope фикстуры с lifecycle ресурса",
+  "statement_ru": "Scope выбирается по стоимости setup и допустимой области совместного состояния; расширять scope можно только при доказанной изоляции тестовых данных и надёжном teardown.",
+  "source_refs": [{"source_id": "SRC-OKKEN-PYTEST", "locator": "локальный PDF, страницы PDF 55–67, fixture scopes и dynamic scope"}],
+  "risk_tags": ["test-suite-maintainability", "unit-isolation"],
+  "technique_ids": ["fixture-lifecycle-design"],
+  "coverage_criteria": ["fixture-scope-matches-resource-lifecycle", "order-independent-repeatable"],
+  "applicability": ["Несколько pytest-тестов используют БД, browser, API client, account или дорогой generated resource."],
+  "rejection_conditions": ["Ресурс не разделяется и function scope уже дешёв и достаточен."],
+  "limitations": ["Точный API pytest и plugin behavior проверяются по актуальной официальной документации."],
+  "conflict_ids": [],
+  "freshness": {"status": "current-with-version-check", "normative": true, "reviewed_at": "2026-08-26"},
+  "copyright": {"form": "own-paraphrase", "verbatim_quote": false},
+  "slider_example_ids": []
+}

@@ -1,0 +1,41 @@
+{
+  "applicability": [
+    "Контракт содержит различимые классы невалидных входов."
+  ],
+  "conflict_ids": [],
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "coverage_criteria": [
+    "auth-ownership-negative-side-effect"
+  ],
+  "example_ids": [],
+  "freshness": {
+    "normative": true,
+    "reviewed_at": "2026-07-30",
+    "status": "current"
+  },
+  "knowledge_id": "K-KULIKOV-INVALID-CLASS",
+  "limitations": [
+    "Один invalid-класс не покрывает authorization и retry semantics."
+  ],
+  "rejection_conditions": [
+    "Несколько нарушений неразделимы по продуктовой логике."
+  ],
+  "risk_tags": [
+    "api-negative-contract"
+  ],
+  "schema_version": 1,
+  "source_refs": [
+    {
+      "locator": "локальный PDF, страницы PDF 104–114, разделы о негативных проверках и тестовых наборах",
+      "source_id": "SRC-KULIKOV-327"
+    }
+  ],
+  "statement_ru": "Негативный тест должен по возможности нарушать одно правило, чтобы отказ и отсутствие побочного эффекта имели однозначную причину.",
+  "technique_ids": [
+    "equivalence-partitioning"
+  ],
+  "title_ru": "Изменять одну причину невалидности за сценарий"
+}

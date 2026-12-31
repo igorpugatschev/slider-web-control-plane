@@ -1,0 +1,43 @@
+{
+  "applicability": [
+    "Проектируется постоянный regression test или изменяется test framework."
+  ],
+  "conflict_ids": [],
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "coverage_criteria": [
+    "automation-benefit-cost-fit",
+    "order-independent-repeatable"
+  ],
+  "example_ids": [],
+  "freshness": {
+    "normative": true,
+    "reviewed_at": "2026-08-26",
+    "status": "current"
+  },
+  "knowledge_id": "K-SAMBAMURTHY-AUTOMATION-MAINTAINABILITY",
+  "limitations": [
+    "Организационный owner и бюджет задаются проектом, а не методологией."
+  ],
+  "rejection_conditions": [
+    "Краткоживущий characterization probe, который явно не переносится в regression suite."
+  ],
+  "risk_tags": [
+    "test-suite-maintainability",
+    "automation-value"
+  ],
+  "schema_version": 1,
+  "source_refs": [
+    {
+      "locator": "локальный PDF, страницы PDF 41–50 и 313–345, strategy и common pitfalls",
+      "source_id": "SRC-SAMBAMURTHY-AUTOMATION"
+    }
+  ],
+  "statement_ru": "Автоматизированная проверка считается готовой только при воспроизводимом окружении, изолированных данных, понятном failure evidence, контролируемом cleanup и владельце поддержки; скорость запуска сама по себе недостаточна.",
+  "technique_ids": [
+    "automation-candidate-analysis"
+  ],
+  "title_ru": "Включать диагностичность и сопровождение в automation strategy"
+}

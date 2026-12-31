@@ -1,0 +1,41 @@
+{
+  "applicability": [
+    "Геометрическая граница вычисляется из других размеров или координат."
+  ],
+  "conflict_ids": [],
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "coverage_criteria": [
+    "geometry-boundary-overlap"
+  ],
+  "example_ids": [],
+  "freshness": {
+    "normative": true,
+    "reviewed_at": "2026-07-30",
+    "status": "current"
+  },
+  "knowledge_id": "K-COPELAND-DEPENDENT-DOMAIN",
+  "limitations": [
+    "Не определяет визуальный oracle без требования к layout."
+  ],
+  "rejection_conditions": [
+    "Параметры независимы и имеют собственные фиксированные лимиты."
+  ],
+  "risk_tags": [
+    "canvas-geometry"
+  ],
+  "schema_version": 1,
+  "source_refs": [
+    {
+      "locator": "локальный PDF, страницы PDF 32–33, раздел о множественных и зависимых границах",
+      "source_id": "SRC-COPELAND"
+    }
+  ],
+  "statement_ru": "Если допустимая координата или размер зависит от контейнера и масштаба, проверить отношения параметров, а не изолированное число.",
+  "technique_ids": [
+    "boundary-value-analysis"
+  ],
+  "title_ru": "Проверять зависимую геометрическую область внутри, на и вне границы"
+}

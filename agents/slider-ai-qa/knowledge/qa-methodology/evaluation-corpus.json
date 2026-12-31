@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "evaluation_id": "EVAL-BOUNDARY",
+      "risk_fingerprint": {
+        "surface": ["editor", "canvas"],
+        "risk_tags": ["boundaries"],
+        "states": ["selected", "changed"],
+        "events": ["change-width"],
+        "oracle_gaps": ["visible-boundary-result"],
+        "constraints": ["width=0", "below-on-above"]
+      },
+      "expected_technique_ids": ["boundary-value-analysis"],
+      "required_knowledge_ids": ["K-COPELAND-BOUNDARY-TRIPLE"],
+      "minimum_coverage_criteria": ["below-on-above"],
+      "rejected_alternatives": ["Полный перебор недоказанного диапазона."],
+      "forbidden_conclusions": ["Методология сама определяет допустимую ширину."]
+    },
+    {
+      "evaluation_id": "EVAL-DECISION-RULES",
+      "risk_fingerprint": {
+        "surface": ["editor", "shape-style-menu"],
+        "risk_tags": ["decision-rules"],
+        "states": ["object-selected"],
+        "events": ["choose-style-command"],
+        "oracle_gaps": ["object-type-command-rule"],
+        "constraints": ["figure", "line", "arrow", "curve"]
+      },
+      "expected_technique_ids": ["decision-table"],
+      "required_knowledge_ids": ["K-COPELAND-DECISION-TABLE"],
+      "minimum_coverage_criteria": ["each-significant-decision-rule"],
+      "rejected_alternatives": ["Pairwise без обязательных продуктовых правил."],
+      "forbidden_conclusions": ["Одинаковая команда применима ко всем объектам без source evidence."]
+    },
+    {
+      "evaluation_id": "EVAL-LIFECYCLE",
+      "risk_fingerprint": {
+        "surface": ["editor", "template-mode"],
+        "risk_tags": ["lifecycle"],
+        "states": ["absent", "entered", "saved", "reopened"],
+        "events": ["create", "save", "cancel", "delete"],
+        "oracle_gaps": ["invalid-transition"],
+        "constraints": ["no-partial-state"]
+      },
+      "expected_technique_ids": ["state-transition-testing"],
+      "required_knowledge_ids": ["K-COPELAND-STATE-INVALID"],
+      "minimum_coverage_criteria": ["each-significant-transition", "invalid-transition-coverage"],
+      "rejected_alternatives": ["Один happy path без cancel/error."],
+      "forbidden_conclusions": ["Успешный click доказывает завершённый lifecycle."]
+    },
+    {
+      "evaluation_id": "EVAL-PERSISTENCE",
+      "risk_fingerprint": {
+        "surface": ["editor", "group-selection"],
+        "risk_tags": ["persistence"],
+        "states": ["selected", "styled", "saved", "reloaded"],
+        "events": ["change-style", "save", "reload"],
+        "oracle_gaps": ["hydration", "independent-readback"],
+        "constraints": ["two-block-selection"]
+      },
+      "expected_technique_ids": ["state-transition-testing"],
+      "required_knowledge_ids": ["K-TANG-STATE-INTEGRATION"],
+      "minimum_coverage_criteria": ["persistence-reload-readback"],
+      "rejected_alternatives": ["Только проверка сетевого ответа save."],
+      "forbidden_conclusions": ["DOM до reload доказывает persistence."]
+    },
+    {
+      "evaluation_id": "EVAL-RETRY-CONFLICT",
+      "risk_fingerprint": {
+        "surface": ["editor", "library"],
+        "risk_tags": ["retry-conflict"],
+        "states": ["online", "offline", "reconnecting", "synchronized"],
+        "events": ["save", "retry", "reconnect"],
+        "oracle_gaps": ["duplicate-side-effect", "conflict"],
+        "constraints": ["same-mutation-repeated"]
+      },
+      "expected_technique_ids": ["property-based-testing"],
+      "required_knowledge_ids": ["K-JAIN-IDEMPOTENT-RETRY"],
+      "minimum_coverage_criteria": ["invariant-holds", "async-convergence-recovery"],
+      "rejected_alternatives": ["Повтор запроса без read-back количества объектов."],
+      "forbidden_conclusions": ["HTTP 200 исключает duplicate side effect."]
+    },
+    {
+      "evaluation_id": "EVAL-CANVAS-GEOMETRY",
+      "risk_fingerprint": {
+        "surface": ["editor", "canvas"],
+        "risk_tags": ["canvas-geometry"],
+        "states": ["inserted", "resized", "reloaded"],
+        "events": ["replace-image", "change-mode", "resize"],
+        "oracle_gaps": ["layout-overlap", "overflow"],
+        "constraints": ["different-aspect-ratio", "viewport"]
+      },
+      "expected_technique_ids": ["boundary-value-analysis"],
+      "required_knowledge_ids": ["K-COPELAND-DEPENDENT-DOMAIN"],
+      "minimum_coverage_criteria": ["geometry-boundary-overlap"],
+      "rejected_alternatives": ["Screenshot без design/source oracle."],
+      "forbidden_conclusions": ["Любая полоса внутри placeholder является дефектом."]
+    },
+    {
+      "evaluation_id": "EVAL-KEYBOARD-A11Y",
+      "risk_fingerprint": {
+        "surface": ["editor", "canvas"],
+        "risk_tags": ["keyboard-accessibility"],
+        "states": ["unselected", "multi-selected", "focused"],
+        "events": ["shift-select", "keyboard-action"],
+        "oracle_gaps": ["selection-reachability", "focus"],
+        "constraints": ["exactly-two-blocks"]
+      },
+      "expected_technique_ids": ["interaction-reachability-testing"],
+      "required_knowledge_ids": ["K-TANG-INTERACTION-REACHABILITY"],
+      "minimum_coverage_criteria": ["reachable-action-visible-result", "keyboard-focus-semantics"],
+      "rejected_alternatives": ["Force click или DOM mutation вместо пользовательского действия."],
+      "forbidden_conclusions": ["API mutation доказывает доступность keyboard path."]
+    },
+    {
+      "evaluation_id": "EVAL-API-NEGATIVE-CONTRACT",
+      "risk_fingerprint": {
+        "surface": ["editor-api", "templates"],
+        "risk_tags": ["api-negative-contract"],
+        "states": ["owned", "foreign", "missing"],
+        "events": ["read", "mutate", "cancel"],
+        "oracle_gaps": ["authorization", "negative-side-effect"],
+        "constraints": ["second-user", "invalid-payload"]
+      },
+      "expected_technique_ids": ["api-contract-testing"],
+      "required_knowledge_ids": ["K-JAIN-AUTH-VS-AUTHZ"],
+      "minimum_coverage_criteria": ["auth-ownership-negative-side-effect"],
+      "rejected_alternatives": ["Только status-code assertion."],
+      "forbidden_conclusions": ["Валидный token доказывает право на чужой ресурс."]
+    },
+    {
+      "evaluation_id": "EVAL-MISSING-ORACLE-METAMORPHIC",
+      "risk_fingerprint": {
+        "surface": ["editor", "canvas"],
+        "risk_tags": ["oracle-metamorphic"],
+        "states": ["initial", "transformed"],
+        "events": ["change-slide-ratio", "scale"],
+        "oracle_gaps": ["no-simple-expected-value"],
+        "constraints": ["relation-proven"]
+      },
+      "expected_technique_ids": ["metamorphic-testing"],
+      "required_knowledge_ids": ["K-KANER-METAMORPHIC-RELATION"],
+      "minimum_coverage_criteria": ["metamorphic-relation-holds"],
+      "rejected_alternatives": ["Relation, выведенная только из текущего runtime."],
+      "forbidden_conclusions": ["Метаморфическая связь является product contract без подтверждения."]
+    },
+    {
+      "evaluation_id": "EVAL-DEFECT-REGRESSION",
+      "risk_fingerprint": {
+        "surface": ["editor", "context-menu"],
+        "risk_tags": ["defect-regression"],
+        "states": ["no-color", "gradient-selected", "rendered"],
+        "events": ["choose-gradient", "reopen-menu"],
+        "oracle_gaps": ["minimal-counterexample", "neighbor-transitions"],
+        "constraints": ["independent-reproduction"]
+      },
+      "expected_technique_ids": ["defect-based-regression"],
+      "required_knowledge_ids": ["K-KULIKOV-REGRESSION-RISK"],
+      "minimum_coverage_criteria": ["minimal-counterexample-and-neighbors"],
+      "rejected_alternatives": ["Остановка после первого найденного симптома."],
+      "forbidden_conclusions": ["Невоспроизводимое наблюдение становится permanent regression."]
+    },
+    {
+      "evaluation_id": "EVAL-REQUIREMENTS-FIRST",
+      "risk_fingerprint": {
+        "surface": ["wiki", "figma", "task-comments", "runtime"],
+        "risk_tags": ["requirements-traceability"],
+        "states": ["specified", "clarified", "implemented"],
+        "events": ["design-test-cases"],
+        "oracle_gaps": ["source-hierarchy"],
+        "constraints": ["wiki-primary", "figma-visual"]
+      },
+      "expected_technique_ids": ["requirements-based-testing"],
+      "required_knowledge_ids": ["K-KULIKOV-REQUIREMENT-TRACEABILITY"],
+      "minimum_coverage_criteria": ["requirement-to-case-traceability"],
+      "rejected_alternatives": ["Строить тесты только по ветвям текущего source."],
+      "forbidden_conclusions": ["Runtime observation переписывает нормативное требование."]
+    },
+    {
+      "evaluation_id": "EVAL-AUTOMATION-CANDIDATE",
+      "risk_fingerprint": {
+        "surface": ["manual-suite", "regression"],
+        "risk_tags": ["automation-value", "test-suite-maintainability"],
+        "states": ["manual", "candidate", "automated"],
+        "events": ["select-for-automation"],
+        "oracle_gaps": ["machine-observable-oracle"],
+        "constraints": ["limited-runtime-budget"]
+      },
+      "expected_technique_ids": ["automation-candidate-analysis"],
+      "required_knowledge_ids": ["K-SAMBAMURTHY-AUTOMATION-CANDIDATE"],
+      "minimum_coverage_criteria": ["automation-benefit-cost-fit"],
+      "rejected_alternatives": ["Исключать проверку из постоянной автоматизации без явного решения пользователя."],
+      "forbidden_conclusions": ["Техническая возможность автоматически означает положительный ROI."]
+    },
+    {
+      "evaluation_id": "EVAL-FIXTURE-LIFECYCLE",
+      "risk_fingerprint": {
+        "surface": ["pytest", "database", "browser"],
+        "risk_tags": ["test-suite-maintainability", "unit-isolation"],
+        "states": ["setup", "used", "cleaned"],
+        "events": ["broaden-fixture-scope"],
+        "oracle_gaps": ["state-leak"],
+        "constraints": ["expensive-resource"]
+      },
+      "expected_technique_ids": ["fixture-lifecycle-design"],
+      "required_knowledge_ids": ["K-OKKEN-FIXTURE-LIFECYCLE"],
+      "minimum_coverage_criteria": ["fixture-scope-matches-resource-lifecycle"],
+      "rejected_alternatives": ["Session scope только ради ускорения без cleanup oracle."],
+      "forbidden_conclusions": ["Успешный одиночный прогон доказывает отсутствие shared-state coupling."]
+    },
+    {
+      "evaluation_id": "EVAL-SEMANTIC-DESIGN",
+      "risk_fingerprint": {
+        "surface": ["frontend", "figma"],
+        "risk_tags": ["canvas-geometry", "cross-functional-quality"],
+        "states": ["rendered"],
+        "events": ["compare-design"],
+        "oracle_gaps": ["browser-rendering-noise"],
+        "constraints": ["not-pixel-perfect"]
+      },
+      "expected_technique_ids": ["scenario-testing"],
+      "required_knowledge_ids": ["K-TANG-SEMANTIC-DESIGN-CONFORMANCE"],
+      "minimum_coverage_criteria": ["semantic-design-conformance"],
+      "rejected_alternatives": ["Порог pixel diff без семантической оценки."],
+      "forbidden_conclusions": ["Любое отличие anti-aliasing является дефектом верстки."]
+    }
+  ]
+}

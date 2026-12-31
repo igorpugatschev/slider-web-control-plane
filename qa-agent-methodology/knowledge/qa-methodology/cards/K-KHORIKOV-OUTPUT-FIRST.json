@@ -1,0 +1,44 @@
+{
+  "applicability": [
+    "Логику можно вызвать детерминированно с явными входами."
+  ],
+  "conflict_ids": [],
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "coverage_criteria": [
+    "observable-result-not-implementation",
+    "order-independent-repeatable"
+  ],
+  "example_ids": [],
+  "freshness": {
+    "normative": true,
+    "reviewed_at": "2026-08-07",
+    "status": "current"
+  },
+  "knowledge_id": "K-KHORIKOV-OUTPUT-FIRST",
+  "limitations": [
+    "Ради чистого теста нельзя нарушать ownership product source; используется доступный публичный seam или test-owned адаптер без копирования алгоритма."
+  ],
+  "rejection_conditions": [
+    "Ключевой риск заключается в реальном побочном эффекте или интеграции."
+  ],
+  "risk_tags": [
+    "unit-test-value",
+    "unit-isolation"
+  ],
+  "schema_version": 1,
+  "source_refs": [
+    {
+      "locator": "локальный PDF, страницы PDF 147–180, глава 6",
+      "source_id": "SRC-KHORIKOV-UNIT-TESTING"
+    }
+  ],
+  "statement_ru": "Если поведение можно выразить как детерминированное преобразование входа в выход, проверять результат без shared state и моков; state-based стиль использовать для значимого итогового состояния, interaction-based — только для внешней границы.",
+  "technique_ids": [
+    "output-based-testing",
+    "state-based-testing"
+  ],
+  "title_ru": "Предпочитать output-based unit-тест для чистой логики"
+}

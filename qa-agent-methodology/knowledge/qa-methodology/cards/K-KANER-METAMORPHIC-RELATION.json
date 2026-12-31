@@ -1,0 +1,41 @@
+{
+  "applicability": [
+    "Прямой oracle недоступен, но отношение между входами и результатами доказано."
+  ],
+  "conflict_ids": [],
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "coverage_criteria": [
+    "metamorphic-relation-holds"
+  ],
+  "example_ids": [],
+  "freshness": {
+    "normative": true,
+    "reviewed_at": "2026-07-30",
+    "status": "current"
+  },
+  "knowledge_id": "K-KANER-METAMORPHIC-RELATION",
+  "limitations": [
+    "Metamorphic relation не определяет абсолютную корректность каждого результата."
+  ],
+  "rejection_conditions": [
+    "Relation выведена из текущей реализации или субъективного наблюдения."
+  ],
+  "risk_tags": [
+    "oracle-metamorphic"
+  ],
+  "schema_version": 1,
+  "source_refs": [
+    {
+      "locator": "локальный PDF, страницы PDF 170–176, раздел об oracle problem",
+      "source_id": "SRC-KANER-FALK-NGUYEN"
+    }
+  ],
+  "statement_ru": "При отсутствии простого ожидаемого значения сравнить связанные запуски только по relation, подтверждённой внешним контрактом или инвариантом.",
+  "technique_ids": [
+    "metamorphic-testing"
+  ],
+  "title_ru": "Применять только доказанную metamorphic relation"
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "knowledge_id": "K-KULIKOV-REGRESSION-RISK",
+  "title_ru": "Строить регрессию вокруг изменённого и соседнего поведения",
+  "statement_ru": "После исправления дефекта проверить минимальное воспроизведение и ближайшие классы, способные повторить ту же причину.",
+  "source_refs": [
+    {
+      "source_id": "SRC-KULIKOV-327",
+      "locator": "локальный PDF, страницы PDF 133–135, раздел о регрессионном тестировании"
+    }
+  ],
+  "risk_tags": [
+    "defect-regression"
+  ],
+  "technique_ids": [
+    "defect-based-regression"
+  ],
+  "coverage_criteria": [
+    "minimal-counterexample-and-neighbors"
+  ],
+  "applicability": [
+    "Причина дефекта подтверждена и исправление доступно для проверки."
+  ],
+  "rejection_conditions": [
+    "Есть только неподтверждённое наблюдение без стабильного воспроизведения."
+  ],
+  "limitations": [
+    "Точечная регрессия не заменяет общий impact-анализ изменения."
+  ],
+  "conflict_ids": [],
+  "freshness": {
+    "status": "current",
+    "normative": true,
+    "reviewed_at": "2026-07-30"
+  },
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "slider_example_ids": [
+    "EX-DEFECT-REGRESSION-COLOR-GRADIENT"
+  ]
+}

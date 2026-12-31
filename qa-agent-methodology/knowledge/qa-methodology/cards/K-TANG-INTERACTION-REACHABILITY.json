@@ -1,0 +1,41 @@
+{
+  "applicability": [
+    "Критичное действие выполняется через UI и может быть неоднозначно."
+  ],
+  "conflict_ids": [],
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "coverage_criteria": [
+    "reachable-action-visible-result"
+  ],
+  "example_ids": [],
+  "freshness": {
+    "normative": true,
+    "reviewed_at": "2026-07-30",
+    "status": "current"
+  },
+  "knowledge_id": "K-TANG-INTERACTION-REACHABILITY",
+  "limitations": [
+    "Достижимость мышью не доказывает keyboard и accessibility semantics."
+  ],
+  "rejection_conditions": [
+    "API-вызов является самим пользовательским контрактом."
+  ],
+  "risk_tags": [
+    "keyboard-accessibility"
+  ],
+  "schema_version": 1,
+  "source_refs": [
+    {
+      "locator": "локальный PDF, страницы PDF 31–45, разделы о browser interaction, focus и locator semantics",
+      "source_id": "SRC-TANG-FRONTEND-2025"
+    }
+  ],
+  "statement_ru": "Перед assertion подтвердить точный target, доступность действия, focus и наблюдаемое изменение без force или DOM bypass.",
+  "technique_ids": [
+    "interaction-reachability-testing"
+  ],
+  "title_ru": "Доказывать достижимость действия через семантику интерфейса"
+}

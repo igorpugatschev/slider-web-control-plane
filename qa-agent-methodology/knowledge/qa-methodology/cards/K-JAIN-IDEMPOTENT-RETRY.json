@@ -1,0 +1,41 @@
+{
+  "applicability": [
+    "Пользовательское действие может быть отправлено повторно."
+  ],
+  "conflict_ids": [],
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "coverage_criteria": [
+    "invariant-holds"
+  ],
+  "example_ids": [],
+  "freshness": {
+    "normative": true,
+    "reviewed_at": "2026-07-30",
+    "status": "current"
+  },
+  "knowledge_id": "K-JAIN-IDEMPOTENT-RETRY",
+  "limitations": [
+    "Нужен независимый read-back количества и состояния ресурсов."
+  ],
+  "rejection_conditions": [
+    "Операция по контракту намеренно неидемпотентна и каждый вызов отдельный."
+  ],
+  "risk_tags": [
+    "retry-conflict"
+  ],
+  "schema_version": 1,
+  "source_refs": [
+    {
+      "locator": "локальный PDF, страница PDF 45, раздел о retry/idempotency semantics",
+      "source_id": "SRC-JAIN-API-2022"
+    }
+  ],
+  "statement_ru": "Повтор после timeout, reconnect или double-click не должен создавать лишний объект или повторный side effect сверх контракта.",
+  "technique_ids": [
+    "property-based-testing"
+  ],
+  "title_ru": "Проверять повтор mutation на дубли и idempotency"
+}

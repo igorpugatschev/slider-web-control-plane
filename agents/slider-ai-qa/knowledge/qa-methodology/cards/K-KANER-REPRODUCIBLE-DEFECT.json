@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "knowledge_id": "K-KANER-REPRODUCIBLE-DEFECT",
+  "title_ru": "Минимизировать воспроизводимый дефект до решающей последовательности",
+  "statement_ru": "Bug regression начинается с краткой последовательности, стабильно создающей симптом, и фиксирует окружение и oracle.",
+  "source_refs": [
+    {
+      "source_id": "SRC-KANER-FALK-NGUYEN",
+      "locator": "локальный PDF, страницы PDF 16–23, раздел о сообщениях об ошибках"
+    }
+  ],
+  "risk_tags": [
+    "defect-regression"
+  ],
+  "technique_ids": [
+    "defect-based-regression"
+  ],
+  "coverage_criteria": [
+    "minimal-counterexample-and-neighbors"
+  ],
+  "applicability": [
+    "Симптом подтверждён независимым повтором."
+  ],
+  "rejection_conditions": [
+    "Наблюдение нестабильно или ожидаемое поведение не доказано."
+  ],
+  "limitations": [
+    "Минимизация может убрать важный concurrency или lifecycle context."
+  ],
+  "conflict_ids": [],
+  "freshness": {
+    "status": "current",
+    "normative": true,
+    "reviewed_at": "2026-07-30"
+  },
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "slider_example_ids": [
+    "EX-DEFECT-REGRESSION-COLOR-GRADIENT"
+  ]
+}

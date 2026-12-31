@@ -1,0 +1,44 @@
+{
+  "applicability": [
+    "Компоненты взаимодействуют через версионируемый HTTP или message contract."
+  ],
+  "conflict_ids": [],
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "coverage_criteria": [
+    "auth-ownership-negative-side-effect",
+    "fastest-sufficient-layer"
+  ],
+  "example_ids": [],
+  "freshness": {
+    "normative": true,
+    "reviewed_at": "2026-08-07",
+    "status": "current"
+  },
+  "knowledge_id": "K-MOHAN-SERVICE-CONTRACT",
+  "limitations": [
+    "Contract test не доказывает доступность deployed сервиса и пользовательскую достижимость."
+  ],
+  "rejection_conditions": [
+    "Проверяется внутренняя функция без внешнего service contract."
+  ],
+  "risk_tags": [
+    "api-negative-contract",
+    "full-stack-layering"
+  ],
+  "schema_version": 1,
+  "source_refs": [
+    {
+      "locator": "локальный PDF, страницы PDF 103–116, глава 3, service tests и Pact",
+      "source_id": "SRC-MOHAN-FULL-STACK-TESTING"
+    }
+  ],
+  "statement_ru": "Для границы frontend/backend или service/service фиксировать request, response, schema и совместимость на сервисном или contract-слое; E2E использовать для подтверждения собранного пути, а не всех комбинаций контракта.",
+  "technique_ids": [
+    "api-contract-testing",
+    "boundary-interaction-testing"
+  ],
+  "title_ru": "Проверять соглашение между сервисами отдельно от E2E"
+}

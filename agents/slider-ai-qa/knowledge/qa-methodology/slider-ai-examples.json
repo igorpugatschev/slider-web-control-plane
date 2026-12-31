@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "examples": [
+    {
+      "example_id": "EX-BOUNDARY-WIDTH-ZERO",
+      "title_ru": "Граница ширины визуального объекта",
+      "surface": ["editor", "canvas"],
+      "risk_fingerprint": ["boundaries", "canvas-geometry"],
+      "product_oracle": "Требуется отдельный внешний contract для допустимых значений и видимого результата.",
+      "provenance_task_ids": ["27696"]
+    },
+    {
+      "example_id": "EX-DECISION-SHAPE-STYLES",
+      "title_ru": "Команды стиля для разных типов фигур",
+      "surface": ["editor", "shape-style-menu"],
+      "risk_fingerprint": ["decision-rules", "canvas-geometry"],
+      "product_oracle": "Ожидаемая команда для каждого типа объекта берётся из source behavior и принятого product contract.",
+      "provenance_task_ids": ["27696"]
+    },
+    {
+      "example_id": "EX-LIFECYCLE-TEMPLATE-INSTRUCTION",
+      "title_ru": "Жизненный цикл инструкции шаблона",
+      "surface": ["editor", "template-mode"],
+      "risk_fingerprint": ["lifecycle", "persistence"],
+      "product_oracle": "Состояния create, save, cancel, reopen и delete требуют внешнего product contract.",
+      "provenance_task_ids": ["28064"]
+    },
+    {
+      "example_id": "EX-PERSISTENCE-GROUP-TEXT",
+      "title_ru": "Сохранение группового текстового стиля",
+      "surface": ["editor", "group-selection"],
+      "risk_fingerprint": ["persistence", "keyboard-accessibility"],
+      "product_oracle": "Нужны наблюдаемое выделение, изменение, save, reload и независимый read-back.",
+      "provenance_task_ids": ["24182"]
+    },
+    {
+      "example_id": "EX-RETRY-OFFLINE-MEDIA",
+      "title_ru": "Повтор сохранения медиа после reconnect",
+      "surface": ["editor", "library"],
+      "risk_fingerprint": ["retry-conflict", "persistence"],
+      "product_oracle": "Допустимые retry, conflict и duplicate semantics определяются product contract.",
+      "provenance_task_ids": ["28250"]
+    },
+    {
+      "example_id": "EX-CANVAS-GEOMETRY-FILL",
+      "title_ru": "Геометрия изображения внутри placeholder",
+      "surface": ["editor", "canvas"],
+      "risk_fingerprint": ["canvas-geometry", "boundaries"],
+      "product_oracle": "Fit/fill и допустимые полосы зависят от выбранного режима и подтверждённого contract.",
+      "provenance_task_ids": ["28276", "28286"]
+    },
+    {
+      "example_id": "EX-KEYBOARD-GROUP-SELECTION",
+      "title_ru": "Выделение двух объектов и групповое действие",
+      "surface": ["editor", "canvas"],
+      "risk_fingerprint": ["keyboard-accessibility", "lifecycle"],
+      "product_oracle": "До действия требуется наблюдаемое подтверждение точного multi-selection.",
+      "provenance_task_ids": ["24182"]
+    },
+    {
+      "example_id": "EX-API-OWNERSHIP-TEMPLATE",
+      "title_ru": "Ownership шаблона и отрицательный side effect",
+      "surface": ["editor-api", "templates"],
+      "risk_fingerprint": ["api-negative-contract", "persistence"],
+      "product_oracle": "Права пользователя и допустимые изменения ресурса задаются API/product contract.",
+      "provenance_task_ids": ["28068"]
+    },
+    {
+      "example_id": "EX-METAMORPHIC-SCALE",
+      "title_ru": "Масштабирование при смене пропорций слайда",
+      "surface": ["editor", "canvas"],
+      "risk_fingerprint": ["oracle-metamorphic", "canvas-geometry"],
+      "product_oracle": "Relation между пропорциями и центрированием должна быть отдельно подтверждена.",
+      "provenance_task_ids": ["27832"]
+    },
+    {
+      "example_id": "EX-DEFECT-REGRESSION-COLOR-GRADIENT",
+      "title_ru": "Переход состояния цвета к градиенту",
+      "surface": ["editor", "context-menu"],
+      "risk_fingerprint": ["defect-regression", "decision-rules"],
+      "product_oracle": "Подтверждённый дефект превращается в minimal regression и соседние переходы.",
+      "provenance_task_ids": ["27696"]
+    }
+  ]
+}

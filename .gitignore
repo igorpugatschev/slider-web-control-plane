@@ -1,0 +1,35 @@
+docs/.env
+.env
+.autotests.env
+.secret
+
+# Локальные кэши и временные файлы
+.DS_Store
+.idea/
+.vscode/settings.json
+.venv
+.venv/
+.worktrees/
+.codex/
+.codex-hook-local/
+.reports/
+.local-knowledge/
+# Экспорты клиентских сессий — локальные данные, не исходники Graphify
+/session-*.json
+.pytest_cache/
+__pycache__/
+.opencode/*
+!.opencode/plugins/
+!.opencode/plugins/**
+.playwright-mcp/
+*.py[cod]
+tools/e2e-runtime/node_modules
+tools/agent-desktop-runtime/node_modules
+tools/playwright-mcp-runtime/node_modules
+tools/scip-pilot/node_modules/
+
+# Генерируемые preview/render артефакты
+docs/diagrams/out/
+
+# Локальная копия клиентского конфига OpenCode для переноса в ~/.config
+opencode.jsonc

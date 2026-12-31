@@ -1,0 +1,41 @@
+{
+  "applicability": [
+    "Есть явные состояния и события, допустимость которых различается."
+  ],
+  "conflict_ids": [],
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "coverage_criteria": [
+    "invalid-transition-coverage"
+  ],
+  "example_ids": [],
+  "freshness": {
+    "normative": true,
+    "reviewed_at": "2026-07-30",
+    "status": "current"
+  },
+  "knowledge_id": "K-COPELAND-STATE-INVALID",
+  "limitations": [
+    "Не требуется исчерпывать все пути в циклической модели."
+  ],
+  "rejection_conditions": [
+    "Система не хранит состояние между действиями."
+  ],
+  "risk_tags": [
+    "lifecycle"
+  ],
+  "schema_version": 1,
+  "source_refs": [
+    {
+      "locator": "локальный PDF, страницы PDF 70–77, глава о state transition testing",
+      "source_id": "SRC-COPELAND"
+    }
+  ],
+  "statement_ru": "Помимо разрешённых переходов проверить события, недопустимые в текущем состоянии, и отсутствие нежелательного изменения.",
+  "technique_ids": [
+    "state-transition-testing"
+  ],
+  "title_ru": "Добавлять запрещённые state/event пары высокого риска"
+}

@@ -1,0 +1,383 @@
+{
+  "schema_version": 1,
+  "prompt_root": "agents/slider-ai-qa/prompts",
+  "statuses": [
+    "active",
+    "auxiliary",
+    "compatibility",
+    "deprecated"
+  ],
+  "prompts": [
+    {
+      "id": "coordinated-qa-pilot",
+      "path": "agents/slider-ai-qa/prompts/coordinated-qa-pilot.md",
+      "status": "auxiliary",
+      "invocation": "via-entrypoint",
+      "owner_skill": "slider-qa-loop",
+      "mode": "coordinated-pilot",
+      "state_contract": "coordinated-pilot-v1",
+      "approval_contract": "per-task",
+      "preconditions": [
+        "scope-defined",
+        "context-gate"
+      ],
+      "outputs": [
+        "per-task-state",
+        "aggregate-summary"
+      ],
+      "next_prompt": null,
+      "client_neutral": true,
+      "flow_id": "coordinated-pilot",
+      "entrypoint": "QA-LAUNCH.md"
+    },
+    {
+      "id": "full-test-scenario-run",
+      "path": "agents/slider-ai-qa/prompts/full-test-scenario-run.md",
+      "status": "auxiliary",
+      "invocation": "via-entrypoint",
+      "owner_skill": "slider-qa-loop",
+      "mode": "full-test-scenario-run",
+      "state_contract": "aggregate-test-run-v1",
+      "approval_contract": "run-only",
+      "preconditions": [
+        "test-scope-defined",
+        "environment-ready"
+      ],
+      "outputs": [
+        "test-report",
+        "failure-ledger"
+      ],
+      "next_prompt": "test-run-failure-triage",
+      "client_neutral": true,
+      "flow_id": "full-test-scenario-run",
+      "entrypoint": "QA-LAUNCH.md"
+    },
+    {
+      "id": "load-performance-failure-triage",
+      "path": "agents/slider-ai-qa/prompts/load-performance-failure-triage.md",
+      "status": "auxiliary",
+      "invocation": "from-prompt",
+      "owner_skill": "qa-flaky-test-hunter",
+      "mode": "load-performance-failure-triage",
+      "state_contract": "performance-triage-v1",
+      "approval_contract": "repair-gated",
+      "preconditions": [
+        "performance-report"
+      ],
+      "outputs": [
+        "performance-failure-ledger",
+        "retest-plan"
+      ],
+      "next_prompt": null,
+      "client_neutral": true,
+      "flow_id": "load-performance-run",
+      "entrypoint": "QA-LAUNCH.md"
+    },
+    {
+      "id": "load-performance-run",
+      "path": "agents/slider-ai-qa/prompts/load-performance-run.md",
+      "status": "auxiliary",
+      "invocation": "via-entrypoint",
+      "owner_skill": "slider-runtime-characterization",
+      "mode": "load-performance-run",
+      "state_contract": "performance-run-v1",
+      "approval_contract": "run-only",
+      "preconditions": [
+        "profile-defined",
+        "environment-ready"
+      ],
+      "outputs": [
+        "performance-report"
+      ],
+      "next_prompt": "load-performance-failure-triage",
+      "client_neutral": true,
+      "flow_id": "load-performance-run",
+      "entrypoint": "QA-LAUNCH.md"
+    },
+    {
+      "id": "qa-release-sdet",
+      "path": "agents/slider-ai-qa/prompts/qa-release-sdet.md",
+      "status": "compatibility",
+      "invocation": "legacy-alias",
+      "owner_skill": "slider-qa-loop",
+      "mode": "testing",
+      "state_contract": "slider-qa-task-state-v5",
+      "approval_contract": "canonical-prompt",
+      "preconditions": [],
+      "outputs": [],
+      "next_prompt": "slider-qa-branch-deploy-testing",
+      "client_neutral": false,
+      "flow_id": "testing",
+      "entrypoint": "QA-LAUNCH.md"
+    },
+    {
+      "id": "qa-supervisor",
+      "path": "agents/slider-ai-qa/prompts/qa-supervisor.md",
+      "status": "compatibility",
+      "invocation": "legacy-alias",
+      "owner_skill": "slider-qa-loop",
+      "mode": "testing",
+      "state_contract": "slider-qa-task-state-v5",
+      "approval_contract": "canonical-prompt",
+      "preconditions": [],
+      "outputs": [],
+      "next_prompt": "slider-qa-branch-deploy-testing",
+      "client_neutral": true,
+      "flow_id": "testing",
+      "entrypoint": "QA-LAUNCH.md"
+    },
+    {
+      "id": "release-task-analysis",
+      "path": "agents/slider-ai-qa/prompts/release-task-analysis.md",
+      "status": "auxiliary",
+      "invocation": "from-prompt",
+      "owner_skill": "qa-impact-analysis",
+      "mode": "release-task-analysis",
+      "state_contract": "release-analysis-v1",
+      "approval_contract": "analysis-only",
+      "preconditions": [
+        "stage-identity"
+      ],
+      "outputs": [
+        "analysis-package"
+      ],
+      "next_prompt": "slider-qa-branch-deploy-testing",
+      "client_neutral": false,
+      "flow_id": "stage-coverage-audit",
+      "entrypoint": "QA-LAUNCH.md"
+    },
+    {
+      "id": "slider-qa-design",
+      "path": "agents/slider-ai-qa/prompts/slider-qa-design.md",
+      "status": "auxiliary",
+      "invocation": "via-entrypoint",
+      "owner_skill": "slider-qa-design-flow",
+      "mode": "design",
+      "state_contract": "qa-design-v1",
+      "approval_contract": "publish-gated",
+      "preconditions": [
+        "task-context"
+      ],
+      "outputs": [
+        "test-design-candidate"
+      ],
+      "next_prompt": null,
+      "client_neutral": true,
+      "flow_id": "qa-design",
+      "entrypoint": "QA-LAUNCH.md"
+    },
+    {
+      "id": "slider-qa-docs-bootstrap-migration",
+      "path": "agents/slider-ai-qa/prompts/slider-qa-docs-bootstrap-migration.md",
+      "status": "auxiliary",
+      "invocation": "via-entrypoint",
+      "owner_skill": "sdet-reverse-engineering-docs",
+      "mode": "docs-bootstrap-migration",
+      "state_contract": "docs-bootstrap-v1",
+      "approval_contract": "migration-gated",
+      "preconditions": [
+        "empty-or-approved-target"
+      ],
+      "outputs": [
+        "qa-docs-baseline"
+      ],
+      "next_prompt": null,
+      "client_neutral": true,
+      "flow_id": "docs-bootstrap-migration",
+      "entrypoint": "QA-LAUNCH.md"
+    },
+    {
+      "id": "slider-qa-released-sync",
+      "path": "agents/slider-ai-qa/prompts/slider-qa-released-sync.md",
+      "status": "auxiliary",
+      "invocation": "via-entrypoint",
+      "owner_skill": "slider-qa-loop",
+      "mode": "released-sync",
+      "state_contract": "released-sync-v1",
+      "approval_contract": "human-release-decision",
+      "preconditions": [
+        "release-evidence"
+      ],
+      "outputs": [
+        "accepted-knowledge-delta"
+      ],
+      "next_prompt": null,
+      "client_neutral": true,
+      "flow_id": "released-sync",
+      "entrypoint": "QA-LAUNCH.md"
+    },
+    {
+      "id": "slider-qa-runtime-characterization",
+      "path": "agents/slider-ai-qa/prompts/slider-qa-runtime-characterization.md",
+      "status": "auxiliary",
+      "invocation": "via-entrypoint",
+      "owner_skill": "slider-runtime-characterization",
+      "mode": "runtime-characterization",
+      "state_contract": "runtime-characterization-v1",
+      "approval_contract": "run-only",
+      "preconditions": [
+        "scenario-defined",
+        "environment-ready"
+      ],
+      "outputs": [
+        "runtime-observations"
+      ],
+      "next_prompt": null,
+      "client_neutral": true,
+      "flow_id": "runtime-characterization",
+      "entrypoint": "QA-LAUNCH.md"
+    },
+    {
+      "id": "slider-qa-stage-coverage-audit",
+      "path": "agents/slider-ai-qa/prompts/slider-qa-stage-coverage-audit.md",
+      "status": "auxiliary",
+      "invocation": "via-entrypoint",
+      "owner_skill": "slider-qa-loop",
+      "mode": "stage-coverage-audit",
+      "state_contract": "stage-coverage-audit-v1",
+      "approval_contract": "audit-only",
+      "preconditions": [
+        "stage-identity",
+        "task-list"
+      ],
+      "outputs": [
+        "coverage-ledger",
+        "gap-list"
+      ],
+      "next_prompt": "release-task-analysis",
+      "client_neutral": true,
+      "flow_id": "stage-coverage-audit",
+      "entrypoint": "QA-LAUNCH.md"
+    },
+    {
+      "id": "slider-qa-task-full-cycle",
+      "path": "agents/slider-ai-qa/prompts/slider-qa-task-full-cycle.md",
+      "status": "active",
+      "invocation": "reference-contract",
+      "owner_skill": "slider-qa-loop",
+      "mode": "context-review|testing|stage-regression",
+      "state_contract": "slider-qa-task-state-v5",
+      "approval_contract": "task-approvals",
+      "preconditions": [
+        "tasks-defined"
+      ],
+      "outputs": [
+        "task-state",
+        "product-verdict"
+      ],
+      "next_prompt": null,
+      "client_neutral": true,
+      "flow_id": "task-full-cycle",
+      "entrypoint": "QA-LAUNCH.md"
+    },
+    {
+      "id": "slider-qa-verified-audit",
+      "path": "agents/slider-ai-qa/prompts/slider-qa-verified-audit.md",
+      "status": "auxiliary",
+      "invocation": "via-entrypoint",
+      "owner_skill": "slider-qa-loop",
+      "mode": "verified-audit",
+      "state_contract": "verified-audit-v1",
+      "approval_contract": "audit-only",
+      "preconditions": [
+        "accepted-baseline"
+      ],
+      "outputs": [
+        "regression-ledger"
+      ],
+      "next_prompt": null,
+      "client_neutral": true,
+      "flow_id": "verified-audit",
+      "entrypoint": "QA-LAUNCH.md"
+    },
+    {
+      "id": "test-run-failure-triage",
+      "path": "agents/slider-ai-qa/prompts/test-run-failure-triage.md",
+      "status": "auxiliary",
+      "invocation": "from-prompt",
+      "owner_skill": "qa-flaky-test-hunter",
+      "mode": "test-run-failure-triage",
+      "state_contract": "test-triage-v1",
+      "approval_contract": "repair-gated",
+      "preconditions": [
+        "test-report"
+      ],
+      "outputs": [
+        "failure-ledger",
+        "retest-plan"
+      ],
+      "next_prompt": null,
+      "client_neutral": true,
+      "flow_id": "full-test-scenario-run",
+      "entrypoint": "QA-LAUNCH.md"
+    },
+    {
+      "id": "slider-qa-branch-deploy-testing",
+      "path": "agents/slider-ai-qa/prompts/slider-qa-branch-deploy-testing.md",
+      "status": "active",
+      "invocation": "via-entrypoint",
+      "owner_skill": "slider-qa-loop",
+      "mode": "testing",
+      "state_contract": "slider-qa-task-state-v5",
+      "approval_contract": "task-approvals",
+      "preconditions": [
+        "tasks-defined",
+        "branch-commit-known"
+      ],
+      "outputs": [
+        "task-state",
+        "deploy-receipt",
+        "product-verdict"
+      ],
+      "next_prompt": null,
+      "client_neutral": true,
+      "flow_id": "branch-deploy-testing",
+      "entrypoint": "QA-LAUNCH.md"
+    },
+    {
+      "id": "slider-qa-local-stage-regression",
+      "path": "agents/slider-ai-qa/prompts/slider-qa-local-stage-regression.md",
+      "status": "auxiliary",
+      "invocation": "via-entrypoint",
+      "owner_skill": "slider-qa-loop",
+      "mode": "testing",
+      "state_contract": "slider-qa-task-state-v5",
+      "approval_contract": "task-approvals",
+      "preconditions": [
+        "tasks-defined",
+        "local-stage-route-assigned"
+      ],
+      "outputs": [
+        "local-integration-candidate",
+        "local-results",
+        "olddev-regression-scope"
+      ],
+      "next_prompt": null,
+      "client_neutral": true,
+      "flow_id": "local-stage-regression",
+      "entrypoint": "QA-LAUNCH.md"
+    },
+    {
+      "id": "qa-report-generation",
+      "path": "agents/slider-ai-qa/prompts/qa-report-generation.md",
+      "status": "active",
+      "invocation": "via-entrypoint",
+      "owner_skill": "context-engineering",
+      "mode": "qa-reporting",
+      "state_contract": "qa-report-v1",
+      "approval_contract": "report-only",
+      "preconditions": [
+        "period-defined"
+      ],
+      "outputs": [
+        "qa-report-file",
+        "period-summary"
+      ],
+      "next_prompt": null,
+      "client_neutral": true,
+      "flow_id": "qa-reporting",
+      "entrypoint": "QA-LAUNCH.md"
+    }
+  ],
+  "entrypoint": "QA-LAUNCH.md"
+}

@@ -1,0 +1,323 @@
+{
+  "schema_version": 1,
+  "risk_categories": [
+    {
+      "id": "boundaries",
+      "title_ru": "Границы и классы эквивалентности"
+    },
+    {
+      "id": "decision-rules",
+      "title_ru": "Комбинации бизнес-условий и правила решений"
+    },
+    {
+      "id": "lifecycle",
+      "title_ru": "Жизненный цикл и переходы состояний"
+    },
+    {
+      "id": "persistence",
+      "title_ru": "Сохранение, reload и hydration"
+    },
+    {
+      "id": "retry-conflict",
+      "title_ru": "Retry, idempotency и конфликты"
+    },
+    {
+      "id": "canvas-geometry",
+      "title_ru": "Canvas, геометрия, границы и overlap"
+    },
+    {
+      "id": "keyboard-accessibility",
+      "title_ru": "Keyboard, focus и accessibility semantics"
+    },
+    {
+      "id": "api-negative-contract",
+      "title_ru": "API negative, authorization и contract"
+    },
+    {
+      "id": "oracle-metamorphic",
+      "title_ru": "Недостающий oracle, invariants и metamorphic relations"
+    },
+    {
+      "id": "defect-regression",
+      "title_ru": "Подтверждённый дефект и focused regression"
+    },
+    {
+      "id": "unit-test-value",
+      "title_ru": "Ценность, устойчивость и сопровождаемость unit-теста"
+    },
+    {
+      "id": "unit-isolation",
+      "title_ru": "Изоляция unit-тестов и управление зависимостями"
+    },
+    {
+      "id": "implementation-coupling",
+      "title_ru": "Связность теста с деталями реализации"
+    },
+    {
+      "id": "full-stack-layering",
+      "title_ru": "Распределение риска между слоями full-stack"
+    },
+    {
+      "id": "data-quality",
+      "title_ru": "Качество данных по пути source, transformation и sink"
+    },
+    {
+      "id": "cross-functional-quality",
+      "title_ru": "Производительность, безопасность, доступность и usability"
+    },
+    {
+      "id": "requirements-traceability",
+      "title_ru": "Иерархия требований и трассировка до проверок"
+    },
+    {
+      "id": "automation-value",
+      "title_ru": "Ценность и стоимость автоматизации"
+    },
+    {
+      "id": "test-suite-maintainability",
+      "title_ru": "Сопровождаемость, диагностичность и lifecycle тестового набора"
+    }
+  ],
+  "techniques": [
+    {
+      "id": "equivalence-partitioning",
+      "title_ru": "Разбиение на классы эквивалентности"
+    },
+    {
+      "id": "boundary-value-analysis",
+      "title_ru": "Анализ граничных значений"
+    },
+    {
+      "id": "decision-table",
+      "title_ru": "Таблица решений"
+    },
+    {
+      "id": "state-transition-testing",
+      "title_ru": "Тестирование переходов состояний"
+    },
+    {
+      "id": "model-based-testing",
+      "title_ru": "Model-based testing"
+    },
+    {
+      "id": "combinatorial-testing",
+      "title_ru": "Pairwise и t-way combinatorial testing"
+    },
+    {
+      "id": "property-based-testing",
+      "title_ru": "Property-based testing"
+    },
+    {
+      "id": "metamorphic-testing",
+      "title_ru": "Metamorphic testing"
+    },
+    {
+      "id": "scenario-testing",
+      "title_ru": "Вертикальный пользовательский сценарий"
+    },
+    {
+      "id": "exploratory-charter",
+      "title_ru": "Exploratory charter"
+    },
+    {
+      "id": "defect-based-regression",
+      "title_ru": "Regression из minimal counterexample"
+    },
+    {
+      "id": "interaction-reachability-testing",
+      "title_ru": "Проверка достижимости и interaction semantics"
+    },
+    {
+      "id": "api-contract-testing",
+      "title_ru": "API contract и negative side-effect testing"
+    },
+    {
+      "id": "behavior-based-unit-testing",
+      "title_ru": "Unit-тестирование наблюдаемого поведения"
+    },
+    {
+      "id": "output-based-testing",
+      "title_ru": "Проверка выходных данных чистой логики"
+    },
+    {
+      "id": "state-based-testing",
+      "title_ru": "Проверка наблюдаемого состояния"
+    },
+    {
+      "id": "boundary-interaction-testing",
+      "title_ru": "Проверка взаимодействия на системной границе"
+    },
+    {
+      "id": "layered-functional-testing",
+      "title_ru": "Риск-ориентированное распределение functional tests по слоям"
+    },
+    {
+      "id": "data-pipeline-testing",
+      "title_ru": "Проверка данных от источника через преобразования до потребителя"
+    },
+    {
+      "id": "cross-functional-scenario-testing",
+      "title_ru": "Проверка CFR внутри пользовательского сценария"
+    },
+    {
+      "id": "requirements-based-testing",
+      "title_ru": "Проектирование проверок от нормативных требований"
+    },
+    {
+      "id": "automation-candidate-analysis",
+      "title_ru": "Анализ пригодности и ценности автоматизации"
+    },
+    {
+      "id": "fixture-lifecycle-design",
+      "title_ru": "Проектирование scope, ownership и cleanup фикстур"
+    }
+  ],
+  "coverage_criteria": [
+    {
+      "id": "representative-per-equivalence-class",
+      "title_ru": "Представитель каждого значимого класса"
+    },
+    {
+      "id": "below-on-above",
+      "title_ru": "Ниже, на и выше каждой доказанной границы"
+    },
+    {
+      "id": "each-significant-decision-rule",
+      "title_ru": "Каждое значимое правило таблицы решений"
+    },
+    {
+      "id": "each-significant-transition",
+      "title_ru": "Каждый значимый переход состояния"
+    },
+    {
+      "id": "invalid-transition-coverage",
+      "title_ru": "Запрещённые state/event пары высокого риска"
+    },
+    {
+      "id": "selected-t-way-coverage",
+      "title_ru": "Обоснованный pairwise или t-way с mandatory seeds"
+    },
+    {
+      "id": "invariant-holds",
+      "title_ru": "Инвариант сохраняется для сгенерированных примеров"
+    },
+    {
+      "id": "metamorphic-relation-holds",
+      "title_ru": "Доказанная metamorphic relation сохраняется"
+    },
+    {
+      "id": "vertical-user-flow",
+      "title_ru": "Пользовательское действие и наблюдаемый результат"
+    },
+    {
+      "id": "minimal-counterexample-and-neighbors",
+      "title_ru": "Minimal counterexample и соседние классы"
+    },
+    {
+      "id": "persistence-reload-readback",
+      "title_ru": "Save, reload/hydration и independent read-back"
+    },
+    {
+      "id": "reachable-action-visible-result",
+      "title_ru": "Достижимое действие и наблюдаемый результат"
+    },
+    {
+      "id": "auth-ownership-negative-side-effect",
+      "title_ru": "Authorization, ownership и отсутствие побочного эффекта"
+    },
+    {
+      "id": "async-convergence-recovery",
+      "title_ru": "Async convergence, error и recovery"
+    },
+    {
+      "id": "geometry-boundary-overlap",
+      "title_ru": "Геометрическая граница, overflow и overlap"
+    },
+    {
+      "id": "keyboard-focus-semantics",
+      "title_ru": "Keyboard path, focus и accessibility semantics"
+    },
+    {
+      "id": "four-quality-attributes",
+      "title_ru": "Защита от багов, устойчивость к рефакторингу, скорость и сопровождаемость"
+    },
+    {
+      "id": "observable-result-not-implementation",
+      "title_ru": "Наблюдаемый результат без привязки к деталям реализации"
+    },
+    {
+      "id": "order-independent-repeatable",
+      "title_ru": "Повторяемость и независимость от порядка запуска"
+    },
+    {
+      "id": "business-logic-risk-coverage",
+      "title_ru": "Покрытие сложной и бизнес-критичной логики"
+    },
+    {
+      "id": "unmanaged-boundary-contract",
+      "title_ru": "Контракт взаимодействия с неуправляемой зависимостью"
+    },
+    {
+      "id": "fastest-sufficient-layer",
+      "title_ru": "Самый быстрый слой, достаточный для доказательства риска"
+    },
+    {
+      "id": "source-transform-sink-readback",
+      "title_ru": "Source, transformation, sink и независимый read-back"
+    },
+    {
+      "id": "critical-cfr-per-feature",
+      "title_ru": "Критичные cross-functional требования для каждой функции"
+    },
+    {
+      "id": "stable-visual-region",
+      "title_ru": "Стабильная визуальная область с управляемой динамикой"
+    },
+    {
+      "id": "requirement-to-case-traceability",
+      "title_ru": "Каждое нормативное требование связано минимум с одной проверкой или явным gap"
+    },
+    {
+      "id": "automation-benefit-cost-fit",
+      "title_ru": "Автоматизация оправдана повторяемой ценностью, стабильным seam и приемлемой стоимостью поддержки"
+    },
+    {
+      "id": "fixture-scope-matches-resource-lifecycle",
+      "title_ru": "Scope фикстуры соответствует lifecycle ресурса без утечки состояния"
+    },
+    {
+      "id": "deterministic-parameter-identity",
+      "title_ru": "Каждая параметризованная строка имеет отдельный результат и диагностичную идентичность"
+    },
+    {
+      "id": "semantic-design-conformance",
+      "title_ru": "Существенное соответствие UI макету без требования pixel-perfect"
+    }
+  ],
+  "oracle_roles": [
+    {
+      "id": "methodology-guidance",
+      "title_ru": "Выбор техники и критерия покрытия, не product oracle"
+    },
+    {
+      "id": "product-contract-external",
+      "title_ru": "Внешний подтверждённый product contract"
+    },
+    {
+      "id": "user-visible",
+      "title_ru": "Наблюдаемый пользователем результат"
+    },
+    {
+      "id": "persistence",
+      "title_ru": "Сохранённое durable state"
+    },
+    {
+      "id": "independent-readback",
+      "title_ru": "Независимое чтение восстановленного состояния"
+    },
+    {
+      "id": "supporting-evidence",
+      "title_ru": "Supporting DOM, API, CDP или DB evidence"
+    }
+  ]
+}

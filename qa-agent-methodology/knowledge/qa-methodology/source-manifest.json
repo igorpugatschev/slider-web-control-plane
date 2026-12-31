@@ -1,0 +1,409 @@
+{
+  "excluded": [
+    "project examples",
+    "project reference contracts",
+    "project runtime rules"
+  ],
+  "files": [
+    {
+      "portable_path": "knowledge/qa-methodology/taxonomy.json",
+      "portable_sha256": "85c47360bde3ea5814a3d4530bf330c29f137a6c722ac24bc36e1afaf9be4925",
+      "source_relative_path": "taxonomy.json",
+      "source_sha256": "cafad3737fb4a6fb0e32cffd2388e5156eab1120835e5e6e7526ecab70280eeb"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/conflicts.json",
+      "portable_sha256": "6d6be1a2a73e339de05e5c4e49c81e8244b0ca9534860152bd13f37cc41207f1",
+      "source_relative_path": "conflicts.json",
+      "source_sha256": "5b57596f792fe11b58b062561565c47d42fa288b35057276a4180bfaf9ef612d"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/evaluation-corpus.json",
+      "portable_sha256": "e7dbde71296152f939231086f54e4fc6a26117fa8a4d14ca476cc6a9193000fd",
+      "source_relative_path": "evaluation-corpus.json",
+      "source_sha256": "80951bc92b9439cc21266bd849cec6a0cd3a0fe7336b3dabf56ba5e22206da35"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/sources.json",
+      "portable_sha256": "3ab7992beb54f5fbcf365c9b9bffe004a87e2d858599681b08a9712822db267c",
+      "source_relative_path": "sources.json",
+      "source_sha256": "7197a2649924c2a718fb9f384106109c98b0f825da8548549562963cb6732605"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-COPELAND-BOUNDARY-TRIPLE.json",
+      "portable_sha256": "5d8d87482049c2611e372226f48fcb7bb8401720d6b810e6715ee27f4d9e4731",
+      "source_relative_path": "cards/K-COPELAND-BOUNDARY-TRIPLE.json",
+      "source_sha256": "75f58c76e522be30c09fa21a226654cbc32a468d80f0f7b6e66aa3c55aeeb7bd"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-COPELAND-DECISION-TABLE.json",
+      "portable_sha256": "cabb21149948b66561eb3291d9f69e52c1fa035a7eb49905f427e361f2bae862",
+      "source_relative_path": "cards/K-COPELAND-DECISION-TABLE.json",
+      "source_sha256": "cddf8363980f2af9cd9a8b01d5df3042bb0c627b7ed3e244a0d92df5acfe010b"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-COPELAND-DEPENDENT-DOMAIN.json",
+      "portable_sha256": "43226bfbb408620b4f9b554a20ebc4772abdeb5a55b268707d8cec9ef5cdff4d",
+      "source_relative_path": "cards/K-COPELAND-DEPENDENT-DOMAIN.json",
+      "source_sha256": "b51c222812b0888e5315edebd4e316c5b49698ab9eb9b13c312000549a4a0f6d"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-COPELAND-EQUIVALENCE-VALID-INVALID.json",
+      "portable_sha256": "3f2ba830a68551c2f4ab75af945494f45d56cdd373fd8009c8bf9ce217b82e98",
+      "source_relative_path": "cards/K-COPELAND-EQUIVALENCE-VALID-INVALID.json",
+      "source_sha256": "54211e9bfb7863ff2ee23eebc74e3457eed5553b021b368b19b6904aaca42f3d"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-COPELAND-PAIRWISE-SEEDS.json",
+      "portable_sha256": "fe8c67ee1e96c0438024d54f33f9a1c69c4fbc8d360eabedbd46e6b167e1fb04",
+      "source_relative_path": "cards/K-COPELAND-PAIRWISE-SEEDS.json",
+      "source_sha256": "2b0027cdb467ad46f06adb6eb24d49ad2f8bcecf76c80b897fb20e8e0b044ae5"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-COPELAND-STATE-INVALID.json",
+      "portable_sha256": "75daf12e346341256f27d5012acc0d1532dba6fd899a9c19f01cde84c61641f2",
+      "source_relative_path": "cards/K-COPELAND-STATE-INVALID.json",
+      "source_sha256": "effe985739e8f2a5f7ab016f830acc75266048016cfdaf6e5cf6c20e5ff6f034"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-COPELAND-USE-CASE-VERTICAL.json",
+      "portable_sha256": "e9c414950d17abaa352f24211960cd0c1e442fab1d6ccadc91215c31758b35f6",
+      "source_relative_path": "cards/K-COPELAND-USE-CASE-VERTICAL.json",
+      "source_sha256": "e2a7b91c0d045e618542e38ddfd8524c95d84978e480d6b049e14799d65f10ab"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-GOOGLE-AUTOMATION-PYRAMID.json",
+      "portable_sha256": "c13c100e997038a680cd2f5df4047188a2adaef2cf1e1f1e6bf9e28e372e615c",
+      "source_relative_path": "cards/K-GOOGLE-AUTOMATION-PYRAMID.json",
+      "source_sha256": "26ad35874f4770f458a6f2c011cd7e5447199740ce1803ad2e8c61755f8ff83b"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-GOOGLE-EXPLORATORY-CHARTER.json",
+      "portable_sha256": "e420cdc1464a6dfa9ecbcea175326d58bc8eac4753ed8d702aa601f72d8f9f5d",
+      "source_relative_path": "cards/K-GOOGLE-EXPLORATORY-CHARTER.json",
+      "source_sha256": "a18b636284b014cec0fe6242b7bf60ecbb30c75f49af981b1026e1c70e16c897"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-GOOGLE-TEST-SIZE-RISK.json",
+      "portable_sha256": "d571a3d1f33e8f8c9f7e9ddeecde3f9ff42795d182db5654a681f99596857642",
+      "source_relative_path": "cards/K-GOOGLE-TEST-SIZE-RISK.json",
+      "source_sha256": "74dbd8063ee4080e20585dc1369f4eea8fc91f40332e17361c2cf78577750314"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-GOOGLE-TESTABILITY-EARLY.json",
+      "portable_sha256": "389f3d03ab1368a6b3466c40b56a6d28581fe1320b53f7685d5550185b72f02e",
+      "source_relative_path": "cards/K-GOOGLE-TESTABILITY-EARLY.json",
+      "source_sha256": "b15b0ab2cf0e8c1f9df5642b494412d38ba19761f7de3d5fb70eb49bd610ae07"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-JAIN-API-CONTRACT-BUSINESS.json",
+      "portable_sha256": "80b13fd70c63a991715d81a766e8aaec38888048aca120de645fae80b43337b4",
+      "source_relative_path": "cards/K-JAIN-API-CONTRACT-BUSINESS.json",
+      "source_sha256": "b317f0407579f2129c286a412083322b0bc01455360beb6dec2b3f5fab789a40"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-JAIN-API-DATA-INDEPENDENCE.json",
+      "portable_sha256": "b342474d5bb1c560ae08eeda11dcc137c3e74dac78505983357994220afc7067",
+      "source_relative_path": "cards/K-JAIN-API-DATA-INDEPENDENCE.json",
+      "source_sha256": "16325c593256606c86cf53ba225927efa377a8ae593bb7f4db31929893aa2185"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-JAIN-AUTH-VS-AUTHZ.json",
+      "portable_sha256": "c9404ca6d42205322fdd0688ba2c6fbd6242058a3aefa2cd2f599a8c68775c97",
+      "source_relative_path": "cards/K-JAIN-AUTH-VS-AUTHZ.json",
+      "source_sha256": "08fad305d939bfe3120bf50ad15e1f3dca7ae0c2a417086ef12dcaf9443b6298"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-JAIN-IDEMPOTENT-RETRY.json",
+      "portable_sha256": "b8b7f336c9c5183a176597231e0d13e42bd2028d3fbbf7772899c67662765917",
+      "source_relative_path": "cards/K-JAIN-IDEMPOTENT-RETRY.json",
+      "source_sha256": "be67ebaa4e353dbb480b0f719c0c09fd6b8cb2fa2023873256b93c9794238874"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-JAIN-NEGATIVE-SINGLE-CAUSE.json",
+      "portable_sha256": "45d4637c6b8dd652fdbe48618e1202ebbbe3a8a5cda3402279d0ebc0bc9cbfd7",
+      "source_relative_path": "cards/K-JAIN-NEGATIVE-SINGLE-CAUSE.json",
+      "source_sha256": "d9fa4cb75beb1e550d0d06be2218dd11e9d1cae8feb1beb15a75373c327d4949"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-JAIN-PAYLOAD-BOUNDARY.json",
+      "portable_sha256": "acbd852f53277da4942179f59e753be843f797649396c3a2cb477eee74c1102b",
+      "source_relative_path": "cards/K-JAIN-PAYLOAD-BOUNDARY.json",
+      "source_sha256": "dfe43a5cbe48e491747906cb7e628635f11ce0ef95328c91428604a336d24410"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-KANER-BOUNDARY-ERRORS.json",
+      "portable_sha256": "f1d5d08c652c2f5dc565e148cdcb70f33a1734fdee9dc95f75ce57995ac0fd9c",
+      "source_relative_path": "cards/K-KANER-BOUNDARY-ERRORS.json",
+      "source_sha256": "927bfe6083b9ef92722965a99185709ae561c2ec28ac4c67f0ad25498b203e95"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-KANER-ERROR-RECOVERY.json",
+      "portable_sha256": "358b2da0f54f7cb1b3e25d9e0f13fade7dd3f9396aa2a0007ea4839f2fd65c2e",
+      "source_relative_path": "cards/K-KANER-ERROR-RECOVERY.json",
+      "source_sha256": "aafe812f0e67a1bc69a908648ec79d24c522a0cf376f7869a6df689d8771a1aa"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-KANER-METAMORPHIC-RELATION.json",
+      "portable_sha256": "fd1e21baa20cc76c8837d7147e27f40675b46f88602aab339cc6556544ef9273",
+      "source_relative_path": "cards/K-KANER-METAMORPHIC-RELATION.json",
+      "source_sha256": "8f9442d60f8fa71edc6919a5274c21d3f73e0ed085f8bce46e3e24f80fd3620c"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-KANER-ORACLE-INDEPENDENT.json",
+      "portable_sha256": "18dc08c794ec69ee0ca180b6be1aa4bf1922ea0b3a7090c2654e85e18a98d8ff",
+      "source_relative_path": "cards/K-KANER-ORACLE-INDEPENDENT.json",
+      "source_sha256": "5ce1b34c22865134daf445e8b4a5faf690c97b0ab407017a734c57b0743148ce"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-KANER-REGRESSION-CHANGE.json",
+      "portable_sha256": "a4a4b3afb07e9166924e04c4c453c7cc71fb7afead2fee6cf8bf3ff4451626b0",
+      "source_relative_path": "cards/K-KANER-REGRESSION-CHANGE.json",
+      "source_sha256": "df610171ee1bb9dc4f90268abe6d8bea68bbc44c5af198faad8d13cd8ba945d3"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-KANER-REPRODUCIBLE-DEFECT.json",
+      "portable_sha256": "394d452e71b84a7b5940a1f81290ecc84d00db479cf38c7ac16d93df937c79ee",
+      "source_relative_path": "cards/K-KANER-REPRODUCIBLE-DEFECT.json",
+      "source_sha256": "7ae609e15e45a06bd7ffc485cf9b4303aa748df7d6ba87110f87e1087778dedd"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-KHORIKOV-BUSINESS-LOGIC-PRIORITY.json",
+      "portable_sha256": "bb871d3bf1f4c7d1622dffd98dbeda156557a28e4c780bac80e2d1c8ef9a07f0",
+      "source_relative_path": "cards/K-KHORIKOV-BUSINESS-LOGIC-PRIORITY.json",
+      "source_sha256": "bb12451f83c74430b194d44d3200dd21497baa5d699867e3a21c5827a881ad1b"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-KHORIKOV-MOCK-BOUNDARY.json",
+      "portable_sha256": "ba1a998e84ab05eecfe926d81063a297f0dab3bb598fc753ba19c0ec5dde86a3",
+      "source_relative_path": "cards/K-KHORIKOV-MOCK-BOUNDARY.json",
+      "source_sha256": "ba6b5aca99e888896ee69c5407d8d5a1fd3caad868d48c9b890f89bcbcd0e7f7"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-KHORIKOV-OBSERVABLE-BEHAVIOR.json",
+      "portable_sha256": "6286d3656c7670e0b06e2a984f0ee00f92444a7a07a556abb8e009a884d7ac35",
+      "source_relative_path": "cards/K-KHORIKOV-OBSERVABLE-BEHAVIOR.json",
+      "source_sha256": "10484a316e69906707e74e4ccd401a3d090984a23bef9b16f4038a85c4ef1960"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-KHORIKOV-OUTPUT-FIRST.json",
+      "portable_sha256": "35535be383d042ab890ee43278e64e7fd6844c984d55ef42dcfa8e2ce9262c4f",
+      "source_relative_path": "cards/K-KHORIKOV-OUTPUT-FIRST.json",
+      "source_sha256": "65ed4de3db31643c7a0b865d354f4ae38ae761a6b25f706b3ef46bffdc0dae24"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-KHORIKOV-QUALITY-ATTRIBUTES.json",
+      "portable_sha256": "6ca2c25ebbb197c0ca04bb88b46641d445d925210884e38a546134232599e6e2",
+      "source_relative_path": "cards/K-KHORIKOV-QUALITY-ATTRIBUTES.json",
+      "source_sha256": "e9707b05f006b3c2a6b29cd5ce5f1b5fe70a96cd2ea76121db7a4223251bb4e9"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-KHORIKOV-TEST-ISOLATION.json",
+      "portable_sha256": "e5749c78e6d93f1b25d8f48f00b9f567ac47adffa5f9d785903a83668a03045c",
+      "source_relative_path": "cards/K-KHORIKOV-TEST-ISOLATION.json",
+      "source_sha256": "3b9be8a92722ab05952d7a9eaaf1976b95c1269356679319abc40587f6c5ce96"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-KHORIKOV-UNIT-ANTIPATTERNS.json",
+      "portable_sha256": "b308a9f1d4698fc309f20ec543374a65af09a99cb4c899d7e7fdeb4aa776cc1f",
+      "source_relative_path": "cards/K-KHORIKOV-UNIT-ANTIPATTERNS.json",
+      "source_sha256": "e0124ebdde3a2e773ed56e60c9ac669b1bc51b538a7ba87237a3f6035e535be6"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-KULIKOV-DECISION-RULES.json",
+      "portable_sha256": "f5572d3653839638798c63d4dad62e2d0ed2bde57de8bbc39491cf1e0ff8dd65",
+      "source_relative_path": "cards/K-KULIKOV-DECISION-RULES.json",
+      "source_sha256": "ce48e3c240b99516aafa5f892d81a48530fe43daafcf4046f3d57424841f1a96"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-KULIKOV-EQUIVALENCE-REPRESENTATIVES.json",
+      "portable_sha256": "607e87c54ec4df36d1300aabcb668dfbd6673ed4d9f403872610d1b3193fb842",
+      "source_relative_path": "cards/K-KULIKOV-EQUIVALENCE-REPRESENTATIVES.json",
+      "source_sha256": "775c70d92816d6e8ad0e049971898c3a30a8f76faa1afe57954ea9725fc32d4d"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-KULIKOV-EXPECTED-RESULT.json",
+      "portable_sha256": "7416c97bbc381b11e8a83544c7f2794e4d344f0d77ec8bcf38b79460b31bbc12",
+      "source_relative_path": "cards/K-KULIKOV-EXPECTED-RESULT.json",
+      "source_sha256": "057b2e51d57a4a2a01649ae4ed0b4958bf5ee7e41a2532da71131d0b14026980"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-KULIKOV-INVALID-CLASS.json",
+      "portable_sha256": "0a985631952690c1eb73de989ddaf51c30b2d74b69010a1dda1c519ef4b7aeba",
+      "source_relative_path": "cards/K-KULIKOV-INVALID-CLASS.json",
+      "source_sha256": "c7df71ae41e7b74deb059c2a25fb67f5487743c369d2d476cbf26b9daab78636"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-KULIKOV-REGRESSION-RISK.json",
+      "portable_sha256": "2250591b20d7f75f1c3bdecbefeca72f54670866b3119cec2ef121304ab0b590",
+      "source_relative_path": "cards/K-KULIKOV-REGRESSION-RISK.json",
+      "source_sha256": "8b7076e38fc3e2b2556278ecf922974258fd023331386339a87318bf97b65610"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-KULIKOV-REQUIREMENT-TRACEABILITY.json",
+      "portable_sha256": "2a46af982614d964f6eacce2a863462cfc6b9e0d28d834d75677beb214924ad9",
+      "source_relative_path": "cards/K-KULIKOV-REQUIREMENT-TRACEABILITY.json",
+      "source_sha256": "0310791767f25fde9c58d17804c94262031e1977227c447ac6d9584a43489e36"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-KULIKOV-STATE-SEQUENCE.json",
+      "portable_sha256": "1bfc1cbf4ee01ee22354b30c8a7281f67e7d2a52ccf9f5fe4c6f83902b8e962b",
+      "source_relative_path": "cards/K-KULIKOV-STATE-SEQUENCE.json",
+      "source_sha256": "f67512561e5f37186c20c04796501638397141dd128f11748751ea4d07aacba4"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-MOHAN-CFR-PER-FEATURE.json",
+      "portable_sha256": "ec5cde3ede720e11fcfcab3eccfcc46977e6fa78c695e2caa5cf81966c470eb2",
+      "source_relative_path": "cards/K-MOHAN-CFR-PER-FEATURE.json",
+      "source_sha256": "ec5aa4282f4f49b25d97355cb72f457223290a17a8074b61a575aa49f4715a15"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-MOHAN-DATA-END-TO-END.json",
+      "portable_sha256": "22f5a3aef0382897296d796533cf022283f5cebf6e55deb5ae36ec9a8c8ab64d",
+      "source_relative_path": "cards/K-MOHAN-DATA-END-TO-END.json",
+      "source_sha256": "bc0a79ad893271f9c1473c1bc99fe4781550d91849e7b3f6de8a4b917822d561"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-MOHAN-EXPLORATORY-LAYER-SLICE.json",
+      "portable_sha256": "22e6faf4a4618efbfad60932ca7c637315237a049a8fe51db58619d81a8fcb52",
+      "source_relative_path": "cards/K-MOHAN-EXPLORATORY-LAYER-SLICE.json",
+      "source_sha256": "43c1c2f09d28ae280d116767d6a6609fdf352171a77aaaded37052ca91f2d60e"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-MOHAN-FASTEST-SUFFICIENT-LAYER.json",
+      "portable_sha256": "475be49dc2870d9bcc6509b1be90fde13cf1f3c295114e52084949742abf44b9",
+      "source_relative_path": "cards/K-MOHAN-FASTEST-SUFFICIENT-LAYER.json",
+      "source_sha256": "abe7312ca73fe45f90dc4a78787a850fe25451383d3eb3a611d22946e93d31d6"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-MOHAN-FRONTEND-VISUAL-LAYERS.json",
+      "portable_sha256": "1259971567b0a2f5f68784a986020b6805b3f40238d619725b706a47234fb226",
+      "source_relative_path": "cards/K-MOHAN-FRONTEND-VISUAL-LAYERS.json",
+      "source_sha256": "2be899cafe1e243e22c913abcb9500324c139e98c11c1f213400fc4db1497f53"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-MOHAN-SERVICE-CONTRACT.json",
+      "portable_sha256": "c21f422500372c917e6f95df390b04966a59a3fadeb0d43b724cf775fc811cdb",
+      "source_relative_path": "cards/K-MOHAN-SERVICE-CONTRACT.json",
+      "source_sha256": "0490369b19c1b1ab1330492047c7c5b66f218a15026d45adb51bbb9f3ac07e2b"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-OKKEN-FIXTURE-LIFECYCLE.json",
+      "portable_sha256": "46f75bc1348e938d3bb8b57677d0692873cd18f13a9246d34c43f4eba73e2f29",
+      "source_relative_path": "cards/K-OKKEN-FIXTURE-LIFECYCLE.json",
+      "source_sha256": "a64b1c34d07d0df888d36e752ab3dd65ba7f82e570ecb8bf35c0b33b2bfc2d0f"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-OKKEN-PARAMETER-IDENTITY.json",
+      "portable_sha256": "4ca7bbd68bf984bcbf1a263c9e3f690867ce233916e9be998d5be41fb99606ce",
+      "source_relative_path": "cards/K-OKKEN-PARAMETER-IDENTITY.json",
+      "source_sha256": "05fe0eadf1db8c803f9ad6e15462612d303f60a94d3af9b6da5b0054c7116ed1"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-SAMBAMURTHY-AUTOMATION-CANDIDATE.json",
+      "portable_sha256": "9df97657542a6eb551305eeb0f236869ae482f49386484c02ca0056b99a73639",
+      "source_relative_path": "cards/K-SAMBAMURTHY-AUTOMATION-CANDIDATE.json",
+      "source_sha256": "2fba5260d6634a1e6db8f9ea93440b8e45928d55688242552542043af034dbae"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-SAMBAMURTHY-AUTOMATION-MAINTAINABILITY.json",
+      "portable_sha256": "e701c3285a94ceaeb00832fe70dbfb3427960d9029c2df0868d802d523c9769a",
+      "source_relative_path": "cards/K-SAMBAMURTHY-AUTOMATION-MAINTAINABILITY.json",
+      "source_sha256": "ee50a34102091961a843a2d8115a51e690ced3bc056c32a8c5b8ada701efc562"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-SAVIN-BROWSER-ENVIRONMENT.json",
+      "portable_sha256": "3186fe37b16388bdfb4bcf223965e12fd1a81f52296850e76f7412598cc2d330",
+      "source_relative_path": "cards/K-SAVIN-BROWSER-ENVIRONMENT.json",
+      "source_sha256": "6622e83f21280779d2652ce9aaff7a545c8227908d75e034fbab7183f18ca542"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-SAVIN-EXPECTED-ACTUAL.json",
+      "portable_sha256": "043d5beddb00a873abb616b0e1e42882644434b9fae91c5d5aa7e5b15ec49e57",
+      "source_relative_path": "cards/K-SAVIN-EXPECTED-ACTUAL.json",
+      "source_sha256": "25f8e0ad609f47318a37f6dafa33f644731781dabdc2ef3cba6e9da372203a33"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-SAVIN-NEGATIVE-USER-ACTION.json",
+      "portable_sha256": "0b5f7b2ed188c1f72e5ebc88661d8556b129cda1aaf35e00cb95bdee2e69b642",
+      "source_relative_path": "cards/K-SAVIN-NEGATIVE-USER-ACTION.json",
+      "source_sha256": "829b46473b7af2c41787b3ffd37d7f03f30d3878d9ca5878584650755b644921"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-SAVIN-REPRO-STEPS.json",
+      "portable_sha256": "d54ce4f3afa505b2d13ead4235146c0dc508906617c30dbc77db81ee64d41a37",
+      "source_relative_path": "cards/K-SAVIN-REPRO-STEPS.json",
+      "source_sha256": "6761c823e13076343a6f748ec5f3c2619bbc4ddf27025303f6f613506ac61b54"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-SAVIN-SEVERITY-PRIORITY.json",
+      "portable_sha256": "2d585598e5729f127025ea9663e0335b3826c05f872034bac90a6960b1a68b26",
+      "source_relative_path": "cards/K-SAVIN-SEVERITY-PRIORITY.json",
+      "source_sha256": "79bdbd0b6516ade27d9b2c2560e99bb3d0261e266bccf9cde99821cd79da7469"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-TANG-ASYNC-CONVERGENCE.json",
+      "portable_sha256": "75cd061696361a7836ee814dbbcd132b13afaf1a53ab5db5f200c059be7a4239",
+      "source_relative_path": "cards/K-TANG-ASYNC-CONVERGENCE.json",
+      "source_sha256": "64a20996e3d12f563405d8cb723ec233654f402715bb410d106a48fe580da8ac"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-TANG-E2E-USER-RESULT.json",
+      "portable_sha256": "d54077eb504b5adfdd8541aab93052acffb160339052ccf415b5daac2bd0cd70",
+      "source_relative_path": "cards/K-TANG-E2E-USER-RESULT.json",
+      "source_sha256": "342417f428d60b94ee58683dcda0eb73d12e98aaf73caf08c0c3b39669d032dc"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-TANG-INTERACTION-REACHABILITY.json",
+      "portable_sha256": "42f4c053164fb3f74e8002ab8e604bdf1242b4fba13121f84c8b8f8db2bf1c4a",
+      "source_relative_path": "cards/K-TANG-INTERACTION-REACHABILITY.json",
+      "source_sha256": "50dd89ad57e9d2da2295015261499bbf136b41b689a0a6af68f226cf6b9dafa2"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-TANG-KEYBOARD-FOCUS-PATH.json",
+      "portable_sha256": "2c5aca203aef26f1cb80c16a7f04db2ce04d610100edf3105fc209ee4276d620",
+      "source_relative_path": "cards/K-TANG-KEYBOARD-FOCUS-PATH.json",
+      "source_sha256": "6fb1fb570cf8706d05f6678f58dc070e474821e79fe19a1b83c3407be8d02d94"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-TANG-MOCK-LIMIT.json",
+      "portable_sha256": "476047e7b56ce3c6a0a8f406abab44ebcaee45e8c7afdfbf19de83cbf2cc7eae",
+      "source_relative_path": "cards/K-TANG-MOCK-LIMIT.json",
+      "source_sha256": "8e223d0f895732406ea1a1eb8fc668c521aa8ca23230e6c20b7f1fdafcd3899b"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-TANG-RESPONSIVE-RISK-SLICE.json",
+      "portable_sha256": "17f304cad83e6358d36d84f8353262b8af719cb33d1e0661aac746085762793a",
+      "source_relative_path": "cards/K-TANG-RESPONSIVE-RISK-SLICE.json",
+      "source_sha256": "cd47a2741d9c6527bb2d9044a920df899b11976a5e4221bc31b287b8d40152ad"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-TANG-SEMANTIC-DESIGN-CONFORMANCE.json",
+      "portable_sha256": "f5405b68ec300ceaa235522fcfd01a1eafa360137a2e896abe8de7a29a77a461",
+      "source_relative_path": "cards/K-TANG-SEMANTIC-DESIGN-CONFORMANCE.json",
+      "source_sha256": "e89b905953b3eb96860135829cf4abb8cb481f26a878774ad75becf2c189fab6"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-TANG-STATE-INTEGRATION.json",
+      "portable_sha256": "83809e43693aa1122a59711fc0e8283cb9c74d3f68f371900518e29a81b4a9b9",
+      "source_relative_path": "cards/K-TANG-STATE-INTEGRATION.json",
+      "source_sha256": "1913448e24a007cd1091ed288aea58f93ae358fa78633321c970896b0d70a065"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-TANG-TEST-DATA-ISOLATION.json",
+      "portable_sha256": "51ed6e95266a363ee1487bc7842154448994aaa6436eb73fb004ac9c2d6ea49e",
+      "source_relative_path": "cards/K-TANG-TEST-DATA-ISOLATION.json",
+      "source_sha256": "cdb654fa2662f667dc02f5f1690d7756ad15a6c49fafb157d514e084a8ab9173"
+    },
+    {
+      "portable_path": "knowledge/qa-methodology/cards/K-TANG-VISUAL-STABLE-PROPERTIES.json",
+      "portable_sha256": "1c4025512f5d1629c66e0db098ee8af7a3550ff70a25344e6f549359943199a1",
+      "source_relative_path": "cards/K-TANG-VISUAL-STABLE-PROPERTIES.json",
+      "source_sha256": "444534f79f9bce76bf9771f5e3ac57497e302be7a182b3a010d36db70151e377"
+    }
+  ],
+  "schema_version": 1,
+  "source_repository_role": "authoritative-local-methodology",
+  "source_root_argument": "--source",
+  "sync_direction": "codexcli-to-portable-only"
+}

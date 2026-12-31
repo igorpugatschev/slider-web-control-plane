@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "knowledge_id": "K-SAVIN-REPRO-STEPS",
+  "title_ru": "Описывать краткие воспроизводимые шаги дефекта",
+  "statement_ru": "Bug report содержит исходное состояние, точные действия, ожидаемый и фактический результат и evidence окружения.",
+  "source_refs": [
+    {
+      "source_id": "SRC-SAVIN",
+      "locator": "локальный PDF, страницы PDF 213–214, раздел о воспроизведении дефектов"
+    }
+  ],
+  "risk_tags": [
+    "defect-regression"
+  ],
+  "technique_ids": [
+    "defect-based-regression"
+  ],
+  "coverage_criteria": [
+    "minimal-counterexample-and-neighbors"
+  ],
+  "applicability": [
+    "Дефект воспроизводится независимо."
+  ],
+  "rejection_conditions": [
+    "Симптом не повторён или oracle не подтверждён."
+  ],
+  "limitations": [
+    "Шаги без причины дефекта не определяют соседнюю регрессию."
+  ],
+  "conflict_ids": [],
+  "freshness": {
+    "status": "current",
+    "normative": true,
+    "reviewed_at": "2026-07-30"
+  },
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "slider_example_ids": [
+    "EX-DEFECT-REGRESSION-COLOR-GRADIENT"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "knowledge_id": "K-SAVIN-NEGATIVE-USER-ACTION",
+  "title_ru": "Проверять ошибочные и неожиданные действия пользователя",
+  "statement_ru": "Негативный UI-сценарий должен подтверждать понятный отказ, отсутствие частичного изменения и сохранение работоспособности.",
+  "source_refs": [
+    {
+      "source_id": "SRC-SAVIN",
+      "locator": "локальный PDF, страницы PDF 144 и 158, разделы о негативных проверках"
+    }
+  ],
+  "risk_tags": [
+    "lifecycle"
+  ],
+  "technique_ids": [
+    "state-transition-testing"
+  ],
+  "coverage_criteria": [
+    "invalid-transition-coverage"
+  ],
+  "applicability": [
+    "Интерфейс допускает отмену, неверный порядок или недопустимый ввод."
+  ],
+  "rejection_conditions": [
+    "Действие физически и семантически недоступно в этом состоянии."
+  ],
+  "limitations": [
+    "Нужен отдельный oracle для сообщения об ошибке."
+  ],
+  "conflict_ids": [],
+  "freshness": {
+    "status": "current",
+    "normative": true,
+    "reviewed_at": "2026-07-30"
+  },
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "slider_example_ids": [
+    "EX-LIFECYCLE-TEMPLATE-INSTRUCTION"
+  ]
+}

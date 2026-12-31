@@ -1,0 +1,43 @@
+{
+  "applicability": [
+    "Несколько pytest-тестов используют БД, browser, API client, account или дорогой generated resource."
+  ],
+  "conflict_ids": [],
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "coverage_criteria": [
+    "fixture-scope-matches-resource-lifecycle",
+    "order-independent-repeatable"
+  ],
+  "example_ids": [],
+  "freshness": {
+    "normative": true,
+    "reviewed_at": "2026-08-26",
+    "status": "current-with-version-check"
+  },
+  "knowledge_id": "K-OKKEN-FIXTURE-LIFECYCLE",
+  "limitations": [
+    "Точный API pytest и plugin behavior проверяются по актуальной официальной документации."
+  ],
+  "rejection_conditions": [
+    "Ресурс не разделяется и function scope уже дешёв и достаточен."
+  ],
+  "risk_tags": [
+    "test-suite-maintainability",
+    "unit-isolation"
+  ],
+  "schema_version": 1,
+  "source_refs": [
+    {
+      "locator": "локальный PDF, страницы PDF 55–67, fixture scopes и dynamic scope",
+      "source_id": "SRC-OKKEN-PYTEST"
+    }
+  ],
+  "statement_ru": "Scope выбирается по стоимости setup и допустимой области совместного состояния; расширять scope можно только при доказанной изоляции тестовых данных и надёжном teardown.",
+  "technique_ids": [
+    "fixture-lifecycle-design"
+  ],
+  "title_ru": "Согласовывать scope фикстуры с lifecycle ресурса"
+}

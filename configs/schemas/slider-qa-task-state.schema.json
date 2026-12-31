@@ -1,0 +1,342 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "slider-qa-task-state.schema.json",
+  "title": "Состояние полного QA-цикла одной Slider AI задачи",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "task",
+    "phase",
+    "sources",
+    "requirements",
+    "oracle_decisions",
+    "waves",
+    "runtime_evidence",
+    "findings",
+    "runs",
+    "verdict"
+  ],
+  "properties": {
+    "schema_version": {"enum": [1, 2, 3, 4, 5]},
+    "workflow_profile": {"const": "regular-task-v1"},
+    "deployment_candidate_v1": {
+      "type": "object",
+      "required": ["repository", "branch", "commit", "task_source_ref", "remote_receipt_ref", "verified_at", "status"],
+      "properties": {
+        "repository": {"type": "string", "minLength": 1},
+        "branch": {"type": "string", "minLength": 1},
+        "commit": {"type": "string", "pattern": "^[a-f0-9]{40}$"},
+        "task_source_ref": {"type": "string", "minLength": 1},
+        "remote_receipt_ref": {"type": "string", "minLength": 1},
+        "verified_at": {"type": "string", "format": "date-time"},
+        "status": {"const": "WAITING_USER_CONFIRMATION"}
+      }
+    },
+    "regular_task_v1": {
+      "type": "object",
+      "required": ["client", "channels", "source_review"],
+      "properties": {
+        "client": {"enum": ["codex", "opencode"]},
+        "channels": {"type": "array"},
+        "source_review": {"type": "array"},
+        "regression": {
+          "type": "object",
+          "required": ["basis_id", "docs_sha", "docs_receipt_ref", "impact_ref", "change_ids", "adjacent_ids"],
+          "properties": {
+            "basis_id": {"type": "string", "minLength": 1},
+            "docs_sha": {"type": "string", "pattern": "^[a-f0-9]{40}$"},
+            "docs_receipt_ref": {"type": "string", "minLength": 1},
+            "impact_ref": {"type": "string", "minLength": 1},
+            "change_ids": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
+            "adjacent_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+            "no_adjacent": {"type": "object", "required": ["reason", "evidence_ref"]}
+          }
+        },
+        "scenario_review_version": {"const": 1},
+        "timing": {"type": "object"}
+      }
+    },
+    "orchestrator": {"enum": ["codex", "opencode"]},
+    "deploy_source": {"enum": ["stage", "branch"]},
+    "branch": {"type": "string"},
+    "branch_commit": {"type": "string"},
+    "deployed_commit": {"type": "string"},
+    "deploy_receipt": {
+      "type": "object",
+      "properties": {
+        "confirmed": {"type": "boolean"},
+        "channel": {"enum": ["user-telegram", "auto", "user"]},
+        "at": {"type": "string"},
+        "reference": {"type": "string"}
+      }
+    },
+    "coordination_plan": {
+      "type": "object",
+      "required": ["backend", "assignments", "receipts"],
+      "properties": {
+        "backend": {"enum": ["native-subagents"]},
+        "assignments": {"type": "array", "minItems": 1},
+        "receipts": {"type": "array"},
+        "reviewer_decision": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["author_verdict", "reviewer_verdict", "direction", "reason"],
+          "properties": {
+            "author_verdict": {"enum": ["PASS", "FAIL", "BLOCKED"]},
+            "reviewer_verdict": {"enum": ["PASS", "FAIL", "BLOCKED"]},
+            "direction": {"enum": ["same", "worse"]},
+            "reason": {"type": "string"}
+          }
+        }
+      }
+    },
+    "knowledge_handoff": {
+      "type": "object",
+      "required": ["status", "ledger_fingerprint"],
+      "properties": {
+        "status": {"enum": ["RECORDED", "REVIEW_DUE", "REVIEWED"]},
+        "ledger_fingerprint": {"type": "string", "minLength": 1}
+      }
+    },
+    "knowledge_retrieval_v1": {
+      "type": "object",
+      "required": ["status", "docs_sha", "artifact_queries", "selected_ids", "rejected_ids"],
+      "properties": {
+        "status": {"enum": ["MATCHED", "NO_MATCH", "BLOCKED"]},
+        "docs_sha": {"type": "string", "pattern": "^[a-f0-9]{40}$"},
+        "artifact_queries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["artifact", "query", "receipt_ref"],
+            "properties": {
+              "artifact": {"enum": ["slider-qa-requirements", "slider-qa-product-decisions", "slider-qa-findings", "slider-qa-coverage"]},
+              "query": {"type": "string", "minLength": 1},
+              "receipt_ref": {"type": "string", "minLength": 1}
+            }
+          }
+        },
+        "selected_ids": {"type": "array", "items": {"type": "string"}},
+        "rejected_ids": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "reason"],
+            "properties": {"id": {"type": "string"}, "reason": {"type": "string", "minLength": 1}}
+          }
+        },
+        "reason": {"type": "string"}
+      }
+    },
+    "mode": {"enum": ["context-review", "testing", "stage-regression"]},
+    "runtime_entry": {
+      "type": "object",
+      "required": ["context_basis_id", "evidence_ref"],
+      "properties": {
+        "context_basis_id": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "evidence_ref": {"type": "string", "minLength": 1}
+      }
+    },
+    "context_review": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": {"enum": ["PENDING", "READY_FOR_TESTING_AFTER_DEPLOY", "NEEDS_CLARIFICATION", "CONTEXT_BLOCKED"]},
+        "reviewed_basis_id": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "inventory_complete": {"type": "boolean"},
+        "evidence_ref": {"type": "string", "minLength": 1},
+        "reason": {"type": "string", "minLength": 1}
+      }
+    },
+    "preparation": {
+      "type": "object",
+      "properties": {
+        "status": {"enum": ["PENDING", "CURRENT", "BLOCKED"]},
+        "evidence_ref": {"type": "string", "minLength": 1}
+      }
+    },
+    "task": {
+      "type": "object",
+      "required": ["task_id", "product_source_sha", "autotests_sha"],
+      "properties": {
+        "task_id": {"type": "integer", "minimum": 1},
+        "product_source_sha": {"type": ["string", "null"]},
+        "autotests_sha": {"type": ["string", "null"]},
+        "basis_id": {"type": "string", "minLength": 1}
+      }
+    },
+    "phase": {
+      "enum": [
+        "PREPARING",
+        "INTAKING",
+        "INTAKE_READY",
+        "ORACLE_READY",
+        "FIRST_RUNTIME_EVIDENCE",
+        "WAVE_COMPLETE",
+        "AGGREGATE_READY",
+        "VERDICT_READY",
+        "DELIVERY_READY"
+      ]
+    },
+    "approvals": {
+      "type": "object",
+      "required": ["stage_merge_confirmation", "automation_approval", "delivery_approval", "acceptance_approval", "runtime_workers"],
+      "properties": {
+        "stage_merge_confirmation": {"enum": ["CONFIRMED", "UNCONFIRMED"]},
+        "automation_approval": {"enum": ["PROPOSE_ONLY", "IMPLEMENT"]},
+        "delivery_approval": {"enum": ["NONE", "COMMIT_ONLY", "COMMIT_MERGE_PUSH", "ON_PASS"]},
+        "acceptance_approval": {"enum": ["NONE", "ACCEPTED", "ON_PASS"]},
+        "runtime_workers": {"type": "integer", "minimum": 1},
+        "conflict": {"type": "boolean"}
+      }
+    },
+    "execution": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": {"enum": ["ACTIVE", "ANALYZING", "PAUSED", "BLOCKED", "COMPLETE"]},
+        "reason": {"type": "string"},
+        "technical_blocker": {"enum": ["BLOCKED_DEPLOY", "BLOCKED_MERGE_CONFLICT"]}
+      },
+      "allOf": [{
+        "if": {"properties": {"status": {"const": "BLOCKED"}}},
+        "then": {"required": ["reason", "technical_blocker"]}
+      }]
+    },
+    "acceptance": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {"status": {"enum": ["PENDING", "ACCEPTED"]}}
+    },
+    "delivery": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {"status": {"enum": ["AWAITING_DELIVERY_APPROVAL", "READY", "COMPLETE", "COMPLETE_REGRESSION"]}}
+    },
+    "sources": {"type": "array"},
+    "requirements": {"type": "array"},
+    "oracle_decisions": {"type": "array"},
+    "waves": {"type": "array"},
+    "runtime_evidence": {"type": "array"},
+    "findings": {"type": "array"},
+    "scenarios": {"type": "array", "items": {"type": "object", "properties": {
+      "check_role": {"enum": ["acceptance", "diagnostic"]},
+      "manual_check": {
+        "type": "object",
+        "required": ["mode"],
+        "properties": {
+          "mode": {"enum": ["ui", "controlled", "unavailable"]},
+          "steps_ref": {"type": "string", "minLength": 1},
+          "reason": {"type": "string", "minLength": 1},
+          "scope_decision_ref": {"type": "string", "minLength": 1}
+        }
+      }
+    }}},
+    "skill_effects": {"type": "array"},
+    "process_effectiveness": {"type": "object"},
+    "knowledge_review": {
+      "type": "object",
+      "required": ["status", "observations"],
+      "properties": {
+        "status": {"enum": ["NOT_REVIEWED", "NO_REUSABLE_LESSON", "CANDIDATE", "DEFERRED", "PROMOTED", "REJECTED"]},
+        "observations": {"type": "array"}
+      }
+    },
+    "runs": {
+      "type": "object",
+      "required": ["targeted", "concurrency_smoke", "aggregate"],
+      "properties": {
+        "targeted": {"type": "array"},
+        "concurrency_smoke": {"type": ["object", "null"]},
+        "aggregate": {"type": "array"}
+      }
+    },
+    "stage_regression": {
+      "type": "object",
+      "required": ["status", "basis_id", "evidence_ref", "scope"],
+      "properties": {
+        "status": {"enum": ["PASS", "FAIL"]},
+        "basis_id": {"type": "string", "minLength": 1},
+        "evidence_ref": {"type": "string", "minLength": 1},
+        "scope": {"type": "array", "minItems": 1, "items": {
+          "type": "object", "required": ["requirement_id", "status", "evidence_ref", "run_id"],
+          "properties": {
+            "requirement_id": {"type": "string", "minLength": 1},
+            "status": {"enum": ["PASS", "FAIL"]},
+            "evidence_ref": {"type": "string", "minLength": 1},
+            "run_id": {"type": "string", "minLength": 1}
+          }
+        }}
+      }
+    },
+    "verdict": {
+      "oneOf": [{
+        "type": "object",
+        "required": ["status"],
+        "properties": {"status": {"enum": ["PASS", "FAIL"]}}
+      }, {
+        "type": "null"
+      }]
+    }
+  },
+  "allOf": [{
+    "if": {"required": ["mode"], "properties": {"mode": {"const": "stage-regression"}}},
+    "then": {
+      "properties": {"schema_version": {"const": 5}, "verdict": {"type": "null"}},
+      "if": {"properties": {"phase": {"enum": ["FIRST_RUNTIME_EVIDENCE", "WAVE_COMPLETE", "AGGREGATE_READY", "VERDICT_READY", "DELIVERY_READY"]}}},
+      "then": {"required": ["stage_regression"]}
+    }
+  }, {
+    "if": {"required": ["workflow_profile"]},
+    "then": {"required": ["regular_task_v1"]}
+  }, {
+    "if": {"properties": {"schema_version": {"enum": [2, 3, 4, 5]}}},
+    "then": {"required": ["approvals", "execution", "acceptance", "delivery"]}
+  }, {
+    "if": {"properties": {"schema_version": {"enum": [3, 4, 5]}}},
+    "then": {"required": ["mode", "context_review"]}
+  }, {
+    "if": {"properties": {"schema_version": {"const": 4}}},
+    "then": {"required": ["scenarios"]}
+  }, {
+    "if": {"properties": {"schema_version": {"const": 5}}},
+    "then": {"required": ["scenarios", "coordination_plan"]}
+  }, {
+    "if": {
+      "required": [
+        "workflow_profile",
+        "mode",
+        "phase"
+      ],
+      "properties": {
+        "workflow_profile": {
+          "const": "regular-task-v1"
+        },
+        "mode": {
+          "enum": [
+            "testing",
+            "stage-regression"
+          ]
+        },
+        "phase": {
+          "enum": [
+            "FIRST_RUNTIME_EVIDENCE",
+            "WAVE_COMPLETE",
+            "AGGREGATE_READY",
+            "VERDICT_READY",
+            "DELIVERY_READY"
+          ]
+        }
+      }
+    },
+    "then": {
+      "properties": {
+        "regular_task_v1": {
+          "required": [
+            "regression"
+          ]
+        }
+      }
+    }
+  } ]
+}

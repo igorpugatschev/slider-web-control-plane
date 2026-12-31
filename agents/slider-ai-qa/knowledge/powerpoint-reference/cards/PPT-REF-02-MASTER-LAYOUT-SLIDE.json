@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "reference_id": "PPT-REF-02-MASTER-LAYOUT-SLIDE",
+  "category": "master-layout-slide-inheritance",
+  "title_ru": "Наследование master → layout → slide",
+  "entities": ["slide-master", "slide-layout", "slide"],
+  "claims": [{"claim_id": "C01", "text_ru": "Slide использует layout, а layout относится к master; эта цепочка участвует в организации и оформлении содержимого.", "source_ids": ["SRC-MS-POWERPOINT-JS", "SRC-ECMA-376"], "normative": true}],
+  "invariants": [{"invariant_id": "I01", "text_ru": "Локальный override на slide проверяется отдельно от унаследованного свойства layout/master.", "source_ids": ["SRC-ECMA-376"]}],
+  "states": [{"state_id": "inherited", "description_ru": "Свойство разрешается по master/layout chain без local override.", "source_ids": ["SRC-ECMA-376"]}],
+  "transitions": [{"transition_id": "T01", "description_ru": "Изменение master/layout → повторное разрешение свойства на связанных slides при отсутствии local override.", "source_ids": ["SRC-MS-SUPPORT", "SRC-ECMA-376"]}],
+  "oracle_chain": {
+    "visible": {"expectation_ru": "На slide виден результат разрешения master/layout/local formatting.", "source_ids": ["SRC-MS-SUPPORT"]},
+    "model": {"expectation_ru": "Slide сохраняет relationship на layout, layout — на master.", "source_ids": ["SRC-ECMA-376"]},
+    "persistence": {"expectation_ru": "Relationships и overrides сохраняются после reopen.", "source_ids": ["SRC-ECMA-376"]},
+    "pptx_readback": {"expectation_ru": "Read-back различает slide, slideLayout и slideMaster parts.", "source_ids": ["SRC-ECMA-376", "SRC-OPENXML-SDK"]},
+    "runtime": {"expectation_ru": "PowerPoint повторно отображает цепочку без потери локальных overrides.", "source_ids": ["SRC-MS-SUPPORT"]}
+  },
+  "platform_caveats": [{"caveat_id": "P01", "description_ru": "Редактирование master/layout доступно не одинаково на всех платформах.", "source_ids": ["SRC-MS-SUPPORT"]}],
+  "slider_mapping": {"status": "UNKNOWN", "notes_ru": "Нужен отдельный source/runtime mapping Slider AI."}
+}

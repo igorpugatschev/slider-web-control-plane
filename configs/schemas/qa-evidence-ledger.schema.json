@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "qa-evidence-ledger.schema.json",
+  "title": "Запись evidence ledger QA-задачи (одна строка JSONL)",
+  "description": "Append-only журнал доказательств. Один писатель на ledger; seq и ts назначает scripts/qa-evidence-ledger.mjs append.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "seq",
+    "ts",
+    "task_id",
+    "basis_id",
+    "requirement_id",
+    "kind",
+    "status",
+    "summary",
+    "author"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "seq": {"type": "integer", "minimum": 1},
+    "ts": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{3})?Z$"},
+    "task_id": {"type": "string", "minLength": 1},
+    "basis_id": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "requirement_id": {"type": "string", "minLength": 1},
+    "expectation_id": {"type": ["string", "null"]},
+    "kind": {"enum": ["runtime", "test", "source", "manual", "waiver"]},
+    "status": {"enum": ["PASS", "FAIL", "BLOCKED", "WAIVED"]},
+    "artifact_ref": {"type": ["string", "null"]},
+    "summary": {"type": "string", "minLength": 1},
+    "author": {"type": "string", "minLength": 1},
+    "waiver": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["owner", "reason", "trigger"],
+          "properties": {
+            "owner": {"type": "string", "minLength": 1},
+            "reason": {"type": "string", "minLength": 1},
+            "trigger": {"type": "string", "minLength": 1}
+          }
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "PASS"}}},
+      "then": {"properties": {"artifact_ref": {"type": "string", "minLength": 1}}}
+    },
+    {
+      "if": {"properties": {"status": {"const": "WAIVED"}}},
+      "then": {
+        "required": ["waiver"],
+        "properties": {"kind": {"const": "waiver"}, "waiver": {"type": "object"}}
+      }
+    },
+    {
+      "if": {"properties": {"kind": {"const": "waiver"}}},
+      "then": {
+        "required": ["waiver"],
+        "properties": {"status": {"const": "WAIVED"}}
+      }
+    }
+  ]
+}

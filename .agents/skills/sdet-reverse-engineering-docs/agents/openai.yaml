@@ -1,0 +1,5 @@
+interface:
+  display_name: "Slider Docs-First SDET"
+  short_description: "Create QA docs from source/runtime evidence before tests"
+policy:
+  allow_implicit_invocation: false

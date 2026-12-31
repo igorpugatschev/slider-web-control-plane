@@ -1,0 +1,5 @@
+interface:
+  display_name: "Проверка slider-autotests"
+  short_description: "Проверить фреймворк или доказательства автотеста карточки"
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,41 @@
+{
+  "applicability": [
+    "Лимит payload подтверждён schema или backend source."
+  ],
+  "conflict_ids": [],
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "coverage_criteria": [
+    "below-on-above"
+  ],
+  "example_ids": [],
+  "freshness": {
+    "normative": true,
+    "reviewed_at": "2026-07-30",
+    "status": "current"
+  },
+  "knowledge_id": "K-JAIN-PAYLOAD-BOUNDARY",
+  "limitations": [
+    "HTTP-ответ не заменяет последующий read-back состояния."
+  ],
+  "rejection_conditions": [
+    "Лимит предполагается по UI без server contract."
+  ],
+  "risk_tags": [
+    "boundaries"
+  ],
+  "schema_version": 1,
+  "source_refs": [
+    {
+      "locator": "локальный PDF, страница PDF 25, раздел о boundary testing входных данных API",
+      "source_id": "SRC-JAIN-API-2022"
+    }
+  ],
+  "statement_ru": "Для лимита длины, количества или диапазона выполнить below/on/above и проверить response и сохранённый side effect.",
+  "technique_ids": [
+    "boundary-value-analysis"
+  ],
+  "title_ru": "Проверять доказанные API-границы payload"
+}

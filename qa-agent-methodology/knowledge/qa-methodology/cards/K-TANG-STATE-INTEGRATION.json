@@ -1,0 +1,41 @@
+{
+  "applicability": [
+    "UI хранит локальное состояние и синхронизирует его с сервером."
+  ],
+  "conflict_ids": [],
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "coverage_criteria": [
+    "persistence-reload-readback"
+  ],
+  "example_ids": [],
+  "freshness": {
+    "normative": true,
+    "reviewed_at": "2026-07-30",
+    "status": "current"
+  },
+  "knowledge_id": "K-TANG-STATE-INTEGRATION",
+  "limitations": [
+    "Совпадение UI и запроса не заменяет независимый read-back."
+  ],
+  "rejection_conditions": [
+    "Изменение временное по контракту и не должно сохраняться."
+  ],
+  "risk_tags": [
+    "persistence"
+  ],
+  "schema_version": 1,
+  "source_refs": [
+    {
+      "locator": "локальный PDF, страницы PDF 98–101, разделы о state management и integration",
+      "source_id": "SRC-TANG-FRONTEND-2025"
+    }
+  ],
+  "statement_ru": "После действия сравнить видимое состояние, отправленный mutation и состояние после повторной hydration.",
+  "technique_ids": [
+    "state-transition-testing"
+  ],
+  "title_ru": "Проверять согласованность UI state и сохранённой модели"
+}

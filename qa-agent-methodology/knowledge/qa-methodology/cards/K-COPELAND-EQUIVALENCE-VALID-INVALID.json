@@ -1,0 +1,41 @@
+{
+  "applicability": [
+    "Спецификация задаёт классы с различимым результатом."
+  ],
+  "conflict_ids": [],
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "coverage_criteria": [
+    "representative-per-equivalence-class"
+  ],
+  "example_ids": [],
+  "freshness": {
+    "normative": true,
+    "reviewed_at": "2026-07-30",
+    "status": "current"
+  },
+  "knowledge_id": "K-COPELAND-EQUIVALENCE-VALID-INVALID",
+  "limitations": [
+    "Представитель класса может пропустить дефект около его границы."
+  ],
+  "rejection_conditions": [
+    "Классы основаны только на догадке без evidence."
+  ],
+  "risk_tags": [
+    "boundaries"
+  ],
+  "schema_version": 1,
+  "source_refs": [
+    {
+      "locator": "локальный PDF, страницы PDF 16–20, глава об equivalence class testing",
+      "source_id": "SRC-COPELAND"
+    }
+  ],
+  "statement_ru": "Для каждого правила выделить значимые валидные и невалидные классы, не размножая эквивалентные примеры.",
+  "technique_ids": [
+    "equivalence-partitioning"
+  ],
+  "title_ru": "Разделять валидные и невалидные классы эквивалентности"
+}

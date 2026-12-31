@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "reference_id": "PPT-REF-04-THEME-RESOLUTION",
+  "category": "theme-color-font-resolution",
+  "title_ru": "Разрешение theme colors и fonts",
+  "entities": ["theme", "slide-master", "shape", "text"],
+  "claims": [{"claim_id": "C01", "text_ru": "Theme задаёт color/font/format scheme, а объект может хранить theme reference или локальное значение.", "source_ids": ["SRC-ECMA-376", "SRC-MS-SUPPORT"], "normative": true}],
+  "invariants": [{"invariant_id": "I01", "text_ru": "Theme reference и resolved visible value проверяются отдельно.", "source_ids": ["SRC-ECMA-376"]}],
+  "states": [{"state_id": "theme-linked-local-override", "description_ru": "Оформление связано с theme либо заменено local override.", "source_ids": ["SRC-ECMA-376"]}],
+  "transitions": [{"transition_id": "T01", "description_ru": "Смена theme → пересчёт связанных colors/fonts при сохранении local overrides.", "source_ids": ["SRC-MS-SUPPORT", "SRC-ECMA-376"]}],
+  "oracle_chain": {
+    "visible": {"expectation_ru": "Связанные элементы получают ожидаемые resolved colors/fonts.", "source_ids": ["SRC-MS-SUPPORT"]},
+    "model": {"expectation_ru": "Theme references и local values различимы в модели.", "source_ids": ["SRC-ECMA-376"]},
+    "persistence": {"expectation_ru": "Theme и overrides сохраняются после reopen.", "source_ids": ["SRC-ECMA-376"]},
+    "pptx_readback": {"expectation_ru": "Theme part и style references доступны structural read-back.", "source_ids": ["SRC-OPENXML-SDK", "SRC-ECMA-376"]},
+    "runtime": {"expectation_ru": "PowerPoint применяет theme resolution после открытия.", "source_ids": ["SRC-MS-SUPPORT"]}
+  },
+  "platform_caveats": [{"caveat_id": "P01", "description_ru": "Доступность конкретных fonts влияет на rendering и требует отдельного environment evidence.", "source_ids": ["SRC-MS-SUPPORT"]}],
+  "slider_mapping": {"status": "UNKNOWN", "notes_ru": "Reference не утверждает совпадение алгоритма Slider AI."}
+}

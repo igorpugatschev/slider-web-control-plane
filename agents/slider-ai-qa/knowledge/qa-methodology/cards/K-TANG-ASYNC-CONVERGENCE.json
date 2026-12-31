@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "knowledge_id": "K-TANG-ASYNC-CONVERGENCE",
+  "title_ru": "Ждать бизнес-состояние вместо фиксированной задержки",
+  "statement_ru": "Асинхронная проверка должна завершаться по наблюдаемому состоянию либо явному timeout с классификацией recovery.",
+  "source_refs": [
+    {
+      "source_id": "SRC-TANG-FRONTEND-2025",
+      "locator": "локальный PDF, страницы PDF 43–46, раздел об asynchronous UI testing"
+    }
+  ],
+  "risk_tags": [
+    "lifecycle"
+  ],
+  "technique_ids": [
+    "state-transition-testing"
+  ],
+  "coverage_criteria": [
+    "async-convergence-recovery"
+  ],
+  "applicability": [
+    "UI обновляется после запроса, hydration или фоновой операции."
+  ],
+  "rejection_conditions": [
+    "Результат синхронен и доступен сразу после действия."
+  ],
+  "limitations": [
+    "Ожидание одного DOM-узла не доказывает persistence."
+  ],
+  "conflict_ids": [],
+  "freshness": {
+    "status": "current",
+    "normative": true,
+    "reviewed_at": "2026-07-30"
+  },
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "slider_example_ids": [
+    "EX-LIFECYCLE-TEMPLATE-INSTRUCTION"
+  ]
+}

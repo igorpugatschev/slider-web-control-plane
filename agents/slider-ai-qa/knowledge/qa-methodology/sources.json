@@ -1,0 +1,321 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "source_id": "SRC-KULIKOV-327",
+      "title": "Тестирование программного обеспечения. Базовый курс",
+      "authors": [
+        "Святослав Сергеевич Куликов"
+      ],
+      "edition_or_version": "3-е издание, версия 3.2.7 от 07.07.2025",
+      "publication_year": 2025,
+      "publisher": "Авторская постоянно обновляемая электронная версия",
+      "source_type": "open_licensed_pdf",
+      "local_locator_key": "SRC_KULIKOV_327_PDF",
+      "metadata_evidence": {
+        "kind": "local-pdf-metadata+official-author-page",
+        "checked_at": "2026-07-30"
+      },
+      "copyright": {
+        "holder": "EPAM Systems, 2015–2025",
+        "license_status": "CC-BY-NC-SA-4.0",
+        "tracked_content_policy": "attribution-noncommercial-sharealike-own-paraphrase"
+      },
+      "freshness": {
+        "checked_at": "2026-07-30",
+        "status": "current",
+        "normative": true,
+        "reason": "Постоянно обновляемое 3-е издание; версия 3.2.7 от 07.07.2025 является актуальной для MVP."
+      }
+    },
+    {
+      "source_id": "SRC-COPELAND",
+      "title": "A Practitioner's Guide to Software Test Design",
+      "authors": [
+        "Lee Copeland"
+      ],
+      "edition_or_version": "First edition",
+      "publication_year": 2004,
+      "publisher": "Artech House, Inc.",
+      "source_type": "commercial_pdf",
+      "local_locator_key": "SRC_COPELAND_PDF",
+      "metadata_evidence": {
+        "kind": "local-pdf-title-page+approved-bibliographic-record",
+        "checked_at": "2026-07-30"
+      },
+      "copyright": {
+        "holder": "Lee Copeland / Artech House, Inc.",
+        "license_status": "local-commercial-copy",
+        "tracked_content_policy": "metadata-and-own-paraphrase-only"
+      },
+      "freshness": {
+        "checked_at": "2026-07-30",
+        "status": "historical",
+        "normative": true,
+        "reason": "Фундаментальные техники выбора тестов применимы при явной проверке ограничений и современного product context."
+      }
+    },
+    {
+      "source_id": "SRC-KANER-FALK-NGUYEN",
+      "title": "Testing Computer Software",
+      "authors": [
+        "Cem Kaner",
+        "Jack Falk",
+        "Hung Quoc Nguyen"
+      ],
+      "edition_or_version": "Second edition; Russian translation 2001",
+      "publication_year": 1999,
+      "publisher": "International Thomson Computer Press; Russian edition — «ДиаСофт»",
+      "isbn": [
+        "1-85032-847-1",
+        "966-7393-87-9"
+      ],
+      "source_type": "commercial_pdf",
+      "local_locator_key": "SRC_KANER_FALK_NGUYEN_PDF",
+      "metadata_evidence": {
+        "kind": "local-pdf-copyright-page",
+        "checked_at": "2026-07-30"
+      },
+      "copyright": {
+        "holder": "International Thomson Computer Press, 1999; перевод «ДиаСофт», 2001",
+        "license_status": "local-commercial-copy",
+        "tracked_content_policy": "metadata-and-own-paraphrase-only"
+      },
+      "freshness": {
+        "checked_at": "2026-07-30",
+        "status": "historical",
+        "normative": true,
+        "reason": "Общие эвристики, oracle problem и defect-oriented testing остаются применимыми без переноса устаревших tool-specific советов."
+      }
+    },
+    {
+      "source_id": "SRC-TANG-FRONTEND-2025",
+      "title": "Practical Front-End Testing: Strategies and Best Practices for Developers",
+      "authors": [
+        "Hsin-Hao Tang"
+      ],
+      "edition_or_version": "First edition",
+      "publication_year": 2025,
+      "publisher": "Apress Media, LLC",
+      "isbn": [
+        "979-8-8688-1450-1",
+        "979-8-8688-1451-8"
+      ],
+      "source_type": "commercial_pdf",
+      "local_locator_key": "SRC_TANG_FRONTEND_2025_PDF",
+      "metadata_evidence": {
+        "kind": "local-pdf-title-and-copyright-pages",
+        "checked_at": "2026-07-30"
+      },
+      "copyright": {
+        "holder": "Hsin-Hao Tang, 2025",
+        "license_status": "local-commercial-copy",
+        "tracked_content_policy": "metadata-and-own-paraphrase-only"
+      },
+      "freshness": {
+        "checked_at": "2026-07-30",
+        "status": "current",
+        "normative": true,
+        "reason": "Современный источник по Front-end interaction, rendering и layered test oracles."
+      }
+    },
+    {
+      "source_id": "SRC-JAIN-API-2022",
+      "title": "Learn API Testing: Norms, Practices, and Guidelines for Building Effective Test Automation",
+      "authors": [
+        "Jagdeep Jain"
+      ],
+      "edition_or_version": "First edition",
+      "publication_year": 2022,
+      "publisher": "Apress Media, LLC",
+      "isbn": [
+        "978-1-4842-8141-3",
+        "978-1-4842-8142-0"
+      ],
+      "source_type": "commercial_pdf",
+      "local_locator_key": "SRC_JAIN_API_2022_PDF",
+      "metadata_evidence": {
+        "kind": "local-pdf-title-and-copyright-pages",
+        "checked_at": "2026-07-30"
+      },
+      "copyright": {
+        "holder": "Jagdeep Jain, 2022",
+        "license_status": "local-commercial-copy",
+        "tracked_content_policy": "metadata-and-own-paraphrase-only"
+      },
+      "freshness": {
+        "checked_at": "2026-07-30",
+        "status": "current",
+        "normative": true,
+        "reason": "Современный источник по API contract, negative testing, ownership и automation design."
+      }
+    },
+    {
+      "source_id": "SRC-GOOGLE-TESTS",
+      "title": "How Google Tests Software",
+      "authors": [
+        "James A. Whittaker",
+        "Jason Arbon",
+        "Jeff Carollo"
+      ],
+      "edition_or_version": "First edition; Russian translation 2014",
+      "publication_year": 2012,
+      "publisher": "Pearson Education, Inc.; Russian edition — «Питер»",
+      "isbn": [
+        "978-0-321-80302-3",
+        "978-5-496-00893-8"
+      ],
+      "source_type": "commercial_pdf",
+      "local_locator_key": "SRC_GOOGLE_TESTS_PDF",
+      "metadata_evidence": {
+        "kind": "local-pdf-copyright-page",
+        "checked_at": "2026-07-30"
+      },
+      "copyright": {
+        "holder": "Pearson Education, Inc., 2012; перевод и русское издание — «Питер», 2014",
+        "license_status": "local-commercial-copy",
+        "tracked_content_policy": "metadata-and-own-paraphrase-only"
+      },
+      "freshness": {
+        "checked_at": "2026-07-30",
+        "status": "historical",
+        "normative": true,
+        "reason": "Организационные модели и test-size strategy применимы как методология, но не как актуальное описание инфраструктуры Google."
+      }
+    },
+    {
+      "source_id": "SRC-SAVIN",
+      "title": "Тестирование Дот Ком, или Пособие по жестокому обращению с багами в интернет-стартапах",
+      "authors": [
+        "Роман Савин"
+      ],
+      "edition_or_version": "Первое издание",
+      "publication_year": 2007,
+      "publisher": "Издательство «Дело»",
+      "isbn": [
+        "978-5-7749-0460-0"
+      ],
+      "source_type": "commercial_pdf",
+      "local_locator_key": "SRC_SAVIN_PDF",
+      "metadata_evidence": {
+        "kind": "local-pdf-title-and-copyright-pages",
+        "checked_at": "2026-07-30"
+      },
+      "copyright": {
+        "holder": "Роман Савин; оформление — Издательство «Дело», 2007",
+        "license_status": "local-commercial-copy",
+        "tracked_content_policy": "metadata-and-own-paraphrase-only"
+      },
+      "freshness": {
+        "checked_at": "2026-07-30",
+        "status": "historical",
+        "normative": true,
+        "reason": "Базовые практики bug reporting и тестового мышления применимы; устаревшие web/tool-specific детали не нормативны."
+      }
+    },
+    {
+      "source_id": "SRC-KHORIKOV-UNIT-TESTING",
+      "title": "Принципы юнит-тестирования",
+      "authors": [
+        "Владимир Хориков"
+      ],
+      "edition_or_version": "Русское издание",
+      "publication_year": 2021,
+      "publisher": "Питер; оригинал — Manning Publications",
+      "isbn": [
+        "978-5-4461-1683-6",
+        "978-1-61729-627-7"
+      ],
+      "source_type": "commercial_pdf",
+      "local_locator_key": "SRC_KHORIKOV_UNIT_TESTING_PDF",
+      "metadata_evidence": {
+        "kind": "local-pdf-title-copyright-and-toc-pages",
+        "checked_at": "2026-08-07"
+      },
+      "copyright": {
+        "holder": "Manning Publications, 2019; перевод и русское издание — ООО Издательство «Питер», 2021",
+        "license_status": "local-commercial-copy",
+        "tracked_content_policy": "metadata-and-own-paraphrase-only"
+      },
+      "freshness": {
+        "checked_at": "2026-08-07",
+        "status": "current",
+        "normative": true,
+        "reason": "Принципы ценности тестов, наблюдаемого поведения, изоляции и границ зависимостей применимы к современному проектированию unit-покрытия."
+      }
+    },
+    {
+      "source_id": "SRC-MOHAN-FULL-STACK-TESTING",
+      "title": "Фулстек-тестирование",
+      "authors": [
+        "Гаятри Мохан"
+      ],
+      "edition_or_version": "Русское издание; оригинал Full Stack Testing",
+      "publication_year": 2024,
+      "publisher": "Спринт Бук; оригинал — O’Reilly Media",
+      "isbn": [
+        "978-601-08-4035-5",
+        "978-1-09810-813-7"
+      ],
+      "source_type": "commercial_pdf",
+      "local_locator_key": "SRC_MOHAN_FULL_STACK_TESTING_PDF",
+      "metadata_evidence": {
+        "kind": "local-pdf-title-copyright-and-toc-pages",
+        "checked_at": "2026-08-07"
+      },
+      "copyright": {
+        "holder": "Gayathri Mohan / O’Reilly Media, 2022; перевод и русское издание — ТОО «Спринт Бук», 2024",
+        "license_status": "local-commercial-copy",
+        "tracked_content_policy": "metadata-and-own-paraphrase-only"
+      },
+      "freshness": {
+        "checked_at": "2026-08-07",
+        "status": "current",
+        "normative": true,
+        "reason": "Современная практическая стратегия распределения функциональных и межфункциональных рисков между микро-, сервисными, UI, E2E и специализированными слоями тестирования."
+      }
+    },
+    {
+      "source_id": "SRC-KULIKOV-LEGACY",
+      "title": "Тестирование программного обеспечения. Базовый курс",
+      "authors": ["Святослав Сергеевич Куликов"],
+      "edition_or_version": "3-е издание",
+      "publication_year": 2020,
+      "publisher": "Четыре четверти",
+      "isbn": ["978-985-581-362-1"],
+      "source_type": "commercial_pdf",
+      "local_locator_key": "SRC_KULIKOV_LEGACY_PDF",
+      "metadata_evidence": {"kind": "local-pdf-title-copyright-and-toc-pages", "checked_at": "2026-08-26"},
+      "copyright": {"holder": "Святослав Куликов / ОДО Издательство «Четыре четверти», 2020", "license_status": "local-commercial-copy", "tracked_content_policy": "metadata-and-own-paraphrase-only"},
+      "freshness": {"checked_at": "2026-08-26", "status": "superseded", "normative": false, "reason": "Сохранён для provenance и сравнения редакций; для решений приоритет у SRC-KULIKOV-327."}
+    },
+    {
+      "source_id": "SRC-OKKEN-PYTEST",
+      "title": "Python Testing with pytest: Simple, Rapid, Effective, and Scalable",
+      "authors": ["Brian Okken"],
+      "edition_or_version": "Second edition, P1.0",
+      "publication_year": 2022,
+      "publisher": "The Pragmatic Programmers, LLC",
+      "isbn": ["978-1-68050-860-4"],
+      "source_type": "commercial_pdf",
+      "local_locator_key": "SRC_OKKEN_PYTEST_PDF",
+      "metadata_evidence": {"kind": "local-pdf-title-copyright-and-toc-pages", "checked_at": "2026-08-26"},
+      "copyright": {"holder": "The Pragmatic Programmers, LLC, 2022", "license_status": "local-commercial-copy", "tracked_content_policy": "metadata-and-own-paraphrase-only"},
+      "freshness": {"checked_at": "2026-08-26", "status": "current-with-version-check", "normative": true, "reason": "Методические принципы fixtures и parametrization применимы; точный pytest API проверяется по актуальной документации."}
+    },
+    {
+      "source_id": "SRC-SAMBAMURTHY-AUTOMATION",
+      "title": "Test Automation Engineering Handbook",
+      "authors": ["Manikandan Sambamurthy"],
+      "edition_or_version": "First edition",
+      "publication_year": 2023,
+      "publisher": "Packt Publishing",
+      "isbn": ["978-1-80461-549-2"],
+      "source_type": "commercial_pdf",
+      "local_locator_key": "SRC_SAMBAMURTHY_AUTOMATION_PDF",
+      "metadata_evidence": {"kind": "local-pdf-metadata-preface-and-free-ebook-identifier", "checked_at": "2026-08-26"},
+      "copyright": {"holder": "Manikandan Sambamurthy / Packt Publishing", "license_status": "local-commercial-copy", "tracked_content_policy": "metadata-and-own-paraphrase-only"},
+      "freshness": {"checked_at": "2026-08-26", "status": "current-with-tool-version-check", "normative": true, "reason": "Стратегия и критерии сопровождаемости применимы; tool-specific инструкции требуют актуальной официальной документации."}
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "primary_client_selection": "operator",
+  "primary_model_selection": "operator",
+  "orchestrators": {
+    "primary": "codex",
+    "secondary": "opencode",
+    "secondary_activation": "explicit_user_request",
+    "handover_condition": "operator_request",
+    "global_qa_lock": false,
+    "writer_isolation": false,
+    "delivery_lock_scope": "git-publication-only",
+    "secondary_entrypoint": "QA-LAUNCH.md",
+    "session_selection": "user_manual_in_ui_or_user_supplied_session",
+    "session_creation": false,
+    "model_selection": "user_manual"
+  },
+  "delegation": {
+    "backend": "native-subagents",
+    "direct_model_api_calls": false,
+    "automatic_provider_fallback": false
+  }
+}

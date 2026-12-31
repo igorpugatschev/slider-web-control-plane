@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "knowledge_id": "K-KHORIKOV-TEST-ISOLATION",
+  "title_ru": "Изолировать тесты друг от друга, а не каждый класс от соседей",
+  "statement_ru": "Считать unit небольшим законченным фрагментом поведения и обеспечивать повторяемость при любом порядке запуска; совместный in-memory граф допустим, если тесты не разделяют изменяемое состояние.",
+  "source_refs": [
+    {
+      "source_id": "SRC-KHORIKOV-UNIT-TESTING",
+      "locator": "локальный PDF, страницы PDF 40–62, глава 2"
+    }
+  ],
+  "risk_tags": [
+    "unit-isolation"
+  ],
+  "technique_ids": [
+    "state-based-testing"
+  ],
+  "coverage_criteria": [
+    "order-independent-repeatable"
+  ],
+  "applicability": [
+    "Логика и её внутрипроцессные зависимости выполняются в памяти."
+  ],
+  "rejection_conditions": [
+    "Тест обращается к сети, браузеру, файловой системе, реальной БД или общему mutable state."
+  ],
+  "limitations": [
+    "Размер unit определяется поведением, а не фиксированным числом классов или методов."
+  ],
+  "conflict_ids": [],
+  "freshness": {
+    "status": "current",
+    "normative": true,
+    "reviewed_at": "2026-08-07"
+  },
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "slider_example_ids": []
+}

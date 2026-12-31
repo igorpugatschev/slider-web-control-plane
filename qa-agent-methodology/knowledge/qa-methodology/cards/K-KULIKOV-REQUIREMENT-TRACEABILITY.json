@@ -1,0 +1,42 @@
+{
+  "applicability": [
+    "Есть спецификация, Wiki, acceptance criteria или несколько источников требований."
+  ],
+  "conflict_ids": [],
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "coverage_criteria": [
+    "requirement-to-case-traceability"
+  ],
+  "example_ids": [],
+  "freshness": {
+    "normative": true,
+    "reviewed_at": "2026-08-26",
+    "status": "current"
+  },
+  "knowledge_id": "K-KULIKOV-REQUIREMENT-TRACEABILITY",
+  "limitations": [
+    "Трассировка доказывает охват известных требований, но не полноту скрытых рисков и взаимодействий."
+  ],
+  "rejection_conditions": [
+    "Исследовательская задача не имеет нормативного product contract; тогда требования фиксируются как hypotheses, не как oracle."
+  ],
+  "risk_tags": [
+    "requirements-traceability",
+    "oracle-metamorphic"
+  ],
+  "schema_version": 1,
+  "source_refs": [
+    {
+      "locator": "локальный PDF, страницы PDF 32–65, тестирование документации и требований",
+      "source_id": "SRC-KULIKOV-327"
+    }
+  ],
+  "statement_ru": "Сначала атомизировать требования и связать каждое с проверкой, gap или обоснованным исключением; комментарии, макеты, source и runtime получают отдельные роли и не подменяют первичный product oracle.",
+  "technique_ids": [
+    "requirements-based-testing"
+  ],
+  "title_ru": "Начинать дизайн с нормативных требований и явной трассировки"
+}

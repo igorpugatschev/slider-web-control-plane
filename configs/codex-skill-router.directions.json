@@ -1,0 +1,478 @@
+{
+  "version": 1,
+  "description": "slider-web-control-plane skill router directions. Local-only routing hints for Codex hooks.",
+  "maxSuggestions": 8,
+  "default_profile": "qa",
+  "profiles": {
+    "qa": {
+      "maxSuggestions": 3,
+      "priority_skills": ["qa-retrospective-performance", "slider-qa-loop", "slider-ui-testing"],
+      "description": "QA-сессии: меньше подсказок роутера; always и дедупликация не меняются, Controller полного цикла имеет приоритет перед UI-инструментом"
+    }
+  },
+  "always": [
+    {
+      "skill": "graphify-first",
+      "reason": "source intelligence — сначала локальный Graphify, затем точные исходники; scoped fallback с причиной; все модели Codex и OpenCode"
+    },
+    {
+      "skill": "context-engineering",
+      "reason": "для нетривиальных Slider AI QA/SDET задач сначала Graphify, Context7, AGENTS.md и fallback reason"
+    }
+  ],
+  "directions": [
+    {
+      "id": "qa-retrospective-performance",
+      "name": "Ретроспектива QA-карточки",
+      "promptOnly": true,
+      "match": ["ретроспективу", "ретроспектива", "qa-retrospective-performance"],
+      "skills": [{"skill": "qa-retrospective-performance", "reason": "разбор затрат и качества по конкретной карточке"}]
+    },
+    {
+      "id": "slider-qa-task-flow",
+      "name": "Slider QA task full cycle",
+      "match": [
+        "slider-qa-loop",
+        "targeted QA по Slider AI",
+        "mode: context-review",
+        "mode: testing",
+        "Bitrix24 task",
+        "QA_RUN_PREPARATION"
+      ],
+      "paths": [
+        "agents/slider-ai-qa/prompts/slider-qa-task-full-cycle.md",
+        "agents/slider-ai-qa/prompts/slider-qa-branch-deploy-testing.md",
+        "agents/slider-ai-qa/skills/slider-qa-loop"
+      ],
+      "skills": [
+        {
+          "skill": "slider-qa-loop",
+          "reason": "единый Controller для context-review, testing, verdict, acceptance и delivery"
+        },
+        {
+          "skill": "slider-test-design",
+          "reason": "обязательная risk-based модель до выбора API/UI слоя"
+        },
+        {
+          "skill": "qa-task-completion-validator",
+          "reason": "финальный gate перед acceptance и delivery"
+        }
+      ]
+    },
+    {
+      "id": "codexcli-control-plane",
+      "name": "slider-web-control-plane agent/control plane",
+      "match": [
+        "codexcli",
+        "agent layer",
+        "agent-facing",
+        "agents/slider-ai-qa",
+        "AGENTS.md",
+        "prompt",
+        "prompts",
+        "roles",
+        "skills",
+        "hook",
+        "hooks",
+        "config.toml",
+        "check-agent-layer"
+      ],
+      "paths": [
+        "AGENTS.md",
+        "README.md",
+        "agents/slider-ai-qa",
+        "docs/slider-ai/slider-autotests",
+        "scripts/check-agent-layer.sh",
+        "scripts/check-codex-skills.js"
+      ],
+      "skills": [
+        {
+          "skill": "context-engineering",
+          "reason": "подтвердить применимые workspace rules и source context через Graphify или typed scoped fallback; неизменный контекст использовать повторно"
+        }
+      ],
+      "explicit_invocation_required": true
+    },
+    {
+      "id": "slider-autotests",
+      "name": "Slider Autotests / API automation",
+      "match": [
+        "slider-autotests",
+        "pytest",
+        "httpx",
+        "pydantic",
+        "allure",
+        "fixture",
+        "fixtures",
+        "impact_mapping",
+        "collect-only",
+        "endpoint",
+        "api test",
+        "api-тест"
+      ],
+      "paths": [
+        "/Volumes/SliderCS/slider/slider-autotests",
+        "impact_mapping.json",
+        "pytest.ini",
+        "tests/api",
+        "conftest.py"
+      ],
+      "projectMarkers": [
+        "pytest.ini",
+        "impact_mapping.json",
+        "conftest.py",
+        "tests/api",
+        "tests/test_",
+        "pyproject.toml:pytest",
+        "pyproject.toml:httpx",
+        "requirements.txt:pytest",
+        "requirements.txt:httpx"
+      ],
+      "skills": [
+        {
+          "skill": "qa-task-completion-validator",
+          "reason": "после правок проверить docs, mapping, run evidence и SKIP(reason)"
+        }
+      ],
+      "explicit_invocation_required": true
+    },
+    {
+      "id": "qa-design",
+      "name": "Slider manual test design",
+      "match": [
+        "slider-qa-design-flow",
+        "slider-qa-design.md",
+        "подготовь тест-кейсы",
+        "подготовить тест-кейсы",
+        "ручные тест-кейсы",
+        "manual test cases",
+        "change design",
+        "approve design",
+        "дизайнер тестов"
+      ],
+      "paths": [
+        "agents/slider-ai-qa/prompts/slider-qa-design.md",
+        "agents/slider-ai-qa/skills/slider-qa-design-flow"
+      ],
+      "skills": [],
+      "explicit_invocation_required": true
+    },
+    {
+      "id": "runtime-characterization",
+      "name": "Slider runtime characterization",
+      "match": [
+        "slider-runtime-characterization",
+        "runtime characterization",
+        "исполняемый сценарий",
+        "bug reproducer",
+        "regression candidate"
+      ],
+      "paths": [
+        "agents/slider-ai-qa/prompts/slider-qa-runtime-characterization.md",
+        "agents/slider-ai-qa/skills/slider-runtime-characterization"
+      ],
+      "skills": [
+        {
+          "skill": "slider-runtime-characterization",
+          "reason": "исполняемые Playwright-сценарии и runtime characterization без product verdict"
+        },
+        {
+          "skill": "slider-ui-testing",
+          "reason": "штатные Playwright fixtures, locators и runtime probe runner"
+        },
+        {
+          "skill": "browser-runtime-evidence",
+          "reason": "портативный сбор browser evidence без обязательного MCP"
+        }
+      ]
+    },
+    {
+      "id": "bug-hunt",
+      "name": "Slider bug hypothesis check",
+      "match": [
+        "$qa-bug-hunt",
+        "qa-bug-hunt",
+        "bug-hunt",
+        "проверь гипотезу дефекта",
+        "гипотеза продуктового дефекта",
+        "подтверди дефект на olddev"
+      ],
+      "paths": [
+        "agents/slider-ai-qa/skills/qa-bug-hunt",
+        "agents/slider-ai-qa/prompts/slider-qa-stage-coverage-audit.md"
+      ],
+      "skills": [
+        {
+          "skill": "qa-bug-hunt",
+          "reason": "Controller явно вызывает навык внутри testing для выбранной гипотезы; общий state и текущие approvals, без отдельной фазы"
+        },
+        {
+          "skill": "context-engineering",
+          "reason": "oracle и source context до независимого воспроизведения дефекта"
+        }
+      ]
+    },
+    {
+      "id": "figma-design-context",
+      "name": "Figma design context",
+      "match": [
+        "figma.com/design",
+        "figma.com/make",
+        "figma",
+        "макет",
+        "design-to-code",
+        "code connect"
+      ],
+      "paths": [
+        ".opencode/plugins/figma-context-gate.js",
+        ".agents/skills/figma-design-to-code",
+        "docs/slider-ai/slider-autotests/opencode-figma.md"
+      ],
+      "skills": [
+        {
+          "skill": "figma-design-to-code",
+          "reason": "официальный Figma design context, screenshot, assets и Code Connect до реализации"
+        }
+      ]
+    },
+    {
+      "id": "ui-qa",
+      "name": "Slider UI / browser QA",
+      "match": [
+        "playwright",
+        "pytest-playwright",
+        "page.locator",
+        "browser",
+        "olddev",
+        "e2e",
+        "frontend",
+        "front-end",
+        "test design",
+        "тест-дизайн",
+        "visual",
+        "responsive",
+        "state transition",
+        "ui coverage",
+        "frontend coverage",
+        "ui test",
+        "ui-тест",
+        "console error",
+        "network request",
+        "acceptance"
+      ],
+      "paths": [
+        "tests/e2e",
+        "tests/ui",
+        "playwright",
+        "debug-menu-button",
+        "staging.example.internal"
+      ],
+      "projectMarkers": [
+        "tests/e2e",
+        "tests/ui",
+        "playwright.config.ts",
+        "playwright.config.js",
+        "package.json:playwright",
+        "pyproject.toml:pytest-playwright",
+        "requirements.txt:pytest-playwright"
+      ],
+      "skills": [
+        {
+          "skill": "slider-test-design",
+          "reason": "сначала построить Front-end interaction, oracle, environment и lifecycle модель"
+        },
+        {
+          "skill": "slider-ui-testing",
+          "reason": "pytest-playwright, stable locators, olddev smoke и Allure evidence"
+        },
+        {
+          "skill": "browser-runtime-evidence",
+          "reason": "портативный browser evidence: CDP-first с headless-фолбэком, без обязательного MCP"
+        }
+      ]
+    },
+    {
+      "id": "reverse-docs",
+      "name": "SDET reverse engineering docs",
+      "match": [
+        "reverse engineering",
+        "reverse-engineering",
+        "qa docs",
+        "slider-qa-docs",
+        "/Volumes/SliderCS/slider/slider-qa-docs",
+        "docs_ownership_sync",
+        "qa_control_baseline",
+        "qa_control_baseline_check",
+        "принятый QA baseline",
+        "test cases",
+        "traceability",
+        "coverage gaps",
+        "requirements",
+        "документация qa",
+        "тест-кейсы",
+        "матрица трассировки"
+      ],
+      "paths": [
+        "docs/onboarding/qa-docs-map.md",
+        "docs/traceability/traceability-matrix.md",
+        "docs/test-cases/test-cases-and-data.md",
+        "slider-qa-docs",
+        "/Volumes/SliderCS/slider/slider-qa-docs/docs"
+      ],
+      "projectMarkers": [
+        "docs/onboarding/qa-docs-map.md",
+        "docs/traceability/traceability-matrix.md",
+        "docs/test-cases/test-cases-and-data.md",
+        "slider-qa-docs",
+        "/Volumes/SliderCS/slider/slider-qa-docs/docs"
+      ],
+      "skills": [],
+      "explicit_invocation_required": true
+    },
+    {
+      "id": "editor-assets",
+      "name": "Slider web editor assets",
+      "match": [
+        "slider-web-editor",
+        "flask-slider-webeditor",
+        "BUILD_OUT_DIR",
+        "sourcemap",
+        "source map",
+        "editor assets",
+        "редактор",
+        "артефакты редактора"
+      ],
+      "paths": [
+        "/Volumes/SliderCS/slider/slider-web-editor",
+        "/Volumes/SliderCS/slider/flask-slider-webeditor",
+        "BUILD_OUT_DIR",
+        ".build-output"
+      ],
+      "projectMarkers": [
+        "BUILD_OUT_DIR",
+        ".build-output",
+        "flask-slider-webeditor",
+        "slider-web-editor"
+      ],
+      "skills": [],
+      "explicit_invocation_required": true
+    },
+    {
+      "id": "implementation",
+      "name": "Code implementation / refactor discipline",
+      "match": [
+        "реализуй",
+        "implement",
+        "refactor",
+        "рефактор",
+        "напиши код",
+        "правка кода",
+        "code change",
+        "karpathy",
+        "surgical"
+      ],
+      "paths": [
+        "slider-autotests",
+        "agents/slider-ai-qa/scripts"
+      ],
+      "skills": [
+        {
+          "skill": "karpathy-guidelines",
+          "reason": "минимальный diff, явные допущения и проверяемый критерий успеха вместо спекулятивных правок"
+        },
+        {
+          "skill": "code-quality-gate",
+          "reason": "правка framework-кода slider-autotests требует доказательства через гейт сложности и дублирования"
+        }
+      ]
+    },
+    {
+      "id": "artifacts",
+      "name": "Portable document artifacts",
+      "match": [
+        "docx",
+        "xlsx",
+        "pptx",
+        "pdf",
+        "word",
+        "excel",
+        "отчёт в файл",
+        "отчет в файл",
+        "артефакт",
+        "выгрузи в таблицу",
+        "slide deck",
+        "презентаци"
+      ],
+      "paths": [
+        "scripts/document_artifacts.py",
+        "requirements-tools.txt"
+      ],
+      "skills": [],
+      "explicit_invocation_required": true
+    },
+    {
+      "id": "quality-risk",
+      "name": "Security/adversarial/risky QA probes",
+      "match": [
+        "security",
+        "headers",
+        "csp",
+        "x-frame-options",
+        "adversarial",
+        "prompt injection",
+        "devtools js",
+        "javascript probe",
+        "безопасность",
+        "инъекция"
+      ],
+      "paths": [
+        "security-checklist.md",
+        "qa-frontend-scan",
+        "qa-adversarial-audit"
+      ],
+      "skills": [],
+      "explicit_invocation_required": true
+    },
+    {
+      "id": "flaky-failures",
+      "name": "Flaky/failure triage",
+      "match": [
+        "flaky",
+        "nondeterministic",
+        "rerun",
+        "failure triage",
+        "test failure",
+        "pytest failed",
+        "нестабиль",
+        "падает тест",
+        "падение тест"
+      ],
+      "paths": [
+        "test-run-failure-triage.md",
+        "reports",
+        "pytest_cache"
+      ],
+      "skills": [],
+      "explicit_invocation_required": true
+    },
+    {
+      "id": "qa-reporting",
+      "name": "QA periodic reporting",
+      "match": [
+        "ежедневный отчёт",
+        "еженедельный отчёт",
+        "weekly",
+        "meeting-date",
+        "report request",
+        "generate_weekly_qa_report"
+      ],
+      "paths": [
+        "QA-REPORT-REQUEST.md",
+        "scripts/generate_weekly_qa_report.py"
+      ],
+      "skills": [],
+      "explicit_invocation_required": false,
+      "note": "Отчётность использует существующие скрипты и данные, не требует отдельных навыков."
+    }
+  ]
+}

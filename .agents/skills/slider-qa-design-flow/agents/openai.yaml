@@ -1,0 +1,6 @@
+interface:
+  display_name: "Slider AI QA Design Flow"
+  short_description: "Проектирует кейсы и выполняет automation probes"
+  default_prompt: "Используй $slider-qa-design-flow для проектирования layer-specific кейсов одной задачи Slider AI, выполнения runtime characterization и подготовки результата к ручному review."
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,41 @@
+{
+  "applicability": [
+    "Контракт различает несколько классов невалидного запроса."
+  ],
+  "conflict_ids": [],
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "coverage_criteria": [
+    "auth-ownership-negative-side-effect"
+  ],
+  "example_ids": [],
+  "freshness": {
+    "normative": true,
+    "reviewed_at": "2026-07-30",
+    "status": "current"
+  },
+  "knowledge_id": "K-JAIN-NEGATIVE-SINGLE-CAUSE",
+  "limitations": [
+    "Матрица ограничивается реально рискованными классами, а не всеми вариантами."
+  ],
+  "rejection_conditions": [
+    "Несколько нарушений всегда возвращают единый недифференцируемый результат."
+  ],
+  "risk_tags": [
+    "api-negative-contract"
+  ],
+  "schema_version": 1,
+  "source_refs": [
+    {
+      "locator": "локальный PDF, страницы PDF 109–119, раздел о negative API testing",
+      "source_id": "SRC-JAIN-API-2022"
+    }
+  ],
+  "statement_ru": "Missing, null, wrong type или invalid method проверяются раздельно вместе с отсутствием частичного изменения.",
+  "technique_ids": [
+    "api-contract-testing"
+  ],
+  "title_ru": "Строить negative API case с одной причиной отказа"
+}

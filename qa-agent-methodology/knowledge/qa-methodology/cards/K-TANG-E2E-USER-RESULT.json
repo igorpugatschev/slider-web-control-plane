@@ -1,0 +1,41 @@
+{
+  "applicability": [
+    "Риск проходит через несколько Front-end и backend слоёв."
+  ],
+  "conflict_ids": [],
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "coverage_criteria": [
+    "vertical-user-flow"
+  ],
+  "example_ids": [],
+  "freshness": {
+    "normative": true,
+    "reviewed_at": "2026-07-30",
+    "status": "current"
+  },
+  "knowledge_id": "K-TANG-E2E-USER-RESULT",
+  "limitations": [
+    "E2E дороже и требует изолированных данных и cleanup."
+  ],
+  "rejection_conditions": [
+    "Поведение полностью доказуемо локальным component test."
+  ],
+  "risk_tags": [
+    "persistence"
+  ],
+  "schema_version": 1,
+  "source_refs": [
+    {
+      "locator": "локальный PDF, страницы PDF 18–22, разделы об end-to-end и browser testing",
+      "source_id": "SRC-TANG-FRONTEND-2025"
+    }
+  ],
+  "statement_ru": "E2E-сценарий подтверждает совместную работу слоёв через реальное действие и видимый итог, а не внутренний DOM-сигнал.",
+  "technique_ids": [
+    "scenario-testing"
+  ],
+  "title_ru": "Использовать E2E для наблюдаемого пользовательского результата"
+}

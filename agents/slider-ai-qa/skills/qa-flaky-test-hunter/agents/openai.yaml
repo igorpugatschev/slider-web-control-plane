@@ -1,0 +1,5 @@
+interface:
+  display_name: "QA Flaky Test Hunter"
+  short_description: "Диагностика нестабильных pytest/CI-прогонов и root cause"
+policy:
+  allow_implicit_invocation: false

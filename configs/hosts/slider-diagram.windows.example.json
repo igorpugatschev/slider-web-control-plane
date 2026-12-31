@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "zones": {
+    "codexCli": {
+      "path": "__SET_LOCAL_CODEXCLI_ROOT__"
+    },
+    "chartsAutotests": {
+      "path": "__SET_LOCAL_CHARTS_AUTOTESTS_ROOT__"
+    },
+    "sliderChartsMsOffice": {
+      "path": "__SET_LOCAL_MS_OFFICE_ROOT__"
+    },
+    "sliderChartsCore": {
+      "path": "__SET_LOCAL_CHARTS_CORE_ROOT__"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "reference_id": "PPT-REF-07-LINE-CONNECTOR",
+  "category": "line-arrow-connector",
+  "title_ru": "Линии, стрелки и connectors",
+  "entities": ["line-connector", "shape"],
+  "claims": [{"claim_id": "C01", "text_ru": "Line/connector моделируется через outline, endpoints и при наличии connection data может быть связан с shapes.", "source_ids": ["SRC-MS-POWERPOINT-VBA", "SRC-ECMA-376"], "normative": true}],
+  "invariants": [{"invariant_id": "I01", "text_ru": "Stroke, arrowheads, endpoint geometry и connector attachment проверяются раздельно.", "source_ids": ["SRC-ECMA-376"]}],
+  "states": [{"state_id": "free-connected-reconnected", "description_ru": "Линия свободна, соединена с shape или перепривязана.", "source_ids": ["SRC-MS-POWERPOINT-VBA", "SRC-ECMA-376"]}],
+  "transitions": [{"transition_id": "T01", "description_ru": "Перемещение connected shape → обновление connector path/endpoints при сохранённой связи.", "source_ids": ["SRC-MS-POWERPOINT-VBA"]}],
+  "oracle_chain": {
+    "visible": {"expectation_ru": "Stroke и arrowheads видимы, endpoints находятся в ожидаемых точках.", "source_ids": ["SRC-MS-SUPPORT"]},
+    "model": {"expectation_ru": "Outline, endpoints и connection references читаются независимо.", "source_ids": ["SRC-ECMA-376"]},
+    "persistence": {"expectation_ru": "Style и connection state сохраняются после reopen.", "source_ids": ["SRC-ECMA-376"]},
+    "pptx_readback": {"expectation_ru": "Read-back подтверждает line properties и connector references.", "source_ids": ["SRC-OPENXML-SDK", "SRC-ECMA-376"]},
+    "runtime": {"expectation_ru": "PowerPoint повторно отображает и позволяет редактировать line/connector.", "source_ids": ["SRC-MS-POWERPOINT-VBA"]}
+  },
+  "platform_caveats": [{"caveat_id": "P01", "description_ru": "Auto-routing connector path может зависеть от host implementation.", "source_ids": ["SRC-MS-POWERPOINT-VBA"]}],
+  "slider_mapping": {"status": "CANDIDATE", "notes_ru": "Линии/стрелки требуют отдельной Slider capability row."}
+}

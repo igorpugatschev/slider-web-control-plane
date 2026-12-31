@@ -1,0 +1,41 @@
+{
+  "applicability": [
+    "Дефект воспроизводится независимо."
+  ],
+  "conflict_ids": [],
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "coverage_criteria": [
+    "minimal-counterexample-and-neighbors"
+  ],
+  "example_ids": [],
+  "freshness": {
+    "normative": true,
+    "reviewed_at": "2026-07-30",
+    "status": "current"
+  },
+  "knowledge_id": "K-SAVIN-REPRO-STEPS",
+  "limitations": [
+    "Шаги без причины дефекта не определяют соседнюю регрессию."
+  ],
+  "rejection_conditions": [
+    "Симптом не повторён или oracle не подтверждён."
+  ],
+  "risk_tags": [
+    "defect-regression"
+  ],
+  "schema_version": 1,
+  "source_refs": [
+    {
+      "locator": "локальный PDF, страницы PDF 213–214, раздел о воспроизведении дефектов",
+      "source_id": "SRC-SAVIN"
+    }
+  ],
+  "statement_ru": "Bug report содержит исходное состояние, точные действия, ожидаемый и фактический результат и evidence окружения.",
+  "technique_ids": [
+    "defect-based-regression"
+  ],
+  "title_ru": "Описывать краткие воспроизводимые шаги дефекта"
+}

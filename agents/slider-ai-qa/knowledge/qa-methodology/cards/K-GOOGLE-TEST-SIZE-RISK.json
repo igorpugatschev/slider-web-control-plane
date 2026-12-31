@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "knowledge_id": "K-GOOGLE-TEST-SIZE-RISK",
+  "title_ru": "Выбирать размер теста по требуемому evidence",
+  "statement_ru": "Локальную логику проверять малым тестом, взаимодействие слоёв — интеграционным, пользовательский риск — редким большим сценарием.",
+  "source_refs": [
+    {
+      "source_id": "SRC-GOOGLE-TESTS",
+      "locator": "локальный PDF, страницы PDF 40–42, разделы о размерах тестов"
+    }
+  ],
+  "risk_tags": [
+    "decision-rules"
+  ],
+  "technique_ids": [
+    "decision-table"
+  ],
+  "coverage_criteria": [
+    "each-significant-decision-rule"
+  ],
+  "applicability": [
+    "Есть выбор между unit, integration и end-to-end доказательством."
+  ],
+  "rejection_conditions": [
+    "Риск требует единственного очевидного уровня теста."
+  ],
+  "limitations": [
+    "Больший тест не обязательно даёт более точный oracle."
+  ],
+  "conflict_ids": [],
+  "freshness": {
+    "status": "current",
+    "normative": true,
+    "reviewed_at": "2026-07-30"
+  },
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "slider_example_ids": [
+    "EX-DECISION-SHAPE-STYLES"
+  ]
+}

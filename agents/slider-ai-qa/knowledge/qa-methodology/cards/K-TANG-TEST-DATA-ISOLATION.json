@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "knowledge_id": "K-TANG-TEST-DATA-ISOLATION",
+  "title_ru": "Изолировать изменяемые тестовые данные и восстанавливать их",
+  "statement_ru": "Runtime-тест явно задаёт ownership, исходное состояние и проверяемый cleanup или restore.",
+  "source_refs": [
+    {
+      "source_id": "SRC-TANG-FRONTEND-2025",
+      "locator": "локальный PDF, страницы PDF 148–155, разделы о fixtures и test data"
+    }
+  ],
+  "risk_tags": [
+    "persistence"
+  ],
+  "technique_ids": [
+    "scenario-testing"
+  ],
+  "coverage_criteria": [
+    "persistence-reload-readback"
+  ],
+  "applicability": [
+    "Сценарий изменяет презентацию, шаблон или другой общий ресурс."
+  ],
+  "rejection_conditions": [
+    "Данные одноразовые и автоматически удаляются изолированным окружением."
+  ],
+  "limitations": [
+    "Cleanup без read-back может скрыть оставшийся побочный эффект."
+  ],
+  "conflict_ids": [],
+  "freshness": {
+    "status": "current",
+    "normative": true,
+    "reviewed_at": "2026-07-30"
+  },
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "slider_example_ids": [
+    "EX-PERSISTENCE-GROUP-TEXT"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "applicability": [
+    "Логика и её внутрипроцессные зависимости выполняются в памяти."
+  ],
+  "conflict_ids": [],
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "coverage_criteria": [
+    "order-independent-repeatable"
+  ],
+  "example_ids": [],
+  "freshness": {
+    "normative": true,
+    "reviewed_at": "2026-08-07",
+    "status": "current"
+  },
+  "knowledge_id": "K-KHORIKOV-TEST-ISOLATION",
+  "limitations": [
+    "Размер unit определяется поведением, а не фиксированным числом классов или методов."
+  ],
+  "rejection_conditions": [
+    "Тест обращается к сети, браузеру, файловой системе, реальной БД или общему mutable state."
+  ],
+  "risk_tags": [
+    "unit-isolation"
+  ],
+  "schema_version": 1,
+  "source_refs": [
+    {
+      "locator": "локальный PDF, страницы PDF 40–62, глава 2",
+      "source_id": "SRC-KHORIKOV-UNIT-TESTING"
+    }
+  ],
+  "statement_ru": "Считать unit небольшим законченным фрагментом поведения и обеспечивать повторяемость при любом порядке запуска; совместный in-memory граф допустим, если тесты не разделяют изменяемое состояние.",
+  "technique_ids": [
+    "state-based-testing"
+  ],
+  "title_ru": "Изолировать тесты друг от друга, а не каждый класс от соседей"
+}

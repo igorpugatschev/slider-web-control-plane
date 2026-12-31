@@ -1,0 +1,41 @@
+{
+  "applicability": [
+    "Причина дефекта подтверждена и исправление доступно для проверки."
+  ],
+  "conflict_ids": [],
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "coverage_criteria": [
+    "minimal-counterexample-and-neighbors"
+  ],
+  "example_ids": [],
+  "freshness": {
+    "normative": true,
+    "reviewed_at": "2026-07-30",
+    "status": "current"
+  },
+  "knowledge_id": "K-KULIKOV-REGRESSION-RISK",
+  "limitations": [
+    "Точечная регрессия не заменяет общий impact-анализ изменения."
+  ],
+  "rejection_conditions": [
+    "Есть только неподтверждённое наблюдение без стабильного воспроизведения."
+  ],
+  "risk_tags": [
+    "defect-regression"
+  ],
+  "schema_version": 1,
+  "source_refs": [
+    {
+      "locator": "локальный PDF, страницы PDF 133–135, раздел о регрессионном тестировании",
+      "source_id": "SRC-KULIKOV-327"
+    }
+  ],
+  "statement_ru": "После исправления дефекта проверить минимальное воспроизведение и ближайшие классы, способные повторить ту же причину.",
+  "technique_ids": [
+    "defect-based-regression"
+  ],
+  "title_ru": "Строить регрессию вокруг изменённого и соседнего поведения"
+}

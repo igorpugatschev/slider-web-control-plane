@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "knowledge_id": "K-TANG-RESPONSIVE-RISK-SLICE",
+  "title_ru": "Выбирать browser и viewport по риску, а не полным произведением",
+  "statement_ru": "Матрица окружений должна включать базовый профиль и отдельные slices, способные изменить layout или interaction.",
+  "source_refs": [
+    {
+      "source_id": "SRC-TANG-FRONTEND-2025",
+      "locator": "локальный PDF, страницы PDF 181 и 191–205, разделы о viewport и responsive testing"
+    }
+  ],
+  "risk_tags": [
+    "canvas-geometry"
+  ],
+  "technique_ids": [
+    "combinatorial-testing"
+  ],
+  "coverage_criteria": [
+    "selected-t-way-coverage"
+  ],
+  "applicability": [
+    "Поведение зависит от viewport, browser или input mode."
+  ],
+  "rejection_conditions": [
+    "Функция не использует layout и одинакова во всех поддерживаемых средах."
+  ],
+  "limitations": [
+    "Risk slice не гарантирует полную кросс-браузерную совместимость."
+  ],
+  "conflict_ids": [],
+  "freshness": {
+    "status": "current",
+    "normative": true,
+    "reviewed_at": "2026-07-30"
+  },
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "slider_example_ids": [
+    "EX-CANVAS-GEOMETRY-FILL"
+  ]
+}

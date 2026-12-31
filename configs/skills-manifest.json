@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "purpose": "Нейтральный реестр навыков: политика явного вызова и внешние зависимости. Клиентские манифесты (agents/openai.yaml и любые другие) необязательны и не должны противоречить этому файлу.",
+  "client_manifests": [
+    "agents/openai.yaml"
+  ],
+  "notes": [
+    "explicit_invocation_required=true означает, что навык нельзя подключать неявно: клиент обязан объявить это в политике, если умеет.",
+    "requires_mcp перечисляет MCP-инструменты, без которых навык неполон; отсутствие инструмента даёт typed gap, а не подмену.",
+    "requires_tools перечисляет переносимые инструменты из словаря (python-venv, node, git, playwright, chrome, docker); это то, чем навык исполняется без плагинов клиента.",
+    "Context7 подключается по необходимости library API; официальный Figma MCP — для design implementation. QA Figma REST и контекст без library changes не требуют этих MCP.",
+    "qa-knowledge — repo-owned read-only advisor по принятым QA-знаниям; его отсутствие даёт typed gap, но не заменяет Graphify, точные исходники и human gate.",
+    "Роутер по умолчанию использует профиль qa и ограничивает число подсказок до трёх; при обрезке сохраняется slider-ui-testing; явный CODEX_SKILL_ROUTER_PROFILE=default возвращает общий лимит восемь; always и дедупликация не меняются."
+  ],
+  "skills": [
+    {
+      "name": "verify",
+      "explicit_invocation_required": true,
+      "requires_mcp": [],
+      "requires_tools": ["git", "node", "python-venv"]
+    },
+    {
+      "name": "qa-retrospective-performance",
+      "explicit_invocation_required": false,
+      "requires_mcp": [],
+      "requires_tools": ["python-venv"]
+    },
+    {
+      "name": "native-desktop",
+      "explicit_invocation_required": true,
+      "requires_mcp": [],
+      "requires_tools": ["node"]
+    },
+    {
+      "name": "graphify-first",
+      "explicit_invocation_required": false,
+      "requires_mcp": [
+        "graphify"
+      ],
+      "requires_tools": [
+        "git",
+        "node"
+      ]
+    },
+    {
+      "name": "context-engineering",
+      "explicit_invocation_required": false,
+      "requires_mcp": [
+        "graphify"
+      ],
+      "requires_tools": [
+        "python-venv",
+        "git"
+      ]
+    },
+    {
+      "name": "document-artifacts",
+      "explicit_invocation_required": true,
+      "requires_mcp": [],
+      "requires_tools": [
+        "python-venv",
+        "tesseract"
+      ]
+    },
+    {
+      "name": "browser-runtime-evidence",
+      "explicit_invocation_required": false,
+      "requires_mcp": [],
+      "requires_tools": [
+        "python-venv",
+        "playwright"
+      ]
+    },
+    {
+      "name": "karpathy-guidelines",
+      "explicit_invocation_required": false,
+      "requires_mcp": [],
+      "requires_tools": []
+    },
+    {
+      "name": "code-quality-gate",
+      "explicit_invocation_required": false,
+      "requires_mcp": [],
+      "requires_tools": [
+        "python-venv",
+        "git"
+      ]
+    },
+    {
+      "name": "editor-assets-sdet",
+      "explicit_invocation_required": true,
+      "requires_mcp": []
+    },
+    {
+      "name": "figma-design-to-code",
+      "explicit_invocation_required": false,
+      "requires_mcp": [],
+      "requires_tools": [
+        "git"
+      ]
+    },
+    {
+      "name": "qa-adversarial-audit",
+      "explicit_invocation_required": true,
+      "requires_mcp": []
+    },
+    {
+      "name": "qa-agent-memory",
+      "explicit_invocation_required": true,
+      "requires_mcp": []
+    },
+    {
+      "name": "qa-bug-hunt",
+      "explicit_invocation_required": true,
+      "requires_mcp": []
+    },
+    {
+      "name": "qa-flaky-test-hunter",
+      "explicit_invocation_required": true,
+      "requires_mcp": []
+    },
+    {
+      "name": "qa-frontend-scan",
+      "explicit_invocation_required": true,
+      "requires_mcp": []
+    },
+    {
+      "name": "qa-impact-analysis",
+      "explicit_invocation_required": true,
+      "requires_mcp": [
+        "qa-knowledge"
+      ]
+    },
+    {
+      "name": "qa-task-completion-validator",
+      "explicit_invocation_required": false,
+      "requires_mcp": []
+    },
+    {
+      "name": "qa-test-coverage-analyzer",
+      "explicit_invocation_required": true,
+      "requires_mcp": []
+    },
+    {
+      "name": "sdet-reverse-engineering-docs",
+      "explicit_invocation_required": true,
+      "requires_mcp": []
+    },
+    {
+      "name": "skill-review-loop",
+      "explicit_invocation_required": true,
+      "requires_mcp": []
+    },
+    {
+      "name": "slider-api-testing",
+      "explicit_invocation_required": true,
+      "requires_mcp": []
+    },
+    {
+      "name": "slider-qa-design-flow",
+      "explicit_invocation_required": true,
+      "requires_mcp": []
+    },
+    {
+      "name": "slider-qa-loop",
+      "explicit_invocation_required": false,
+      "requires_mcp": [
+        "qa-knowledge"
+      ]
+    },
+    {
+      "name": "slider-runtime-characterization",
+      "explicit_invocation_required": false,
+      "requires_mcp": []
+    },
+    {
+      "name": "slider-test-design",
+      "explicit_invocation_required": false,
+      "requires_mcp": [
+        "qa-knowledge"
+      ]
+    },
+    {
+      "name": "slider-ui-testing",
+      "explicit_invocation_required": false,
+      "requires_mcp": []
+    }
+  ]
+}

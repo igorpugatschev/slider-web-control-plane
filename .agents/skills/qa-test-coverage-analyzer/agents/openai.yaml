@@ -1,0 +1,5 @@
+interface:
+  display_name: "QA Test Coverage Analyzer"
+  short_description: "Поиск пробелов покрытия и план автоматизации"
+policy:
+  allow_implicit_invocation: false

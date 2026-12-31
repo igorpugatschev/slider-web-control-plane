@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "completed_cycles_since_review": 9,
+  "review_due": true,
+  "processed_cycle_hashes": [
+    "8074537a4fb54b4c293bc3c1b2771dad2c7520eceb6549d79592e1277b5a2f72",
+    "70ffbb1c082459c7c45fc372fc639ec74bc1eb2a5f2d5b2d0cbd81a851d46e07",
+    "5ad4012b484fc10e26e14ca5f9fab3b4a7dde95023a9814bd1b7c89308b96457",
+    "da038f27cc5926f7d64d02d6f34aa3528de6ab63a7978dcb4cc0984398e47813",
+    "6ef3d40dc70f2fecb3731166bc3e4a6cbcd84dd06117562273cec516d623d8c7",
+    "123a05d4ad46b45c88a781ee20303d4fd683e9cc4bbfcbdca92209b68fc23797",
+    "4a52711670f40e0eeb800eb4a8a34bd595ca3c6703021f252ceb8a8f1072302a",
+    "b15b86c68b2797dd1310d2f6c4d83153d90a6bfc8f2555c978ef00adf2b84ff0",
+    "c8ac36595d5b25316dcc309196912712b881c32b3367d9b2c09e26816233bc9f"
+  ],
+  "recurrences": [
+    {
+      "recurrence_key": "ai-generation-iframe-channel-unavailable",
+      "classification": "environment_local",
+      "disposition": "ENVIRONMENT_ONLY",
+      "occurrence_count": 3,
+      "status": "CANDIDATE",
+      "last_cycle_hash": "123a05d4ad46b45c88a781ee20303d4fd683e9cc4bbfcbdca92209b68fc23797"
+    },
+    {
+      "recurrence_key": "chained-shell-command-masked-failed-commit",
+      "classification": "process_rule",
+      "disposition": "PROPOSE_SKILL",
+      "occurrence_count": 3,
+      "status": "CANDIDATE",
+      "last_cycle_hash": "123a05d4ad46b45c88a781ee20303d4fd683e9cc4bbfcbdca92209b68fc23797"
+    },
+    {
+      "recurrence_key": "cross-repo-behavior-map-required",
+      "classification": "process_rule",
+      "disposition": "PROPOSE_SKILL",
+      "occurrence_count": 2,
+      "status": "CANDIDATE",
+      "last_cycle_hash": "123a05d4ad46b45c88a781ee20303d4fd683e9cc4bbfcbdca92209b68fc23797"
+    },
+    {
+      "recurrence_key": "data-only-delivery-by-minimal-main-edit",
+      "classification": "process_rule",
+      "disposition": "PROPOSE_SKILL",
+      "occurrence_count": 3,
+      "status": "CANDIDATE",
+      "last_cycle_hash": "123a05d4ad46b45c88a781ee20303d4fd683e9cc4bbfcbdca92209b68fc23797"
+    },
+    {
+      "recurrence_key": "disposable-cleanup-401-ai-generated-presentation",
+      "classification": "process_rule",
+      "disposition": "PROPOSE_POLICY",
+      "occurrence_count": 1,
+      "status": "CANDIDATE",
+      "last_cycle_hash": "c8ac36595d5b25316dcc309196912712b881c32b3367d9b2c09e26816233bc9f"
+    },
+    {
+      "recurrence_key": "fixture-registry-dead-test-reference",
+      "classification": "process_rule",
+      "disposition": "PROPOSE_POLICY",
+      "occurrence_count": 3,
+      "status": "CANDIDATE",
+      "last_cycle_hash": "123a05d4ad46b45c88a781ee20303d4fd683e9cc4bbfcbdca92209b68fc23797"
+    },
+    {
+      "recurrence_key": "font-upload-toast-depends-on-post-upload-sync",
+      "classification": "process_rule",
+      "disposition": "PROPOSE_METHODOLOGY",
+      "occurrence_count": 6,
+      "status": "CANDIDATE",
+      "last_cycle_hash": "b15b86c68b2797dd1310d2f6c4d83153d90a6bfc8f2555c978ef00adf2b84ff0"
+    },
+    {
+      "recurrence_key": "qa-docs-node-refs-escaped-unicode-param-ids",
+      "classification": "process_rule",
+      "disposition": "PROPOSE_SKILL",
+      "occurrence_count": 1,
+      "status": "PROMOTED",
+      "last_cycle_hash": "70ffbb1c082459c7c45fc372fc639ec74bc1eb2a5f2d5b2d0cbd81a851d46e07"
+    },
+    {
+      "recurrence_key": "requirement-split-figma-plus-chat-attachment",
+      "classification": "process_rule",
+      "disposition": "PROPOSE_METHODOLOGY",
+      "occurrence_count": 1,
+      "status": "PROMOTED",
+      "last_cycle_hash": "70ffbb1c082459c7c45fc372fc639ec74bc1eb2a5f2d5b2d0cbd81a851d46e07"
+    },
+    {
+      "recurrence_key": "shared-run-cascade-requires-isolation",
+      "classification": "process_rule",
+      "disposition": "PROPOSE_SKILL",
+      "occurrence_count": 1,
+      "status": "CANDIDATE",
+      "last_cycle_hash": "c8ac36595d5b25316dcc309196912712b881c32b3367d9b2c09e26816233bc9f"
+    },
+    {
+      "recurrence_key": "single-task-context-review-subagent-overhead",
+      "classification": "process_rule",
+      "disposition": "PROPOSE_SKILL",
+      "occurrence_count": 1,
+      "status": "CANDIDATE",
+      "last_cycle_hash": "70ffbb1c082459c7c45fc372fc639ec74bc1eb2a5f2d5b2d0cbd81a851d46e07"
+    },
+    {
+      "recurrence_key": "state-dependent-observation-registered-as-confirmed-defect",
+      "classification": "process_rule",
+      "disposition": "PROPOSE_POLICY",
+      "occurrence_count": 3,
+      "status": "CANDIDATE",
+      "last_cycle_hash": "123a05d4ad46b45c88a781ee20303d4fd683e9cc4bbfcbdca92209b68fc23797"
+    },
+    {
+      "recurrence_key": "test-data-set-requires-own-validation-gate",
+      "classification": "process_rule",
+      "disposition": "PROPOSE_POLICY",
+      "occurrence_count": 3,
+      "status": "CANDIDATE",
+      "last_cycle_hash": "123a05d4ad46b45c88a781ee20303d4fd683e9cc4bbfcbdca92209b68fc23797"
+    }
+  ]
+}

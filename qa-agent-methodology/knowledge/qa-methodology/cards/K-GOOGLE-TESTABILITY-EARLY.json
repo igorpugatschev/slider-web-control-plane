@@ -1,0 +1,41 @@
+{
+  "applicability": [
+    "Критичное действие или состояние трудно наблюдать через UI."
+  ],
+  "conflict_ids": [],
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "coverage_criteria": [
+    "reachable-action-visible-result"
+  ],
+  "example_ids": [],
+  "freshness": {
+    "normative": true,
+    "reviewed_at": "2026-07-30",
+    "status": "current"
+  },
+  "knowledge_id": "K-GOOGLE-TESTABILITY-EARLY",
+  "limitations": [
+    "Технический control остаётся supporting evidence."
+  ],
+  "rejection_conditions": [
+    "Доступен стабильный пользовательский oracle без дополнительных controls."
+  ],
+  "risk_tags": [
+    "keyboard-accessibility"
+  ],
+  "schema_version": 1,
+  "source_refs": [
+    {
+      "locator": "локальный PDF, страницы PDF 13–19, разделы о роли разработки и тестируемости",
+      "source_id": "SRC-GOOGLE-TESTS"
+    }
+  ],
+  "statement_ru": "Для сложного поведения заранее определить наблюдаемые состояния, controls и диагностические сигналы, не превращая их в product oracle.",
+  "technique_ids": [
+    "interaction-reachability-testing"
+  ],
+  "title_ru": "Проектировать проверяемость до дорогого E2E"
+}

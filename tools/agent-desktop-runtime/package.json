@@ -1,0 +1,6 @@
+{
+  "name": "slider-agent-desktop-runtime",
+  "private": true,
+  "description": "Закреплённый локальный канал управления нативными приложениями",
+  "dependencies": { "agent-desktop": "1.2.0" }
+}

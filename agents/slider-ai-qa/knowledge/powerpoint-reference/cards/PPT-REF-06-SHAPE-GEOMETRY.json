@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "reference_id": "PPT-REF-06-SHAPE-GEOMETRY",
+  "category": "shape-geometry-style-adjustments",
+  "title_ru": "Геометрия, стиль и adjustments фигуры",
+  "entities": ["shape"],
+  "claims": [{"claim_id": "C01", "text_ru": "Shape имеет geometry/transform и style properties; preset/custom geometry может иметь adjustments.", "source_ids": ["SRC-ECMA-376", "SRC-MS-POWERPOINT-VBA"], "normative": true}],
+  "invariants": [{"invariant_id": "I01", "text_ru": "Geometry bounds, rotation, fill, outline и adjustment values проверяются независимо.", "source_ids": ["SRC-ECMA-376"]}],
+  "states": [{"state_id": "preset-adjusted-transformed", "description_ru": "Shape имеет исходную geometry, изменённые adjustments или transform.", "source_ids": ["SRC-ECMA-376"]}],
+  "transitions": [{"transition_id": "T01", "description_ru": "Style/geometry action → model mutation → visible transformed shape.", "source_ids": ["SRC-MS-POWERPOINT-VBA", "SRC-ECMA-376"]}],
+  "oracle_chain": {
+    "visible": {"expectation_ru": "Bounds, rotation, fill и outline соответствуют выбранным значениям.", "source_ids": ["SRC-MS-SUPPORT"]},
+    "model": {"expectation_ru": "Transform, geometry и style представлены отдельными model properties.", "source_ids": ["SRC-ECMA-376"]},
+    "persistence": {"expectation_ru": "Geometry/style mutation сохраняется после reopen.", "source_ids": ["SRC-ECMA-376"]},
+    "pptx_readback": {"expectation_ru": "Read-back подтверждает xfrm, geometry и style records.", "source_ids": ["SRC-OPENXML-SDK", "SRC-ECMA-376"]},
+    "runtime": {"expectation_ru": "PowerPoint открывает shape редактируемой и визуально сопоставимой.", "source_ids": ["SRC-MS-SUPPORT"]}
+  },
+  "platform_caveats": [{"caveat_id": "P01", "description_ru": "Rendering custom geometry может различаться между engines; нужен PowerPoint ground truth.", "source_ids": ["SRC-ECMA-376", "SRC-PPTX-RENDERER"]}],
+  "slider_mapping": {"status": "CANDIDATE", "notes_ru": "Подходит для source-derived Slider shape matrix, но parity не доказана."}
+}

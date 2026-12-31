@@ -1,0 +1,44 @@
+{
+  "applicability": [
+    "Функция импортирует, генерирует, преобразует или сохраняет пользовательские данные."
+  ],
+  "conflict_ids": [],
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "coverage_criteria": [
+    "source-transform-sink-readback",
+    "persistence-reload-readback"
+  ],
+  "example_ids": [],
+  "freshness": {
+    "normative": true,
+    "reviewed_at": "2026-08-07",
+    "status": "current"
+  },
+  "knowledge_id": "K-MOHAN-DATA-END-TO-END",
+  "limitations": [
+    "Необходимо различать product data defect и задержку или недоступность инфраструктуры."
+  ],
+  "rejection_conditions": [
+    "Проверяется чистая функция без persistence или передачи данных."
+  ],
+  "risk_tags": [
+    "data-quality",
+    "persistence"
+  ],
+  "schema_version": 1,
+  "source_refs": [
+    {
+      "locator": "локальный PDF, страницы PDF 151–186, глава 5",
+      "source_id": "SRC-MOHAN-FULL-STACK-TESTING"
+    }
+  ],
+  "statement_ru": "Для data-flow моделировать источник, преобразования, промежуточное хранение, конечного потребителя и независимый read-back; отдельно проверять полноту, корректность, согласованность и своевременность данных.",
+  "technique_ids": [
+    "data-pipeline-testing",
+    "scenario-testing"
+  ],
+  "title_ru": "Проверять качество данных по всей цепочке"
+}

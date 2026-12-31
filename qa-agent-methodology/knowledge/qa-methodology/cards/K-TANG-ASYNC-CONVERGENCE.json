@@ -1,0 +1,41 @@
+{
+  "applicability": [
+    "UI обновляется после запроса, hydration или фоновой операции."
+  ],
+  "conflict_ids": [],
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "coverage_criteria": [
+    "async-convergence-recovery"
+  ],
+  "example_ids": [],
+  "freshness": {
+    "normative": true,
+    "reviewed_at": "2026-07-30",
+    "status": "current"
+  },
+  "knowledge_id": "K-TANG-ASYNC-CONVERGENCE",
+  "limitations": [
+    "Ожидание одного DOM-узла не доказывает persistence."
+  ],
+  "rejection_conditions": [
+    "Результат синхронен и доступен сразу после действия."
+  ],
+  "risk_tags": [
+    "lifecycle"
+  ],
+  "schema_version": 1,
+  "source_refs": [
+    {
+      "locator": "локальный PDF, страницы PDF 43–46, раздел об asynchronous UI testing",
+      "source_id": "SRC-TANG-FRONTEND-2025"
+    }
+  ],
+  "statement_ru": "Асинхронная проверка должна завершаться по наблюдаемому состоянию либо явному timeout с классификацией recovery.",
+  "technique_ids": [
+    "state-transition-testing"
+  ],
+  "title_ru": "Ждать бизнес-состояние вместо фиксированной задержки"
+}

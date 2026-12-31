@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "knowledge_id": "K-COPELAND-PAIRWISE-SEEDS",
+  "title_ru": "Дополнять pairwise обязательными риск-сценариями",
+  "statement_ru": "Pairwise сокращает большую матрицу, но частые, исторически дефектные и критичные комбинации добавляются как обязательные seeds.",
+  "source_refs": [
+    {
+      "source_id": "SRC-COPELAND",
+      "locator": "локальный PDF, страницы PDF 45–51, глава о pairwise testing"
+    }
+  ],
+  "risk_tags": [
+    "decision-rules"
+  ],
+  "technique_ids": [
+    "combinatorial-testing"
+  ],
+  "coverage_criteria": [
+    "selected-t-way-coverage"
+  ],
+  "applicability": [
+    "Есть комбинаторный взрыв независимых факторов и ограничения комбинаций."
+  ],
+  "rejection_conditions": [
+    "Комбинаций мало либо каждая задаёт отдельное бизнес-правило."
+  ],
+  "limitations": [
+    "Pairwise не гарантирует покрытие взаимодействий выше выбранной силы."
+  ],
+  "conflict_ids": [],
+  "freshness": {
+    "status": "current",
+    "normative": true,
+    "reviewed_at": "2026-07-30"
+  },
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "slider_example_ids": [
+    "EX-DECISION-SHAPE-STYLES"
+  ]
+}

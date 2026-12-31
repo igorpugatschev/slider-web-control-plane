@@ -1,0 +1,5 @@
+interface:
+  display_name: "Slider Native Desktop"
+  short_description: "Нативный PowerPoint и системные диалоги через agent-desktop"
+policy:
+  allow_implicit_invocation: false

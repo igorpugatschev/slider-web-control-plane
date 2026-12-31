@@ -1,0 +1,5 @@
+interface:
+  display_name: "Editor Assets SDET"
+  short_description: "Анализ build artifacts, sourcemap и runtime evidence Редактора"
+policy:
+  allow_implicit_invocation: false

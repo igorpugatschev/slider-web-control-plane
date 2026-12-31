@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "knowledge_id": "K-SAMBAMURTHY-AUTOMATION-CANDIDATE",
+  "title_ru": "Автоматизировать по повторяемой ценности, а не по возможности",
+  "statement_ru": "Кандидат оправдан, когда риск значим, проверка повторяется, oracle машинно наблюдаем, seam стабилен, данные управляемы, а стоимость разработки и поддержки ниже ожидаемой пользы обратной связи.",
+  "source_refs": [{"source_id": "SRC-SAMBAMURTHY-AUTOMATION", "locator": "локальный PDF, страницы PDF 39–50, test automation strategy"}],
+  "risk_tags": ["automation-value", "test-suite-maintainability"],
+  "technique_ids": ["automation-candidate-analysis"],
+  "coverage_criteria": ["automation-benefit-cost-fit", "fastest-sufficient-layer"],
+  "applicability": ["Нужно выбрать, какие ручные кейсы превращать в постоянную автоматизацию."],
+  "rejection_conditions": ["Одноразовая проверка, нестабильный oracle, недоступный публичный seam или чрезмерная стоимость поддержки."],
+  "limitations": ["Высокий риск может требовать ручной проверки даже при отрицательном automation fit."],
+  "conflict_ids": [],
+  "freshness": {"status": "current", "normative": true, "reviewed_at": "2026-08-26"},
+  "copyright": {"form": "own-paraphrase", "verbatim_quote": false},
+  "slider_example_ids": []
+}

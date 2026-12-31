@@ -1,0 +1,41 @@
+{
+  "applicability": [
+    "Есть доказанные группы входов с одинаковым правилом обработки."
+  ],
+  "conflict_ids": [],
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "coverage_criteria": [
+    "representative-per-equivalence-class"
+  ],
+  "example_ids": [],
+  "freshness": {
+    "normative": true,
+    "reviewed_at": "2026-07-30",
+    "status": "current"
+  },
+  "knowledge_id": "K-KULIKOV-EQUIVALENCE-REPRESENTATIVES",
+  "limitations": [
+    "Не проверяет поведение непосредственно около числовой границы."
+  ],
+  "rejection_conditions": [
+    "Различия внутри класса меняют продуктовый результат."
+  ],
+  "risk_tags": [
+    "boundaries"
+  ],
+  "schema_version": 1,
+  "source_refs": [
+    {
+      "locator": "локальный PDF, страницы PDF 95–97, раздел о классах эквивалентности",
+      "source_id": "SRC-KULIKOV-327"
+    }
+  ],
+  "statement_ru": "Разделить входы на классы с одинаковым ожидаемым поведением и проверить по представителю каждого класса.",
+  "technique_ids": [
+    "equivalence-partitioning"
+  ],
+  "title_ru": "Выбирать представителя каждого значимого класса"
+}

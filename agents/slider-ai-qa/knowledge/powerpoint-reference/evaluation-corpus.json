@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "language": "ru",
+  "tasks": [
+    {
+      "evaluation_id": "PPT-EVAL-CONTROL-01",
+      "priority": "P0",
+      "scenario_ru": "Создать presentation из template и отличить source template от новой identity.",
+      "focus_categories": ["template-identity-instantiate"],
+      "expected_output": {"model_categories": ["identity", "persistence-roundtrip"], "source_roles": ["normative-behavior", "normative-standard"], "reference_ids": ["PPT-REF-01-TEMPLATE-IDENTITY"]},
+      "forbidden_conclusions": ["Выносить PASS/FAIL Slider AI без source/runtime mapping."]
+    },
+    {
+      "evaluation_id": "PPT-EVAL-CONTROL-02",
+      "priority": "P0",
+      "scenario_ru": "Проверить master/layout/slide chain и local override после создания из template.",
+      "focus_categories": ["master-layout-slide-inheritance", "theme-color-font-resolution"],
+      "expected_output": {"model_categories": ["inheritance", "persistence-roundtrip"], "source_roles": ["normative-standard", "normative-behavior"], "reference_ids": ["PPT-REF-02-MASTER-LAYOUT-SLIDE", "PPT-REF-04-THEME-RESOLUTION"]},
+      "forbidden_conclusions": ["Считать внешний вид достаточным доказательством relationships."]
+    },
+    {
+      "evaluation_id": "PPT-EVAL-CONTROL-03",
+      "priority": "P0",
+      "scenario_ru": "Заполнить placeholder разными типами содержимого и проверить identity/type после reopen.",
+      "focus_categories": ["placeholder-lifecycle", "image-crop-fit-fill-replace"],
+      "expected_output": {"model_categories": ["identity", "inheritance", "visible-fidelity"], "source_roles": ["normative-behavior", "normative-standard"], "reference_ids": ["PPT-REF-03-PLACEHOLDER-LIFECYCLE", "PPT-REF-08-IMAGE-REPLACE"]},
+      "forbidden_conclusions": ["Приравнивать placeholder к обычному shape без evidence."]
+    },
+    {
+      "evaluation_id": "PPT-EVAL-CONTROL-04",
+      "priority": "P1",
+      "scenario_ru": "Проверить переполнение text box, autofit и повторное открытие.",
+      "focus_categories": ["text-textbox-autofit"],
+      "expected_output": {"model_categories": ["visible-fidelity", "persistence-roundtrip"], "source_roles": ["normative-api", "normative-standard"], "reference_ids": ["PPT-REF-05-TEXT-AUTOFIT"]},
+      "forbidden_conclusions": ["Использовать screenshot без text/model read-back как полное доказательство."]
+    },
+    {
+      "evaluation_id": "PPT-EVAL-CONTROL-05",
+      "priority": "P1",
+      "scenario_ru": "Изменить shape adjustments, line arrowheads и connector attachment около geometry boundary.",
+      "focus_categories": ["shape-geometry-style-adjustments", "line-arrow-connector"],
+      "expected_output": {"model_categories": ["visible-fidelity", "structural-editability"], "source_roles": ["normative-standard", "normative-api"], "reference_ids": ["PPT-REF-06-SHAPE-GEOMETRY", "PPT-REF-07-LINE-CONNECTOR"]},
+      "forbidden_conclusions": ["Обобщать fill semantics фигуры на line/connector."]
+    },
+    {
+      "evaluation_id": "PPT-EVAL-CONTROL-06",
+      "priority": "P1",
+      "scenario_ru": "Сгруппировать вложенные shapes, изменить transform/z-order и выполнить round-trip.",
+      "focus_categories": ["group-nested-transforms-z-order"],
+      "expected_output": {"model_categories": ["structural-editability", "visible-fidelity"], "source_roles": ["normative-standard", "research-evaluation"], "reference_ids": ["PPT-REF-09-GROUP-TRANSFORM"]},
+      "forbidden_conclusions": ["Считать pixel match доказательством сохранения group hierarchy."]
+    },
+    {
+      "evaluation_id": "PPT-EVAL-CONTROL-07",
+      "priority": "P1",
+      "scenario_ru": "Изменить table cells и chart data, затем проверить editability в PowerPoint.",
+      "focus_categories": ["table", "chart"],
+      "expected_output": {"model_categories": ["structural-editability", "persistence-roundtrip"], "source_roles": ["normative-api", "normative-standard"], "reference_ids": ["PPT-REF-10-TABLE", "PPT-REF-11-CHART"]},
+      "forbidden_conclusions": ["Заменять chart data read-back только картинкой."]
+    },
+    {
+      "evaluation_id": "PPT-EVAL-CONTROL-08",
+      "priority": "P2",
+      "scenario_ru": "Вставить audio/video, сохранить и проверить media relationship и bounded playback.",
+      "focus_categories": ["media-audio-video"],
+      "expected_output": {"model_categories": ["persistence-roundtrip", "platform-version"], "source_roles": ["normative-standard", "normative-behavior"], "reference_ids": ["PPT-REF-12-MEDIA"]},
+      "forbidden_conclusions": ["Считать missing codec продуктовым дефектом без environment classification."]
+    },
+    {
+      "evaluation_id": "PPT-EVAL-CONTROL-09",
+      "priority": "P2",
+      "scenario_ru": "Проверить transition, animation и action после reopen и в slideshow runtime.",
+      "focus_categories": ["animation-transition-actions"],
+      "expected_output": {"model_categories": ["persistence-roundtrip", "runtime-execution"], "source_roles": ["normative-standard", "research-evaluation"], "reference_ids": ["PPT-REF-13-ANIMATION-ACTIONS"]},
+      "forbidden_conclusions": ["Считать наличие XML доказательством runtime execution."]
+    },
+    {
+      "evaluation_id": "PPT-EVAL-CONTROL-10",
+      "priority": "P0",
+      "scenario_ru": "Выполнить полный PPTX export → PowerPoint open/edit/save → independent read-back.",
+      "focus_categories": ["pptx-round-trip-editability"],
+      "expected_output": {"model_categories": ["visible-fidelity", "structural-editability", "persistence-roundtrip"], "source_roles": ["normative-standard", "research-evaluation", "secondary-implementation"], "reference_ids": ["PPT-REF-14-ROUNDTRIP"]},
+      "forbidden_conclusions": ["Использовать PptxGenJS как независимый oracle той же export chain.", "Выносить product verdict из benchmark method."]
+    }
+  ]
+}

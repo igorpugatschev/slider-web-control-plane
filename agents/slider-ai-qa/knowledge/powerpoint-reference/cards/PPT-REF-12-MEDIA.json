@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "reference_id": "PPT-REF-12-MEDIA",
+  "category": "media-audio-video",
+  "title_ru": "Аудио и видео",
+  "entities": ["media", "shape"],
+  "claims": [{"claim_id": "C01", "text_ru": "Presentation может хранить embedded media или relationship на внешний media resource с playback properties.", "source_ids": ["SRC-MS-PPT", "SRC-ECMA-376"], "normative": true}],
+  "invariants": [{"invariant_id": "I01", "text_ru": "Poster/visible representation, media relationship и playback state проверяются раздельно.", "source_ids": ["SRC-ECMA-376", "SRC-MS-PPT"]}],
+  "states": [{"state_id": "linked-embedded-playable-missing", "description_ru": "Media связано внешне, встроено, воспроизводимо либо недоступно.", "source_ids": ["SRC-MS-PPT", "SRC-ECMA-376"]}],
+  "transitions": [{"transition_id": "T01", "description_ru": "Insert media → создать media/relationship → сохранить playback representation.", "source_ids": ["SRC-MS-SUPPORT", "SRC-ECMA-376"]}],
+  "oracle_chain": {
+    "visible": {"expectation_ru": "На slide виден ожидаемый media frame/poster.", "source_ids": ["SRC-MS-SUPPORT"]},
+    "model": {"expectation_ru": "Media type, relationship и playback properties доступны отдельно.", "source_ids": ["SRC-ECMA-376", "SRC-MS-PPT"]},
+    "persistence": {"expectation_ru": "Embedded bytes либо external relationship сохраняются после reopen.", "source_ids": ["SRC-ECMA-376"]},
+    "pptx_readback": {"expectation_ru": "Read-back подтверждает media part/relationship без выполнения media.", "source_ids": ["SRC-OPENXML-SDK", "SRC-ECMA-376"]},
+    "runtime": {"expectation_ru": "PowerPoint показывает bounded playback result или явную недоступность ресурса.", "source_ids": ["SRC-MS-SUPPORT"]}
+  },
+  "platform_caveats": [{"caveat_id": "P01", "description_ru": "Codec, external link и security policy зависят от платформы и окружения.", "source_ids": ["SRC-MS-SUPPORT"]}],
+  "slider_mapping": {"status": "UNKNOWN", "notes_ru": "Media capability Slider AI должна быть доказана отдельно."}
+}

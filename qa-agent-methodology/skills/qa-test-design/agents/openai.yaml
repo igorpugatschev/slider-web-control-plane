@@ -1,0 +1,4 @@
+interface:
+  display_name: "QA Test Design"
+  short_description: "Минимальный достаточный test design с oracle и risk model"
+  default_prompt: "Спроектируй минимальный достаточный набор тестов и докажи покрытие рисков."

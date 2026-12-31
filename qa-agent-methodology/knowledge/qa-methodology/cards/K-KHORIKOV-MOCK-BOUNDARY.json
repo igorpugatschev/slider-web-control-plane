@@ -1,0 +1,42 @@
+{
+  "applicability": [
+    "Компонент формирует внешне наблюдаемую команду, сообщение или вызов стороннего сервиса."
+  ],
+  "conflict_ids": [],
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "coverage_criteria": [
+    "unmanaged-boundary-contract"
+  ],
+  "example_ids": [],
+  "freshness": {
+    "normative": true,
+    "reviewed_at": "2026-08-07",
+    "status": "current"
+  },
+  "knowledge_id": "K-KHORIKOV-MOCK-BOUNDARY",
+  "limitations": [
+    "Mock доказывает сформированный контракт вызова, но не доступность и поведение реальной системы."
+  ],
+  "rejection_conditions": [
+    "Зависимость полностью управляется приложением либо взаимодействие является внутренней деталью."
+  ],
+  "risk_tags": [
+    "unit-isolation",
+    "implementation-coupling"
+  ],
+  "schema_version": 1,
+  "source_refs": [
+    {
+      "locator": "локальный PDF, страницы PDF 117–144, 224–226 и 254–267, главы 5, 8 и 9",
+      "source_id": "SRC-KHORIKOV-UNIT-TESTING"
+    }
+  ],
+  "statement_ru": "Не мокировать внутренние коллабораторы и управляемое хранилище ради unit-изоляции; проверять interaction только там, где вызов неуправляемой внешней системы является частью наблюдаемого контракта.",
+  "technique_ids": [
+    "boundary-interaction-testing"
+  ],
+  "title_ru": "Мокировать только наблюдаемую неуправляемую границу"
+}

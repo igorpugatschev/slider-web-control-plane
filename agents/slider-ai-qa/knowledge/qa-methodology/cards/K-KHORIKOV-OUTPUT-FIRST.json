@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "knowledge_id": "K-KHORIKOV-OUTPUT-FIRST",
+  "title_ru": "Предпочитать output-based unit-тест для чистой логики",
+  "statement_ru": "Если поведение можно выразить как детерминированное преобразование входа в выход, проверять результат без shared state и моков; state-based стиль использовать для значимого итогового состояния, interaction-based — только для внешней границы.",
+  "source_refs": [
+    {
+      "source_id": "SRC-KHORIKOV-UNIT-TESTING",
+      "locator": "локальный PDF, страницы PDF 147–180, глава 6"
+    }
+  ],
+  "risk_tags": [
+    "unit-test-value",
+    "unit-isolation"
+  ],
+  "technique_ids": [
+    "output-based-testing",
+    "state-based-testing"
+  ],
+  "coverage_criteria": [
+    "observable-result-not-implementation",
+    "order-independent-repeatable"
+  ],
+  "applicability": [
+    "Логику можно вызвать детерминированно с явными входами."
+  ],
+  "rejection_conditions": [
+    "Ключевой риск заключается в реальном побочном эффекте или интеграции."
+  ],
+  "limitations": [
+    "Ради чистого теста нельзя нарушать ownership product source; используется доступный публичный seam или test-owned адаптер без копирования алгоритма."
+  ],
+  "conflict_ids": [],
+  "freshness": {
+    "status": "current",
+    "normative": true,
+    "reviewed_at": "2026-08-07"
+  },
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "slider_example_ids": []
+}

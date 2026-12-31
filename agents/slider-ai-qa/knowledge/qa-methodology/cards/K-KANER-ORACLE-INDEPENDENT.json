@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "knowledge_id": "K-KANER-ORACLE-INDEPENDENT",
+  "title_ru": "Отделять наблюдение от независимого oracle",
+  "statement_ru": "Фактический результат становится verdict только после сравнения с независимым ожиданием, а не с текущей реализацией.",
+  "source_refs": [
+    {
+      "source_id": "SRC-KANER-FALK-NGUYEN",
+      "locator": "локальный PDF, страницы PDF 170–176, раздел об ожидаемых результатах и oracle problem"
+    }
+  ],
+  "risk_tags": [
+    "oracle-metamorphic"
+  ],
+  "technique_ids": [
+    "exploratory-charter"
+  ],
+  "coverage_criteria": [
+    "invariant-holds"
+  ],
+  "applicability": [
+    "Прямое ожидаемое значение неизвестно или спорно."
+  ],
+  "rejection_conditions": [
+    "Есть точный утверждённый product contract."
+  ],
+  "limitations": [
+    "Исследовательское наблюдение без relation не подтверждает баг."
+  ],
+  "conflict_ids": [],
+  "freshness": {
+    "status": "current",
+    "normative": true,
+    "reviewed_at": "2026-07-30"
+  },
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "slider_example_ids": [
+    "EX-METAMORPHIC-SCALE"
+  ]
+}

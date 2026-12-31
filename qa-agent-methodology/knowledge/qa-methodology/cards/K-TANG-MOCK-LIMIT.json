@@ -1,0 +1,41 @@
+{
+  "applicability": [
+    "Нужно доказать пользовательский workflow на deployed приложении."
+  ],
+  "conflict_ids": [],
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "coverage_criteria": [
+    "vertical-user-flow"
+  ],
+  "example_ids": [],
+  "freshness": {
+    "normative": true,
+    "reviewed_at": "2026-07-30",
+    "status": "current"
+  },
+  "knowledge_id": "K-TANG-MOCK-LIMIT",
+  "limitations": [
+    "Реальный runtime может быть дороже и требовать bounded preflight."
+  ],
+  "rejection_conditions": [
+    "Проверяется чистая локальная обработка редкой ошибки."
+  ],
+  "risk_tags": [
+    "oracle-metamorphic"
+  ],
+  "schema_version": 1,
+  "source_refs": [
+    {
+      "locator": "локальный PDF, страницы PDF 54–58, раздел о mocks и test doubles",
+      "source_id": "SRC-TANG-FRONTEND-2025"
+    }
+  ],
+  "statement_ru": "Mock подходит для локальной ошибки, но реальный API, persistence и hydration подтверждаются отдельным интеграционным или E2E evidence.",
+  "technique_ids": [
+    "scenario-testing"
+  ],
+  "title_ru": "Не подменять runtime product proof мокированным ответом"
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "knowledge_id": "K-MOHAN-FRONTEND-VISUAL-LAYERS",
+  "title_ru": "Разделять функциональный и визуальный oracle фронтенда",
+  "statement_ru": "Проверять состояния и сообщения component/unit-тестами, пользовательские связи — UI/E2E, а визуальные изменения — только на стабильных критичных областях с контролем динамического содержимого и human-reviewed baseline.",
+  "source_refs": [
+    {
+      "source_id": "SRC-MOHAN-FULL-STACK-TESTING",
+      "locator": "локальный PDF, страницы PDF 187–212, глава 6"
+    }
+  ],
+  "risk_tags": [
+    "full-stack-layering",
+    "canvas-geometry"
+  ],
+  "technique_ids": [
+    "layered-functional-testing",
+    "scenario-testing"
+  ],
+  "coverage_criteria": [
+    "stable-visual-region",
+    "vertical-user-flow"
+  ],
+  "applicability": [
+    "Изменение имеет и функциональное, и визуальное проявление."
+  ],
+  "rejection_conditions": [
+    "Снимок нестабилен и не существует доказанного визуального baseline."
+  ],
+  "limitations": [
+    "Screenshot diff не доказывает семантику действия, persistence или правильность данных."
+  ],
+  "conflict_ids": [],
+  "freshness": {
+    "status": "current",
+    "normative": true,
+    "reviewed_at": "2026-08-07"
+  },
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "slider_example_ids": []
+}

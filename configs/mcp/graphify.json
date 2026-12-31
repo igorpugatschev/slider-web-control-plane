@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "server": "graphify",
+  "version": "0.9.102",
+  "launcher": "scripts/run-graphify-mcp.mjs",
+  "graph_directory": ".reports/graphify/workspace/slider-web-control-plane/graphify-out",
+  "workspace_directory": ".reports/graphify/workspace",
+  "workspace_root": "..",
+  "project_graph_directory": "graphify-out",
+  "exclude_patterns": ["**/*.map", "**/*.min.js", "**/*.pdf", "**/*.pptx", "**/*.zip", "**/vendor/**"],
+  "repository_excludes": {
+    "flask-slider-webeditor": ["static/react-editor-static/**", "frontend/editor-static/**", "frontend/editor-template/**", "static/src/js/vendor/**"],
+    "slider-autotests": ["postman/collections/**"]
+  },
+  "repositories": [
+    "slider-web-control-plane",
+    "slider-autotests",
+    "slider-qa-docs",
+    "slider-web-editor",
+    "flask-slider-webeditor",
+    "slider-ai-dashboard-frontend",
+    "slider-ai-frontend-landing",
+    "web_search_yandex",
+    "pptx-converter-service",
+    "pptx-to-json",
+    "PptxGenJS",
+    "slider-uikit",
+    "webmcp-chat-plugin"
+  ],
+  "purpose": "Штатный локальный Graphify MCP с единым launcher для Codex и OpenCode; подключение Codex генерируется в ignored .codex/config.toml, OpenCode использует opencode.json."
+}

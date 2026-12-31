@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "reference_id": "PPT-REF-10-TABLE",
+  "category": "table",
+  "title_ru": "Таблица",
+  "entities": ["table", "shape", "text"],
+  "claims": [{"claim_id": "C01", "text_ru": "Table состоит из rows/cells внутри graphic frame, а cells имеют содержимое и форматирование.", "source_ids": ["SRC-MS-POWERPOINT-JS", "SRC-ECMA-376"], "normative": true}],
+  "invariants": [{"invariant_id": "I01", "text_ru": "Размер сетки, cell content, merges и formatting проверяются как отдельные свойства.", "source_ids": ["SRC-ECMA-376"]}],
+  "states": [{"state_id": "empty-populated-formatted", "description_ru": "Таблица создана, заполнена или дополнительно отформатирована.", "source_ids": ["SRC-MS-POWERPOINT-JS"]}],
+  "transitions": [{"transition_id": "T01", "description_ru": "Изменение cell/row/column → обновление table model и visible grid.", "source_ids": ["SRC-MS-POWERPOINT-JS"]}],
+  "oracle_chain": {
+    "visible": {"expectation_ru": "Grid, text и cell formatting видимы в ожидаемых cells.", "source_ids": ["SRC-MS-SUPPORT"]},
+    "model": {"expectation_ru": "Rows, cells, content и formatting доступны в table model.", "source_ids": ["SRC-MS-POWERPOINT-JS"]},
+    "persistence": {"expectation_ru": "Table structure/content сохраняются после reopen.", "source_ids": ["SRC-ECMA-376"]},
+    "pptx_readback": {"expectation_ru": "Read-back подтверждает graphic frame и table tree.", "source_ids": ["SRC-OPENXML-SDK", "SRC-ECMA-376"]},
+    "runtime": {"expectation_ru": "PowerPoint сохраняет редактируемые cells.", "source_ids": ["SRC-MS-POWERPOINT-JS"]}
+  },
+  "platform_caveats": [{"caveat_id": "P01", "description_ru": "Часть table formatting API может зависеть от PowerPoint requirement set.", "source_ids": ["SRC-MS-POWERPOINT-JS"]}],
+  "slider_mapping": {"status": "UNKNOWN", "notes_ru": "Наличие и полнота table model Slider AI не установлены."}
+}

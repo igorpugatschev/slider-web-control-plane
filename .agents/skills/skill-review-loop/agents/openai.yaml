@@ -1,0 +1,5 @@
+interface:
+  display_name: "Slider Skill Review Loop"
+  short_description: "Evidence-based review of QA prompts, roles, and skills"
+policy:
+  allow_implicit_invocation: false

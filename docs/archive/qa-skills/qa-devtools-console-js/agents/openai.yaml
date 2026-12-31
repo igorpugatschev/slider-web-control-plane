@@ -1,0 +1,5 @@
+interface:
+  display_name: "Slider DevTools JS Probes"
+  short_description: "Approved JavaScript probes through DevTools/CDP"
+policy:
+  allow_implicit_invocation: false

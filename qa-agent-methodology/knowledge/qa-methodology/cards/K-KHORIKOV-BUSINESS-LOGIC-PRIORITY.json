@@ -1,0 +1,41 @@
+{
+  "applicability": [
+    "Source analysis выявил детерминированные правила, преобразования, валидацию или state transition."
+  ],
+  "conflict_ids": [],
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "coverage_criteria": [
+    "business-logic-risk-coverage"
+  ],
+  "example_ids": [],
+  "freshness": {
+    "normative": true,
+    "reviewed_at": "2026-08-07",
+    "status": "current"
+  },
+  "knowledge_id": "K-KHORIKOV-BUSINESS-LOGIC-PRIORITY",
+  "limitations": [
+    "Высокий code coverage не доказывает качество assertions и выбор значимого поведения."
+  ],
+  "rejection_conditions": [
+    "Код тривиален либо его риск возникает только при реальной интеграции."
+  ],
+  "risk_tags": [
+    "unit-test-value"
+  ],
+  "schema_version": 1,
+  "source_refs": [
+    {
+      "locator": "локальный PDF, страницы PDF 35–36, 91–92 и 183–202, главы 1, 4 и 7",
+      "source_id": "SRC-KHORIKOV-UNIT-TESTING"
+    }
+  ],
+  "statement_ru": "Приоритизировать код с высокой цикломатической сложностью или бизнес-значимостью и малым числом коллабораторов; не создавать тесты тривиальных getters, framework glue и простой координации только ради coverage.",
+  "technique_ids": [
+    "behavior-based-unit-testing"
+  ],
+  "title_ru": "Направлять unit-покрытие на сложную и важную логику"
+}

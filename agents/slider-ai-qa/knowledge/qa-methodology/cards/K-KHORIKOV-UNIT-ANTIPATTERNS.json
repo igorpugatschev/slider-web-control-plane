@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "knowledge_id": "K-KHORIKOV-UNIT-ANTIPATTERNS",
+  "title_ru": "Отбрасывать unit-тесты, закрепляющие антипаттерны",
+  "statement_ru": "Не тестировать private methods напрямую, не раскрывать private state, не вычислять expected тем же алгоритмом, не добавлять production API только ради теста и не использовать неявное текущее время.",
+  "source_refs": [
+    {
+      "source_id": "SRC-KHORIKOV-UNIT-TESTING",
+      "locator": "локальный PDF, страницы PDF 300–315, глава 11"
+    }
+  ],
+  "risk_tags": [
+    "implementation-coupling",
+    "unit-test-value"
+  ],
+  "technique_ids": [
+    "behavior-based-unit-testing"
+  ],
+  "coverage_criteria": [
+    "observable-result-not-implementation",
+    "four-quality-attributes"
+  ],
+  "applicability": [
+    "Проводится design review или review существующего QA unit-теста."
+  ],
+  "rejection_conditions": [
+    "Нет признаков связи с деталями реализации или дублирования алгоритма oracle."
+  ],
+  "limitations": [
+    "Для времени предпочтителен явный контролируемый input; конкретный seam зависит от доступного публичного контракта."
+  ],
+  "conflict_ids": [],
+  "freshness": {
+    "status": "current",
+    "normative": true,
+    "reviewed_at": "2026-08-07"
+  },
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "slider_example_ids": []
+}

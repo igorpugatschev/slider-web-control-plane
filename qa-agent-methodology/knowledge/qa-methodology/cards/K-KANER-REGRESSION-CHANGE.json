@@ -1,0 +1,41 @@
+{
+  "applicability": [
+    "Есть подтверждённый дефект либо изменение с известной причинной областью."
+  ],
+  "conflict_ids": [],
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "coverage_criteria": [
+    "minimal-counterexample-and-neighbors"
+  ],
+  "example_ids": [],
+  "freshness": {
+    "normative": true,
+    "reviewed_at": "2026-07-30",
+    "status": "current"
+  },
+  "knowledge_id": "K-KANER-REGRESSION-CHANGE",
+  "limitations": [
+    "Не заменяет независимое воспроизведение исходного дефекта."
+  ],
+  "rejection_conditions": [
+    "Область изменения неизвестна и impact analysis не выполнен."
+  ],
+  "risk_tags": [
+    "defect-regression"
+  ],
+  "schema_version": 1,
+  "source_refs": [
+    {
+      "locator": "локальный PDF, страницы PDF 101–104, раздел о regression testing",
+      "source_id": "SRC-KANER-FALK-NGUYEN"
+    }
+  ],
+  "statement_ru": "Повторная проверка должна включать исходный дефект, соседние входы и функции, затронутые той же причиной.",
+  "technique_ids": [
+    "defect-based-regression"
+  ],
+  "title_ru": "Связывать регрессию с причиной и областью изменения"
+}

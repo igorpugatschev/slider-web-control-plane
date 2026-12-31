@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "reference_id": "PPT-REF-05-TEXT-AUTOFIT",
+  "category": "text-textbox-autofit",
+  "title_ru": "Text box и autofit",
+  "entities": ["text", "shape"],
+  "claims": [{"claim_id": "C01", "text_ru": "Текст хранится внутри text-bearing shape и имеет отдельные text/frame formatting properties.", "source_ids": ["SRC-MS-POWERPOINT-JS", "SRC-MS-POWERPOINT-VBA"], "normative": true}],
+  "invariants": [{"invariant_id": "I01", "text_ru": "Изменение текста, geometry text box и autofit mode оцениваются отдельными измерениями.", "source_ids": ["SRC-MS-POWERPOINT-VBA", "SRC-ECMA-376"]}],
+  "states": [{"state_id": "empty-editing-overflow-fitted", "description_ru": "Text box пуст, редактируется, переполнен либо приведён к fit state.", "source_ids": ["SRC-MS-SUPPORT", "SRC-MS-POWERPOINT-VBA"]}],
+  "transitions": [{"transition_id": "T01", "description_ru": "Ввод текста → layout текста → применимый overflow/autofit result.", "source_ids": ["SRC-MS-SUPPORT", "SRC-MS-POWERPOINT-VBA"]}],
+  "oracle_chain": {
+    "visible": {"expectation_ru": "Текст, переносы и границы text box видимы без недоказанного clipping.", "source_ids": ["SRC-MS-SUPPORT"]},
+    "model": {"expectation_ru": "Text content, runs, frame properties и geometry читаются раздельно.", "source_ids": ["SRC-MS-POWERPOINT-JS", "SRC-ECMA-376"]},
+    "persistence": {"expectation_ru": "Content и text-frame properties сохраняются после reopen.", "source_ids": ["SRC-ECMA-376"]},
+    "pptx_readback": {"expectation_ru": "Read-back подтверждает text body, paragraphs/runs и body properties.", "source_ids": ["SRC-OPENXML-SDK", "SRC-ECMA-376"]},
+    "runtime": {"expectation_ru": "PowerPoint оставляет текст редактируемым после открытия.", "source_ids": ["SRC-MS-POWERPOINT-VBA"]}
+  },
+  "platform_caveats": [{"caveat_id": "P01", "description_ru": "Font substitution и text metrics могут отличаться по platform/font environment.", "source_ids": ["SRC-MS-SUPPORT"]}],
+  "slider_mapping": {"status": "UNKNOWN", "notes_ru": "Нужен platform-specific comparison."}
+}

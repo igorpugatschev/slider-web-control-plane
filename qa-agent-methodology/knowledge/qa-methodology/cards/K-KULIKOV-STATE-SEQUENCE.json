@@ -1,0 +1,41 @@
+{
+  "applicability": [
+    "Поведение зависит от порядка событий или текущего состояния."
+  ],
+  "conflict_ids": [],
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "coverage_criteria": [
+    "each-significant-transition"
+  ],
+  "example_ids": [],
+  "freshness": {
+    "normative": true,
+    "reviewed_at": "2026-07-30",
+    "status": "current"
+  },
+  "knowledge_id": "K-KULIKOV-STATE-SEQUENCE",
+  "limitations": [
+    "Покрытие переходов не означает покрытие всех циклических путей."
+  ],
+  "rejection_conditions": [
+    "Функция является чистым вычислением без состояния."
+  ],
+  "risk_tags": [
+    "lifecycle"
+  ],
+  "schema_version": 1,
+  "source_refs": [
+    {
+      "locator": "локальный PDF, страницы PDF 123 и 164, разделы о сценариях и переходах состояния",
+      "source_id": "SRC-KULIKOV-327"
+    }
+  ],
+  "statement_ru": "Для stateful-функции зафиксировать исходное состояние, событие, наблюдаемый переход и конечное состояние.",
+  "technique_ids": [
+    "state-transition-testing"
+  ],
+  "title_ru": "Проверять значимые состояния и события как последовательность"
+}

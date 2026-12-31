@@ -1,0 +1,5 @@
+interface:
+  display_name: "Document Artifacts"
+  short_description: "Портативные docx/xlsx/pdf/pptx артефакты и структурная проверка"
+policy:
+  allow_implicit_invocation: false

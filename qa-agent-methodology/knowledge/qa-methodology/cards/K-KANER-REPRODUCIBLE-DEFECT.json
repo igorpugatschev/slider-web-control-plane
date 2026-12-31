@@ -1,0 +1,41 @@
+{
+  "applicability": [
+    "Симптом подтверждён независимым повтором."
+  ],
+  "conflict_ids": [],
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "coverage_criteria": [
+    "minimal-counterexample-and-neighbors"
+  ],
+  "example_ids": [],
+  "freshness": {
+    "normative": true,
+    "reviewed_at": "2026-07-30",
+    "status": "current"
+  },
+  "knowledge_id": "K-KANER-REPRODUCIBLE-DEFECT",
+  "limitations": [
+    "Минимизация может убрать важный concurrency или lifecycle context."
+  ],
+  "rejection_conditions": [
+    "Наблюдение нестабильно или ожидаемое поведение не доказано."
+  ],
+  "risk_tags": [
+    "defect-regression"
+  ],
+  "schema_version": 1,
+  "source_refs": [
+    {
+      "locator": "локальный PDF, страницы PDF 16–23, раздел о сообщениях об ошибках",
+      "source_id": "SRC-KANER-FALK-NGUYEN"
+    }
+  ],
+  "statement_ru": "Bug regression начинается с краткой последовательности, стабильно создающей симптом, и фиксирует окружение и oracle.",
+  "technique_ids": [
+    "defect-based-regression"
+  ],
+  "title_ru": "Минимизировать воспроизводимый дефект до решающей последовательности"
+}

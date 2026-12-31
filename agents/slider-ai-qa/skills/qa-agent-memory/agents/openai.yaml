@@ -1,0 +1,5 @@
+interface:
+  display_name: "Slider QA Process Memory"
+  short_description: "Task-neutral process lessons без product oracle"
+policy:
+  allow_implicit_invocation: false

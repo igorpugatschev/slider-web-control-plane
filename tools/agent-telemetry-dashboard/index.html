@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Телеметрия агентов</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dashboard.css">
+  <script src="/dashboard.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">К содержимому</a>
+<header><h1>Телеметрия агентов</h1><span class="badge">Только чтение</span><span class="spacer"></span><small>Локальное наблюдение · Этот ПК</small></header>
+<main id="main">
+  <div id="error" class="notice hidden" role="alert"></div>
+  <div id="loading" class="notice" role="status">Загрузка локальной статистики…</div>
+  <section class="panel health"><h2>Здоровье сбора · всегда отдельно от выборки</h2><div id="health">Ожидание данных</div></section>
+  <section id="history">
+    <div class="toolbar">
+      <button id="historyTab" class="selected">История</button><button id="nowTab">Сейчас</button>
+      <span class="spacer"></span>
+      <label>Период <select id="period"><option value="7">7 дней</option><option value="1">24 часа</option><option value="21">21 день</option><option value="31">31 день</option></select></label>
+      <label>Клиент <select id="client"><option value="">Все</option><option value="opencode">OpenCode</option><option value="codex">Codex</option></select></label>
+      <label>Модель <select id="model"><option value="">Все</option></select></label><button id="refresh">Обновить</button>
+    </div>
+    <p id="scope" class="muted"></p>
+    <div class="grid stats" id="stats"></div>
+    <div class="grid two">
+      <section class="panel"><h2>Токены по дням и моделям · вход / выход</h2><div id="tokenChart"></div></section>
+      <section class="panel"><h2>Ошибки и повторы по дням</h2><div id="errorChart"></div></section>
+    </div>
+    <div class="grid two">
+      <section class="panel"><h2>Сигналы выборки → сессия</h2><div id="alerts"></div></section>
+      <section class="panel"><h2>Кандидаты для разбора</h2><div id="candidates"></div><p class="muted">Измерения не устанавливают причину и не являются рейтингом агента.</p></section>
+    </div>
+    <section class="panel"><div class="toolbar"><h2>Сессии · события выбранного периода</h2><span class="spacer"></span><input id="query" aria-label="Поиск сессии или задачи" placeholder="ID сессии или задачи"><select id="sort" aria-label="Сортировка"><option value="last">Последние</option><option value="input">Больше входных токенов</option><option value="errors">Больше ошибок</option><option value="p95_ms">Дольше p95</option></select></div><div class="scroll"><table><thead><tr><th>Сессия / последние события</th><th>Клиент / модель</th><th>Токены вход / выход</th><th>Ошибки / вызовы</th><th>Полнота / состояние</th></tr></thead><tbody id="sessions"></tbody></table></div><div id="empty" class="empty hidden">Нет сессий. Измените период, клиент, модель или поиск.</div></section>
+  </section>
+  <section id="session" class="hidden">
+    <div class="toolbar"><button id="back">← История</button><h2 id="sessionTitle"></h2><span class="spacer"></span><button id="refreshTrace">Обновить трейс</button></div>
+    <div class="notice" id="sessionNotice"></div>
+    <div class="panel" id="passport"></div>
+    <div class="grid stats" id="sessionStats"></div>
+    <section class="panel"><h2>Где наблюдались длинные интервалы · до 10 инструментов по p95</h2><div class="scroll"><table><thead><tr><th>Инструмент</th><th>Вызовы / ошибки</th><th>p50 / p95 / max</th></tr></thead><tbody id="tools"></tbody></table></div><p class="muted">Параллельные интервалы не суммируются. Это не разбиение рабочего времени.</p></section>
+    <section class="panel"><div class="toolbar"><h2>Временная шкала и события</h2><span class="spacer"></span><select id="eventFilter" aria-label="Фильтр событий"><option value="all">Все события</option><option value="tool">Инструменты</option><option value="model">Модель</option><option value="error">Ошибки и повторы</option><option value="long">Интервалы более 30 с</option></select></div><small>Нажмите событие: справа — разрешённые поля и связанные события вызова. Непарные события остаются видимыми.</small><div class="grid detailgrid"><div><div id="timeline"></div><div class="toolbar"><button id="prev">← Ранее</button><small id="page"></small><button id="next">Позднее →</button></div></div><aside><h2>Детали события / вызова</h2><pre id="details">Выберите событие</pre></aside></div></section>
+    <section class="panel"><h2>Проверки и приёмка</h2><p id="quality" class="muted"></p></section>
+  </section>
+</main>
+<footer>Промпты, ответы и команды не показываются. Нулевая стоимость не означает бесплатность. Нет автоматических советов или управления агентами. Сравнение эффективности отложено до сопоставимой истории.</footer>
+</body>
+</html>

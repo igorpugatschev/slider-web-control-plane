@@ -1,0 +1,41 @@
+{
+  "applicability": [
+    "Ошибка может оставить изменённое состояние или нарушить последующую работу."
+  ],
+  "conflict_ids": [],
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "coverage_criteria": [
+    "async-convergence-recovery"
+  ],
+  "example_ids": [],
+  "freshness": {
+    "normative": true,
+    "reviewed_at": "2026-07-30",
+    "status": "current"
+  },
+  "knowledge_id": "K-KANER-ERROR-RECOVERY",
+  "limitations": [
+    "Не доказывает корректность retry при конкурентных запросах."
+  ],
+  "rejection_conditions": [
+    "Операция чистая и не имеет состояния или побочного эффекта."
+  ],
+  "risk_tags": [
+    "lifecycle"
+  ],
+  "schema_version": 1,
+  "source_refs": [
+    {
+      "locator": "локальный PDF, страницы PDF 32–33, раздел об обработке ошибок и восстановлении",
+      "source_id": "SRC-KANER-FALK-NGUYEN"
+    }
+  ],
+  "statement_ru": "После отказа подтвердить отсутствие частичного изменения и возможность выполнить следующий корректный сценарий.",
+  "technique_ids": [
+    "state-transition-testing"
+  ],
+  "title_ru": "Проверять восстановление после ошибочного действия"
+}

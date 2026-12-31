@@ -1,0 +1,6 @@
+interface:
+  display_name: "QA Frontend Scan"
+  short_description: "Security headers, console errors and broken links scan"
+  default_prompt: "Use $qa-frontend-scan to check the requested frontend surface."
+policy:
+  allow_implicit_invocation: false

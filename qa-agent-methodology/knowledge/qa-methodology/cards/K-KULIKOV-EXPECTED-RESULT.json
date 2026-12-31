@@ -1,0 +1,41 @@
+{
+  "applicability": [
+    "Для действия существует внешний источник ожидаемого поведения."
+  ],
+  "conflict_ids": [],
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "coverage_criteria": [
+    "vertical-user-flow"
+  ],
+  "example_ids": [],
+  "freshness": {
+    "normative": true,
+    "reviewed_at": "2026-07-30",
+    "status": "current"
+  },
+  "knowledge_id": "K-KULIKOV-EXPECTED-RESULT",
+  "limitations": [
+    "Методика помогает оформить oracle, но сама не является product oracle."
+  ],
+  "rejection_conditions": [
+    "Ожидание сформулировано только по фактическому результату текущего запуска."
+  ],
+  "risk_tags": [
+    "oracle-metamorphic"
+  ],
+  "schema_version": 1,
+  "source_refs": [
+    {
+      "locator": "локальный PDF, страницы PDF 116–124, раздел об ожидаемых результатах теста",
+      "source_id": "SRC-KULIKOV-327"
+    }
+  ],
+  "statement_ru": "Ожидание должно быть наблюдаемым и происходить из требования, исходного кода или подтверждённого runtime-контракта.",
+  "technique_ids": [
+    "scenario-testing"
+  ],
+  "title_ru": "Фиксировать проверяемый ожидаемый результат до запуска"
+}

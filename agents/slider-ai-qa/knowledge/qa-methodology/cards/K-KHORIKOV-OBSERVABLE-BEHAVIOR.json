@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "knowledge_id": "K-KHORIKOV-OBSERVABLE-BEHAVIOR",
+  "title_ru": "Проверять наблюдаемое поведение, а не устройство кода",
+  "statement_ru": "Строить assertions вокруг результата, значимого для клиента компонента; не закреплять private methods, внутренние коллекции, порядок внутренних вызовов или конкретное разбиение на классы.",
+  "source_refs": [
+    {
+      "source_id": "SRC-KHORIKOV-UNIT-TESTING",
+      "locator": "локальный PDF, страницы PDF 92–99 и 124–141, главы 4–5"
+    }
+  ],
+  "risk_tags": [
+    "implementation-coupling"
+  ],
+  "technique_ids": [
+    "behavior-based-unit-testing"
+  ],
+  "coverage_criteria": [
+    "observable-result-not-implementation"
+  ],
+  "applicability": [
+    "Результат логики можно наблюдать через публичный контракт компонента."
+  ],
+  "rejection_conditions": [
+    "Проверяемое взаимодействие само является внешним контрактом системы."
+  ],
+  "limitations": [
+    "Публичность метода сама по себе не доказывает, что он представляет наблюдаемое поведение."
+  ],
+  "conflict_ids": [],
+  "freshness": {
+    "status": "current",
+    "normative": true,
+    "reviewed_at": "2026-08-07"
+  },
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "slider_example_ids": []
+}

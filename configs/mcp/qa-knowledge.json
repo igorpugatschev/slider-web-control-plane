@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "server": "qa-knowledge",
+  "purpose": "Repo-owned read-only facade над slider-context, slider-qa-docs и slider-autotests; возвращает нормализованные указатели, а не копию знаний.",
+  "transport": "stdio",
+  "launcher": "scripts/run-qa-knowledge-mcp.sh",
+  "python": ".venv/bin/python",
+  "server_module": "scripts/qa_knowledge_mcp.py",
+  "query_module": "scripts/qa_knowledge_query.py",
+  "tools": [
+    "knowledge_status",
+    "qa_facts_search",
+    "qa_docs_lookup",
+    "autotests_catalog",
+    "knowledge_bundle",
+    "rag_search",
+    "rag_context"
+  ],
+  "telemetry_channel": "qa-knowledge",
+  "network": false,
+  "write_tools": []
+}

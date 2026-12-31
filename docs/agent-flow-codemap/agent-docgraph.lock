@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "source_digest": "d8373bb2f6f6641e94d30ebe7b5ece91f08cb99057ad64111568bd3a8cf9a559",
+  "stats": {
+    "documents": 259,
+    "nodes": 259,
+    "edges": 1320,
+    "broken": 0,
+    "unreachable": 56,
+    "unreachable_required_prompts": 0,
+    "kinds": {
+      "code-path": 510,
+      "link": 263,
+      "mentions-skill": 541,
+      "registry-next": 6
+    }
+  }
+}

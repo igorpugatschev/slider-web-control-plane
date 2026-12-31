@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "envelope_schema": "configs/schemas/prompt-run-envelope.schema.json",
+  "contracts": [
+    {
+      "id": "slider-qa-task-state-v5",
+      "schema": "configs/schemas/slider-qa-task-state.schema.json",
+      "required_payload_fields": [
+        "task",
+        "context_review",
+        "coordination_plan",
+        "requirements",
+        "oracle_decisions",
+        "runs",
+        "verdict"
+      ]
+    },
+    {
+      "id": "coordinated-pilot-v1",
+      "required_payload_fields": [
+        "scope",
+        "task_states",
+        "aggregate_summary"
+      ]
+    },
+    {
+      "id": "aggregate-test-run-v1",
+      "required_payload_fields": [
+        "scope",
+        "environment",
+        "run",
+        "failure_ledger"
+      ]
+    },
+    {
+      "id": "test-triage-v1",
+      "required_payload_fields": [
+        "input_report",
+        "failure_story_ledger",
+        "retest_plan"
+      ]
+    },
+    {
+      "id": "performance-run-v1",
+      "required_payload_fields": [
+        "profile",
+        "readiness",
+        "run",
+        "thresholds",
+        "report"
+      ]
+    },
+    {
+      "id": "performance-triage-v1",
+      "required_payload_fields": [
+        "input_report",
+        "performance_failure_ledger",
+        "retest_profile"
+      ]
+    },
+    {
+      "id": "release-analysis-v1",
+      "required_payload_fields": [
+        "stage_identity",
+        "tasks",
+        "risk_map",
+        "scenario_candidates"
+      ]
+    },
+    {
+      "id": "qa-design-v1",
+      "required_payload_fields": [
+        "task_context",
+        "behavior_model",
+        "test_design",
+        "review_status"
+      ]
+    },
+    {
+      "id": "docs-bootstrap-v1",
+      "required_payload_fields": [
+        "source_inventory",
+        "migration_manifest",
+        "validation"
+      ]
+    },
+    {
+      "id": "released-sync-v1",
+      "required_payload_fields": [
+        "release_evidence",
+        "conversion_ledger",
+        "diagram_impact",
+        "publication"
+      ]
+    },
+    {
+      "id": "runtime-characterization-v1",
+      "required_payload_fields": [
+        "scenario",
+        "environment",
+        "observations",
+        "classification"
+      ]
+    },
+    {
+      "id": "stage-coverage-audit-v1",
+      "required_payload_fields": [
+        "stage_identity",
+        "tasks",
+        "coverage_ledger",
+        "diagram_impact",
+        "gaps"
+      ]
+    },
+    {
+      "id": "verified-audit-v1",
+      "required_payload_fields": [
+        "accepted_baseline",
+        "regression_ledger",
+        "diagram_impact",
+        "findings"
+      ]
+    },
+    {
+      "id": "qa-report-v1",
+      "required_payload_fields": [
+        "period",
+        "mode",
+        "report_path",
+        "typed_gaps"
+      ]
+    }
+  ]
+}

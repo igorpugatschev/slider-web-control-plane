@@ -1,0 +1,41 @@
+{
+  "applicability": [
+    "Прямое ожидаемое значение неизвестно или спорно."
+  ],
+  "conflict_ids": [],
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "coverage_criteria": [
+    "invariant-holds"
+  ],
+  "example_ids": [],
+  "freshness": {
+    "normative": true,
+    "reviewed_at": "2026-07-30",
+    "status": "current"
+  },
+  "knowledge_id": "K-KANER-ORACLE-INDEPENDENT",
+  "limitations": [
+    "Исследовательское наблюдение без relation не подтверждает баг."
+  ],
+  "rejection_conditions": [
+    "Есть точный утверждённый product contract."
+  ],
+  "risk_tags": [
+    "oracle-metamorphic"
+  ],
+  "schema_version": 1,
+  "source_refs": [
+    {
+      "locator": "локальный PDF, страницы PDF 170–176, раздел об ожидаемых результатах и oracle problem",
+      "source_id": "SRC-KANER-FALK-NGUYEN"
+    }
+  ],
+  "statement_ru": "Фактический результат становится verdict только после сравнения с независимым ожиданием, а не с текущей реализацией.",
+  "technique_ids": [
+    "exploratory-charter"
+  ],
+  "title_ru": "Отделять наблюдение от независимого oracle"
+}

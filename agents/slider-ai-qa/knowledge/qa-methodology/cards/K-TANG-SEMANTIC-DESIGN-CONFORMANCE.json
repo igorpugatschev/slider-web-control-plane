@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "knowledge_id": "K-TANG-SEMANTIC-DESIGN-CONFORMANCE",
+  "title_ru": "Проверять существенное соответствие UI макету без pixel-perfect",
+  "statement_ru": "Design oracle проверяет композицию, взаимное расположение, размеры, отступы, типографическую роль, состояния, overlap и overflow; естественные различия raster rendering не являются дефектом, а стабильное заметное нарушение макета является visual regression.",
+  "source_refs": [{"source_id": "SRC-TANG-FRONTEND-2025", "locator": "локальный PDF, страницы PDF 20–27 и разделы о visual testing"}],
+  "risk_tags": ["canvas-geometry", "cross-functional-quality"],
+  "technique_ids": ["scenario-testing"],
+  "coverage_criteria": ["semantic-design-conformance", "stable-visual-region"],
+  "applicability": ["Есть Figma, design system или принятый визуальный baseline."],
+  "rejection_conditions": ["Нет нормативного design oracle либо сравниваются только нестабильные декоративные пиксели."],
+  "limitations": ["Manual review сохраняется, когда автоматическая проверка не может надёжно отличить существенное расхождение от browser rendering noise."],
+  "conflict_ids": [],
+  "freshness": {"status": "current", "normative": true, "reviewed_at": "2026-08-26"},
+  "copyright": {"form": "own-paraphrase", "verbatim_quote": false},
+  "slider_example_ids": []
+}

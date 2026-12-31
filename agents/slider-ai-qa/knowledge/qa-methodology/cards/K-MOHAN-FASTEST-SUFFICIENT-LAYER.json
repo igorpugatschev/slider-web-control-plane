@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "knowledge_id": "K-MOHAN-FASTEST-SUFFICIENT-LAYER",
+  "title_ru": "Размещать проверку на самом быстром достаточном слое",
+  "statement_ru": "Выбирать unit, service, component, UI или E2E по охватываемому риску и необходимому oracle; не переносить проверяемую ниже логику в медленный сквозной тест, а E2E оставлять для реальных межслойных связей.",
+  "source_refs": [
+    {
+      "source_id": "SRC-MOHAN-FULL-STACK-TESTING",
+      "locator": "локальный PDF, страницы PDF 76–84 и 103–122, глава 3"
+    }
+  ],
+  "risk_tags": [
+    "full-stack-layering",
+    "unit-test-value"
+  ],
+  "technique_ids": [
+    "layered-functional-testing"
+  ],
+  "coverage_criteria": [
+    "fastest-sufficient-layer"
+  ],
+  "applicability": [
+    "Для риска доступны несколько уровней автоматизации."
+  ],
+  "rejection_conditions": [
+    "Oracle возможен только через реальный deployed пользовательский путь."
+  ],
+  "limitations": [
+    "Нижний слой не заменяет доказательство интеграции компонентов."
+  ],
+  "conflict_ids": [],
+  "freshness": {
+    "status": "current",
+    "normative": true,
+    "reviewed_at": "2026-08-07"
+  },
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "slider_example_ids": []
+}

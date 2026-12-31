@@ -1,0 +1,41 @@
+{
+  "applicability": [
+    "Интерфейс допускает отмену, неверный порядок или недопустимый ввод."
+  ],
+  "conflict_ids": [],
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "coverage_criteria": [
+    "invalid-transition-coverage"
+  ],
+  "example_ids": [],
+  "freshness": {
+    "normative": true,
+    "reviewed_at": "2026-07-30",
+    "status": "current"
+  },
+  "knowledge_id": "K-SAVIN-NEGATIVE-USER-ACTION",
+  "limitations": [
+    "Нужен отдельный oracle для сообщения об ошибке."
+  ],
+  "rejection_conditions": [
+    "Действие физически и семантически недоступно в этом состоянии."
+  ],
+  "risk_tags": [
+    "lifecycle"
+  ],
+  "schema_version": 1,
+  "source_refs": [
+    {
+      "locator": "локальный PDF, страницы PDF 144 и 158, разделы о негативных проверках",
+      "source_id": "SRC-SAVIN"
+    }
+  ],
+  "statement_ru": "Негативный UI-сценарий должен подтверждать понятный отказ, отсутствие частичного изменения и сохранение работоспособности.",
+  "technique_ids": [
+    "state-transition-testing"
+  ],
+  "title_ru": "Проверять ошибочные и неожиданные действия пользователя"
+}

@@ -1,0 +1,12 @@
+{
+  "method": "POST",
+  "path": "/api/rest_presentation",
+  "routing_constraint": "Frontend использует window.origin. Связь с Flask применима только при маршрутизации этого same-origin пути в указанный backend; deploy/proxy здесь не подтверждены.",
+  "source": {"repository": "slider-web-editor", "node_id": "src_services_api_export_exportpresentation"},
+  "target": {"repository": "flask-slider-webeditor", "node_id": "route_api_route_api_rest_presentation"},
+  "evidence": [
+    {"repository": "slider-web-editor", "file": "src/services/api/export.ts", "contains": ">('/api/rest_presentation', { ...data, id_pres }, jsonHeaders)"},
+    {"repository": "slider-web-editor", "file": "src/services/main.ts", "contains": "baseURL: window.origin"},
+    {"repository": "flask-slider-webeditor", "file": "route/api/route.py", "contains": "@routes_api.route('/api/rest_presentation', methods=['POST'])"}
+  ]
+}

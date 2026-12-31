@@ -1,0 +1,154 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "commands": {
+    "verify": {
+      "description": "Проверить фреймворк или доказательства автотеста карточки",
+      "template": "Примени навык `$verify` управляющего слоя к slider-autotests. Запрос: $ARGUMENTS",
+      "subagent": false
+    }
+  },
+  "experimental": {
+    "todo": true
+  },
+  "instructions": [
+    "docs/agent-context/karpathy-12-rules.md"
+  ],
+  "permission": {
+    "read": "allow",
+    "edit": "allow",
+    "bash": {
+      "*": "allow",
+      "node -e *": "allow"
+    },
+    "glob": "allow",
+    "grep": "allow",
+    "list": "allow",
+    "task": "allow",
+    "external_directory": {
+      "*": "allow"
+    },
+    "webfetch": "allow",
+    "websearch": "allow",
+    "todowrite": "allow",
+    "question": "allow",
+    "lsp": "allow",
+    "skill": "allow"
+  },
+  "providers": {
+    "router-minimax": {
+      "name": "Router · MiniMax M3.1 Flash",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "https://router.slider-ai.ru/v1",
+        "apiKey": "{file:.opencode/llm/minimax.key}"
+      },
+      "models": {
+        "minimax-m3.1-flash": {
+          "modelID": "minimaxai/minimax-m3.1-flash",
+          "name": "MiniMax M3.1 Flash"
+        }
+      }
+    },
+    "router-glm": {
+      "name": "Router · GLM 5.3 Flash",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "https://router.slider-ai.ru/v1",
+        "apiKey": "{file:.opencode/llm/glm.key}"
+      },
+      "models": {
+        "glm-5.3-flash": {
+          "modelID": "z-ai/glm-5.3-flash",
+          "name": "GLM 5.3 Flash"
+        }
+      }
+    },
+    "router-openai": {
+      "name": "Router · OpenAI",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "https://router.slider-ai.ru/v1",
+        "apiKey": "{file:.opencode/llm/openai.key}"
+      },
+      "models": {
+        "gpt-6-sol": {
+          "modelID": "openai/gpt-6-sol",
+          "name": "GPT-6 Sol"
+        },
+        "gpt-6-astra": {
+          "modelID": "openai/gpt-6-astra",
+          "name": "GPT-6 Astra"
+        }
+      }
+    }
+  },
+  "mcp": {
+    "graphify": {
+      "type": "local",
+      "command": [
+        "node",
+        "./scripts/run-graphify-mcp.mjs"
+      ],
+      "enabled": true,
+      "protocol": "legacy",
+      "timeout": 30000
+    },
+    "slider-context": {
+      "type": "local",
+      "command": [
+        "node",
+        "./scripts/run-opencode-project-mcp.mjs",
+        "slider-context"
+      ],
+      "enabled": true
+    },
+    "qa-knowledge": {
+      "type": "local",
+      "command": [
+        "node",
+        "./scripts/run-opencode-project-mcp.mjs",
+        "qa-knowledge"
+      ],
+      "enabled": true
+    },
+    "gitlab": {
+      "type": "remote",
+      "url": "https://mcp.example.internal/gitlab",
+      "enabled": true,
+      "oauth": false,
+      "headers": {
+        "Authorization": "Bearer {file:.opencode/gitlab-token}"
+      }
+    },
+    "playwright": {
+      "type": "local",
+      "command": [
+        "node",
+        "./scripts/run-opencode-project-mcp.mjs",
+        "playwright"
+      ],
+      "enabled": true
+    },
+    "slider-telemetry": {
+      "type": "local",
+      "command": [
+        "node",
+        "./scripts/agent-telemetry-mcp.mjs"
+      ],
+      "enabled": true
+    },
+    "servers": {
+      "agent-desktop": {
+        "type": "local",
+        "command": ["node", "{env:HOME}/.local/share/slider-agent-desktop/run-agent-desktop.mjs", "mcp"]
+      },
+      "e2e": {
+        "type": "local",
+        "command": [
+          "node",
+          "./scripts/run-e2e-mcp.mjs"
+        ]
+      }
+    }
+  }
+}

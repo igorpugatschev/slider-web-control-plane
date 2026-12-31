@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "reference_id": "PPT-REF-08-IMAGE-REPLACE",
+  "category": "image-crop-fit-fill-replace",
+  "title_ru": "Изображение: crop, fit/fill и replace",
+  "entities": ["picture", "placeholder", "shape"],
+  "claims": [{"claim_id": "C01", "text_ru": "Picture хранит geometry и image/crop representation; замена содержимого не тождественна изменению geometry контейнера.", "source_ids": ["SRC-ECMA-376", "SRC-MS-SUPPORT"], "normative": true}],
+  "invariants": [{"invariant_id": "I01", "text_ru": "Intrinsic aspect, container bounds и crop offsets проверяются отдельно.", "source_ids": ["SRC-ECMA-376"]}],
+  "states": [{"state_id": "uncropped-cropped-replaced", "description_ru": "Изображение без crop, с crop либо с заменённым media content.", "source_ids": ["SRC-MS-SUPPORT", "SRC-ECMA-376"]}],
+  "transitions": [{"transition_id": "T01", "description_ru": "Replace image → обновление media content → применимый crop/fit result в прежнем или новом container contract.", "source_ids": ["SRC-MS-SUPPORT", "SRC-ECMA-376"]}],
+  "oracle_chain": {
+    "visible": {"expectation_ru": "Изображение занимает ожидаемую область без непредусмотренной деформации.", "source_ids": ["SRC-MS-SUPPORT"]},
+    "model": {"expectation_ru": "Media identity, bounds и crop data различимы.", "source_ids": ["SRC-ECMA-376"]},
+    "persistence": {"expectation_ru": "Media relationship и crop/geometry сохраняются после reopen.", "source_ids": ["SRC-ECMA-376"]},
+    "pptx_readback": {"expectation_ru": "Read-back подтверждает image relationship, transform и source rectangle.", "source_ids": ["SRC-OPENXML-SDK", "SRC-ECMA-376"]},
+    "runtime": {"expectation_ru": "PowerPoint отображает и позволяет повторно редактировать picture.", "source_ids": ["SRC-MS-SUPPORT"]}
+  },
+  "platform_caveats": [{"caveat_id": "P01", "description_ru": "Команды crop/fit/fill и replace могут иметь разный UI по платформам.", "source_ids": ["SRC-MS-SUPPORT"]}],
+  "slider_mapping": {"status": "CANDIDATE", "notes_ru": "Для Slider отдельно доказать semantics обычной вставки и режима вмещения."}
+}

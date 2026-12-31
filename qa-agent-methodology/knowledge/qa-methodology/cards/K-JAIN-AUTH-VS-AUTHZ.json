@@ -1,0 +1,41 @@
+{
+  "applicability": [
+    "Ресурсы принадлежат пользователям или ролям с разными правами."
+  ],
+  "conflict_ids": [],
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "coverage_criteria": [
+    "auth-ownership-negative-side-effect"
+  ],
+  "example_ids": [],
+  "freshness": {
+    "normative": true,
+    "reviewed_at": "2026-07-30",
+    "status": "current"
+  },
+  "knowledge_id": "K-JAIN-AUTH-VS-AUTHZ",
+  "limitations": [
+    "Admin semantics нельзя предполагать без отдельного контракта."
+  ],
+  "rejection_conditions": [
+    "Endpoint публичен и не использует ownership."
+  ],
+  "risk_tags": [
+    "api-negative-contract"
+  ],
+  "schema_version": 1,
+  "source_refs": [
+    {
+      "locator": "локальный PDF, страницы PDF 40–43, разделы об authentication и authorization",
+      "source_id": "SRC-JAIN-API-2022"
+    }
+  ],
+  "statement_ru": "Валидная identity не доказывает право на ресурс; ownership проверяется отдельными пользователями и отсутствием чужого side effect.",
+  "technique_ids": [
+    "api-contract-testing"
+  ],
+  "title_ru": "Разделять authentication и authorization"
+}

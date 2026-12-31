@@ -1,0 +1,5 @@
+interface:
+  display_name: "Slider QA Completion Validator"
+  short_description: "Validate docs, tests, evidence, gaps, and human gate"
+policy:
+  allow_implicit_invocation: true

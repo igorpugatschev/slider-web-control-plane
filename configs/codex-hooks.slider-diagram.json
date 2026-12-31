@@ -1,0 +1,73 @@
+{
+  "name": "slider-diagram-codex-hook-layer",
+  "version": 2,
+  "language": "ru",
+  "canonicalBranches": {
+    "codexCli": "main",
+    "chartsAutotests": {
+      "mode": "task-branch",
+      "forbiddenPermanentBranches": [
+        "main-charts"
+      ]
+    }
+  },
+  "zones": {
+    "codexCli": {
+      "access": "read-write",
+      "requiredAtPreTask": true
+    },
+    "chartsAutotests": {
+      "access": "full",
+      "requiredAtPreTask": false
+    },
+    "sliderChartsMsOffice": {
+      "access": "read-only-update-only",
+      "requiredAtPreTask": false
+    },
+    "sliderChartsCore": {
+      "access": "read-only-update-only",
+      "requiredAtPreTask": false
+    }
+  },
+  "requiredContextFiles": [
+    "agents/slider-diagram-autotests/README.md",
+    "docs/slider-diagram-autotests/workspace-map.md",
+    "docs/slider-diagram-autotests/qa-process.md",
+    "docs/slider-diagram-autotests/windows-local-setup.md"
+  ],
+  "forbiddenSecretBasenames": [
+    ".env",
+    ".env.local",
+    "auth.json"
+  ],
+  "forbiddenSecretSuffixes": [
+    ".pem",
+    ".key"
+  ],
+  "forbiddenSecretFragments": [
+    "token",
+    "secret"
+  ],
+  "phases": {
+    "pre-task": [
+      "profile-schema",
+      "required-context-exists",
+      "workspace-git-status",
+      "forbidden-secret-files-not-in-status",
+      "forbidden-secret-files-not-staged"
+    ],
+    "pre-edit": [
+      "profile-schema",
+      "path-access-policy"
+    ],
+    "pre-commit": [
+      "profile-schema",
+      "path-access-policy",
+      "forbidden-secret-files-not-staged"
+    ],
+    "post-task": [
+      "workspace-git-status",
+      "artifact-boundary"
+    ]
+  }
+}

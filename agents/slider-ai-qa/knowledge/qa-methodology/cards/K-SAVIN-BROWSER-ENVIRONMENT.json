@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "knowledge_id": "K-SAVIN-BROWSER-ENVIRONMENT",
+  "title_ru": "Фиксировать релевантное browser-окружение воспроизведения",
+  "statement_ru": "Для UI-дефекта сохранить browser, viewport и входной режим только там, где они способны изменить результат.",
+  "source_refs": [
+    {
+      "source_id": "SRC-SAVIN",
+      "locator": "локальный PDF, страницы PDF 100–124, разделы о web-окружении и браузерах"
+    }
+  ],
+  "risk_tags": [
+    "keyboard-accessibility"
+  ],
+  "technique_ids": [
+    "combinatorial-testing"
+  ],
+  "coverage_criteria": [
+    "selected-t-way-coverage"
+  ],
+  "applicability": [
+    "Симптом зависит от браузера, viewport или способа ввода."
+  ],
+  "rejection_conditions": [
+    "Поведение воспроизводится на уровне API независимо от UI-среды."
+  ],
+  "limitations": [
+    "Полное декартово произведение окружений обычно избыточно."
+  ],
+  "conflict_ids": [],
+  "freshness": {
+    "status": "current",
+    "normative": true,
+    "reviewed_at": "2026-07-30"
+  },
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "slider_example_ids": [
+    "EX-KEYBOARD-GROUP-SELECTION"
+  ]
+}

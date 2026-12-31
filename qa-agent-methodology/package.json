@@ -1,0 +1,16 @@
+{
+  "name": "qa-agent-methodology",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Переносимая персональная методологическая база QA-агентов",
+  "type": "module",
+  "scripts": {
+    "test": "node scripts/check-codemap.mjs && node scripts/validate.mjs && node scripts/test-retrieval.mjs && node scripts/test-install.mjs",
+    "codemap:write": "node scripts/check-codemap.mjs --write",
+    "format:lf": "node scripts/normalize-line-endings.mjs",
+    "install:dry": "node scripts/install.mjs --dry-run"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "knowledge_id": "K-TANG-STATE-INTEGRATION",
+  "title_ru": "Проверять согласованность UI state и сохранённой модели",
+  "statement_ru": "После действия сравнить видимое состояние, отправленный mutation и состояние после повторной hydration.",
+  "source_refs": [
+    {
+      "source_id": "SRC-TANG-FRONTEND-2025",
+      "locator": "локальный PDF, страницы PDF 98–101, разделы о state management и integration"
+    }
+  ],
+  "risk_tags": [
+    "persistence"
+  ],
+  "technique_ids": [
+    "state-transition-testing"
+  ],
+  "coverage_criteria": [
+    "persistence-reload-readback"
+  ],
+  "applicability": [
+    "UI хранит локальное состояние и синхронизирует его с сервером."
+  ],
+  "rejection_conditions": [
+    "Изменение временное по контракту и не должно сохраняться."
+  ],
+  "limitations": [
+    "Совпадение UI и запроса не заменяет независимый read-back."
+  ],
+  "conflict_ids": [],
+  "freshness": {
+    "status": "current",
+    "normative": true,
+    "reviewed_at": "2026-07-30"
+  },
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "slider_example_ids": [
+    "EX-PERSISTENCE-GROUP-TEXT"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "knowledge_id": "K-KANER-ERROR-RECOVERY",
+  "title_ru": "Проверять восстановление после ошибочного действия",
+  "statement_ru": "После отказа подтвердить отсутствие частичного изменения и возможность выполнить следующий корректный сценарий.",
+  "source_refs": [
+    {
+      "source_id": "SRC-KANER-FALK-NGUYEN",
+      "locator": "локальный PDF, страницы PDF 32–33, раздел об обработке ошибок и восстановлении"
+    }
+  ],
+  "risk_tags": [
+    "lifecycle"
+  ],
+  "technique_ids": [
+    "state-transition-testing"
+  ],
+  "coverage_criteria": [
+    "async-convergence-recovery"
+  ],
+  "applicability": [
+    "Ошибка может оставить изменённое состояние или нарушить последующую работу."
+  ],
+  "rejection_conditions": [
+    "Операция чистая и не имеет состояния или побочного эффекта."
+  ],
+  "limitations": [
+    "Не доказывает корректность retry при конкурентных запросах."
+  ],
+  "conflict_ids": [],
+  "freshness": {
+    "status": "current",
+    "normative": true,
+    "reviewed_at": "2026-07-30"
+  },
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "slider_example_ids": [
+    "EX-LIFECYCLE-TEMPLATE-INSTRUCTION"
+  ]
+}

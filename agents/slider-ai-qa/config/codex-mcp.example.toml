@@ -1,0 +1,31 @@
+# Пример MCP-настроек для Codex CLI.
+# Переносите в ~/.codex/config.toml только если серверов там еще нет.
+# Это пример, не источник истины для текущей машины.
+# Перед копированием проверьте существующий ~/.codex/config.toml и не дублируйте MCP servers.
+
+[mcp_servers.chrome-devtools-headless]
+command = "npx"
+args = [
+  "-y",
+  "chrome-devtools-mcp@latest",
+  "--headless",
+  "--isolated",
+  "--viewport=1920x1080",
+  "--accept-insecure-certs",
+  "--usage-statistics=false",
+]
+
+[mcp_servers.chrome-devtools-headless.env]
+CHROME_DEVTOOLS_MCP_NO_UPDATE_CHECKS = ""
+
+[mcp_servers.chrome-devtools-live]
+command = "npx"
+args = [
+  "-y",
+  "chrome-devtools-mcp@latest",
+  "--autoConnect",
+  "--usage-statistics=false",
+]
+
+[mcp_servers.chrome-devtools-live.env]
+CHROME_DEVTOOLS_MCP_NO_UPDATE_CHECKS = ""

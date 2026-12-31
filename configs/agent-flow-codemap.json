@@ -1,0 +1,1153 @@
+{
+  "schema_version": 2,
+  "title": "Slider AI QA control-plane codemap",
+  "scope": "Настройки, навыки, источники контекста и основной QA-цикл от выбора клиента до delivery",
+  "coverage_contract": {
+    "mode": "primary-flow-plus-full-skill-inventory",
+    "authority": "REQUIRED_CORE_* constants in scripts/generate-agent-flow-codemap.mjs"
+  },
+  "nodes": [
+    {
+      "id": "governance",
+      "type": "policy",
+      "label": "Правила репозитория",
+      "path": "AGENTS.md",
+      "locator": "## Навыки (Skills)",
+      "critical": true,
+      "tests": [
+        "scripts/check-agent-prompt-regression.js"
+      ],
+      "test_evidence": {
+        "path": "scripts/tests/test-agent-flow-codemap.mjs",
+        "locator": "node:governance"
+      }
+    },
+    {
+      "id": "execution-policy",
+      "type": "policy",
+      "label": "Модельно-нейтральное исполнение",
+      "path": "docs/agent-execution-policy.md",
+      "locator": "## Общий контракт",
+      "critical": true,
+      "tests": [
+        "scripts/tests/test-agent-execution-policy.mjs"
+      ],
+      "test_evidence": {
+        "path": "scripts/tests/test-agent-flow-codemap.mjs",
+        "locator": "node:execution-policy"
+      }
+    },
+    {
+      "id": "skills-manifest",
+      "type": "config",
+      "label": "Манифест навыков и зависимостей",
+      "path": "configs/skills-manifest.json",
+      "locator": "\"skills\"",
+      "critical": true,
+      "tests": [
+        "scripts/tests/test-agent-prompt-regression.mjs"
+      ],
+      "test_evidence": {
+        "path": "scripts/tests/test-agent-flow-codemap.mjs",
+        "locator": "node:skills-manifest"
+      }
+    },
+    {
+      "id": "skill-router",
+      "type": "router",
+      "label": "Маршрутизатор навыков",
+      "path": "configs/codex-skill-router.directions.json",
+      "locator": "\"maxSuggestions\": 8",
+      "critical": true,
+      "tests": [
+        "scripts/tests/test_codex_skill_router.py"
+      ],
+      "test_evidence": {
+        "path": "scripts/tests/test-agent-flow-codemap.mjs",
+        "locator": "node:skill-router"
+      }
+    },
+    {
+      "id": "graphify-first",
+      "type": "skill",
+      "label": "Graphify-first source context",
+      "skill": "graphify-first",
+      "path": "agents/slider-ai-qa/skills/graphify-first/SKILL.md",
+      "locator": "# Graphify First",
+      "critical": true,
+      "tests": [
+        "scripts/tests/test-agent-prompt-regression.mjs"
+      ],
+      "test_evidence": {
+        "path": "scripts/tests/test-agent-flow-codemap.mjs",
+        "locator": "node:graphify-first"
+      }
+    },
+    {
+      "id": "intake-channels",
+      "type": "contract",
+      "label": "Bitrix, Figma и Yandex Wiki",
+      "path": "agents/slider-ai-qa/references/intake-channel-matrix.md",
+      "locator": "# Матрица intake-каналов и возможностей клиента",
+      "critical": true,
+      "tests": [
+        "scripts/tests/test-agent-prompt-regression.mjs"
+      ],
+      "test_evidence": {
+        "path": "scripts/tests/test-agent-flow-codemap.mjs",
+        "locator": "node:intake-channels"
+      }
+    },
+    {
+      "id": "full-cycle-prompt",
+      "type": "prompt",
+      "label": "Полный QA-цикл",
+      "path": "agents/slider-ai-qa/prompts/slider-qa-task-full-cycle.md",
+      "locator": "## Единое состояние и переходы фаз",
+      "critical": true,
+      "tests": [
+        "scripts/tests/test-agent-prompt-regression.mjs"
+      ],
+      "test_evidence": {
+        "path": "scripts/tests/test-agent-flow-codemap.mjs",
+        "locator": "node:full-cycle-prompt"
+      }
+    },
+    {
+      "id": "context-engineering",
+      "type": "skill",
+      "label": "Context gate",
+      "skill": "context-engineering",
+      "path": "agents/slider-ai-qa/skills/context-engineering/SKILL.md",
+      "locator": "# Context Engineering",
+      "critical": true,
+      "tests": [
+        "scripts/tests/test-agent-prompt-regression.mjs"
+      ],
+      "test_evidence": {
+        "path": "scripts/tests/test-agent-flow-codemap.mjs",
+        "locator": "node:context-engineering"
+      }
+    },
+    {
+      "id": "slider-qa-loop",
+      "type": "skill",
+      "label": "Основная QA-петля",
+      "skill": "slider-qa-loop",
+      "path": "agents/slider-ai-qa/skills/slider-qa-loop/SKILL.md",
+      "locator": "## Доказательный QA-цикл",
+      "critical": true,
+      "tests": [
+        "scripts/tests/test-slider-qa-task-state.mjs",
+        "scripts/tests/test-slider-qa-gate-status.mjs"
+      ],
+      "test_evidence": {
+        "path": "scripts/tests/test-agent-flow-codemap.mjs",
+        "locator": "node:slider-qa-loop"
+      }
+    },
+    {
+      "id": "scope-orchestration",
+      "type": "phase",
+      "label": "Последовательная очередь карточек",
+      "path": "agents/slider-ai-qa/skills/slider-qa-loop/SKILL.md",
+      "locator": "Карточки Битрикс выполнять последовательно",
+      "critical": true,
+      "tests": [
+        "scripts/tests/test-agent-prompt-regression.mjs"
+      ],
+      "test_evidence": {
+        "path": "scripts/tests/test-agent-flow-codemap.mjs",
+        "locator": "node:scope-orchestration"
+      }
+    },
+    {
+      "id": "qa-run-preparation",
+      "type": "phase",
+      "label": "QA_RUN_PREPARATION",
+      "path": "agents/slider-ai-qa/skills/slider-qa-loop/SKILL.md",
+      "locator": "## Фаза 0. QA_RUN_PREPARATION",
+      "critical": true,
+      "tests": [
+        "scripts/tests/test-slider-qa-task-state.mjs",
+        "scripts/tests/test-slider-qa-gate-status.mjs"
+      ],
+      "test_evidence": {
+        "path": "scripts/tests/test-agent-flow-codemap.mjs",
+        "locator": "node:qa-run-preparation"
+      }
+    },
+    {
+      "id": "api-testing",
+      "type": "skill",
+      "label": "API automation",
+      "skill": "slider-api-testing",
+      "path": "agents/slider-ai-qa/skills/slider-api-testing/SKILL.md",
+      "locator": "## Рабочий процесс",
+      "critical": false,
+      "tests": [
+        "scripts/tests/test-agent-prompt-regression.mjs"
+      ]
+    },
+    {
+      "id": "ui-testing",
+      "type": "skill",
+      "label": "UI automation",
+      "skill": "slider-ui-testing",
+      "path": "agents/slider-ai-qa/skills/slider-ui-testing/SKILL.md",
+      "locator": "## Фазы тестирования",
+      "critical": false,
+      "tests": [
+        "scripts/tests/test-agent-prompt-regression.mjs"
+      ]
+    },
+    {
+      "id": "browser-evidence",
+      "type": "skill",
+      "label": "Browser evidence",
+      "skill": "browser-runtime-evidence",
+      "path": "agents/slider-ai-qa/skills/browser-runtime-evidence/SKILL.md",
+      "locator": "# Browser runtime evidence",
+      "critical": false,
+      "tests": [
+        "scripts/tests/test-agent-prompt-regression.mjs"
+      ]
+    },
+    {
+      "id": "fixture-registry",
+      "type": "test-data",
+      "label": "Пул постоянных QA-фикстур",
+      "path": "agents/slider-ai-qa/skills/slider-ui-testing/SKILL.md",
+      "locator": "## Постоянный пул презентаций и шаблонов",
+      "critical": false,
+      "tests": [
+        "../slider-autotests/framework_tests/test_qa_fixture_registry.py"
+      ]
+    },
+    {
+      "id": "task-state-contract",
+      "type": "contract",
+      "label": "Состояние QA-задачи",
+      "path": "agents/slider-ai-qa/references/slider-qa-task-state.md",
+      "locator": "## Фазы",
+      "critical": true,
+      "tests": [
+        "scripts/tests/test-slider-qa-task-state.mjs",
+        "scripts/tests/test-slider-qa-gate-status.mjs"
+      ],
+      "test_evidence": {
+        "path": "scripts/tests/test-agent-flow-codemap.mjs",
+        "locator": "node:task-state-contract"
+      }
+    },
+    {
+      "id": "state-validator",
+      "type": "validator",
+      "label": "State gate",
+      "path": "scripts/validate-slider-qa-task-state.mjs",
+      "locator": "export function validateTaskState",
+      "critical": true,
+      "tests": [
+        "scripts/tests/test-slider-qa-task-state.mjs",
+        "scripts/tests/test-slider-qa-gate-status.mjs"
+      ],
+      "test_evidence": {
+        "path": "scripts/tests/test-agent-flow-codemap.mjs",
+        "locator": "node:state-validator"
+      }
+    },
+    {
+      "id": "completion-validator",
+      "type": "skill",
+      "label": "Completion gate",
+      "skill": "qa-task-completion-validator",
+      "path": "agents/slider-ai-qa/skills/qa-task-completion-validator/SKILL.md",
+      "locator": "# QA Task Completion Validator",
+      "critical": true,
+      "tests": [
+        "scripts/tests/test-agent-prompt-regression.mjs"
+      ],
+      "test_evidence": {
+        "path": "scripts/tests/test-agent-flow-codemap.mjs",
+        "locator": "node:completion-validator"
+      }
+    },
+    {
+      "id": "agent-layer-gate",
+      "type": "validator",
+      "label": "Agent-layer smoke",
+      "path": "scripts/check-agent-layer.sh",
+      "locator": "AGENT LAYER SMOKE: PASS",
+      "critical": true,
+      "tests": [
+        "scripts/tests/test-agent-prompt-regression.mjs"
+      ],
+      "test_evidence": {
+        "path": "scripts/tests/test-agent-flow-codemap.mjs",
+        "locator": "node:agent-layer-gate"
+      }
+    },
+    {
+      "id": "skill-review",
+      "type": "skill",
+      "label": "Ретроспектива инструментария",
+      "skill": "skill-review-loop",
+      "path": "agents/slider-ai-qa/skills/skill-review-loop/SKILL.md",
+      "locator": "# Skill Review Loop",
+      "critical": false,
+      "tests": [
+        "scripts/tests/test-agent-prompt-regression.mjs"
+      ]
+    },
+    {
+      "id": "knowledge-promotion",
+      "type": "contract",
+      "label": "Продвижение reusable knowledge",
+      "path": "agents/slider-ai-qa/references/knowledge-promotion-contract.md",
+      "locator": "# Контракт продвижения reusable knowledge",
+      "critical": true,
+      "tests": [
+        "scripts/tests/test-slider-qa-task-state.mjs",
+        "scripts/check-agent-prompt-regression.js"
+      ],
+      "test_evidence": {
+        "path": "scripts/tests/test-agent-flow-codemap.mjs",
+        "locator": "node:knowledge-promotion"
+      }
+    },
+    {
+      "id": "deployment-gate",
+      "type": "gate",
+      "label": "Stage merge и deployment",
+      "path": "agents/slider-ai-qa/skills/slider-qa-loop/SKILL.md",
+      "locator": "## Входное условие: подготовка пользователя",
+      "critical": true,
+      "tests": [
+        "scripts/tests/test-slider-qa-task-state.mjs"
+      ],
+      "test_evidence": {
+        "path": "scripts/tests/test-agent-flow-codemap.mjs",
+        "locator": "node:deployment-gate"
+      }
+    },
+    {
+      "id": "test-design",
+      "type": "skill",
+      "label": "Risk-based test design",
+      "skill": "slider-test-design",
+      "path": "agents/slider-ai-qa/skills/slider-test-design/SKILL.md",
+      "locator": "# Slider AI Test Design",
+      "critical": true,
+      "tests": [
+        "scripts/tests/test-agent-prompt-regression.mjs"
+      ],
+      "test_evidence": {
+        "path": "scripts/tests/test-agent-flow-codemap.mjs",
+        "locator": "node:test-design"
+      }
+    },
+    {
+      "id": "aggregate-run",
+      "type": "phase",
+      "label": "Сводка актуальных результатов",
+      "path": "agents/slider-ai-qa/skills/slider-qa-loop/SKILL.md",
+      "locator": "сведи актуальные результаты по сценариям и профилям",
+      "critical": true,
+      "tests": [
+        "scripts/tests/test-slider-qa-task-state.mjs"
+      ],
+      "test_evidence": {
+        "path": "scripts/tests/test-agent-flow-codemap.mjs",
+        "locator": "node:aggregate-run"
+      }
+    },
+    {
+      "id": "product-verdict",
+      "type": "phase",
+      "label": "Product verdict",
+      "path": "agents/slider-ai-qa/skills/slider-qa-loop/SKILL.md",
+      "locator": "## Фаза 4. VERDICT + DELTA",
+      "critical": true,
+      "tests": [
+        "scripts/tests/test-slider-qa-task-state.mjs"
+      ],
+      "test_evidence": {
+        "path": "scripts/tests/test-agent-flow-codemap.mjs",
+        "locator": "node:product-verdict"
+      }
+    },
+    {
+      "id": "approval-gate",
+      "type": "gate",
+      "label": "Acceptance и delivery approvals",
+      "path": "agents/slider-ai-qa/references/slider-qa-task-state.md",
+      "locator": "## Разрешения и delivery",
+      "critical": true,
+      "tests": [
+        "scripts/tests/test-slider-qa-task-state.mjs"
+      ],
+      "test_evidence": {
+        "path": "scripts/tests/test-agent-flow-codemap.mjs",
+        "locator": "node:approval-gate"
+      }
+    },
+    {
+      "id": "git-delivery",
+      "type": "phase",
+      "label": "Commit, merge, push и закрытие ветки",
+      "path": "AGENTS.md",
+      "locator": "После явной приёмки задачи закройте её task-ветку",
+      "critical": true,
+      "tests": [
+        "scripts/tests/test-agent-prompt-regression.mjs"
+      ],
+      "test_evidence": {
+        "path": "scripts/tests/test-agent-flow-codemap.mjs",
+        "locator": "node:git-delivery"
+      }
+    },
+    {
+      "id": "docs-publication",
+      "type": "phase",
+      "label": "Публикация принятой QA-базы",
+      "path": "AGENTS.md",
+      "locator": "В `slider-qa-docs` готовьте публикацию в ветке задачи",
+      "critical": true,
+      "tests": [
+        "scripts/tests/test-agent-prompt-regression.mjs"
+      ],
+      "test_evidence": {
+        "path": "scripts/tests/test-agent-flow-codemap.mjs",
+        "locator": "node:docs-publication"
+      }
+    },
+    {
+      "id": "artifact-cleanup",
+      "type": "gate",
+      "label": "Artifact cleanup",
+      "path": "AGENTS.md",
+      "locator": "Перед завершением нетривиальной задачи заполните `artifact_cleanup`",
+      "critical": true,
+      "tests": [
+        "scripts/tests/test-agent-prompt-regression.mjs"
+      ],
+      "test_evidence": {
+        "path": "scripts/tests/test-agent-flow-codemap.mjs",
+        "locator": "node:artifact-cleanup"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "execution-policy",
+      "to": "governance",
+      "type": "constrains",
+      "evidence": {
+        "path": "docs/agent-execution-policy.md",
+        "locator": "Основной клиент и модель выбираются пользователем"
+      }
+    },
+    {
+      "from": "governance",
+      "to": "skills-manifest",
+      "type": "governs",
+      "evidence": {
+        "path": "AGENTS.md",
+        "locator": "configs/skills-manifest.json"
+      }
+    },
+    {
+      "from": "governance",
+      "to": "skill-router",
+      "type": "governs",
+      "evidence": {
+        "path": "AGENTS.md",
+        "locator": "configs/codex-skill-router.directions.json"
+      }
+    },
+    {
+      "from": "skills-manifest",
+      "to": "skill-router",
+      "type": "declares_dependencies_for",
+      "evidence": {
+        "path": "AGENTS.md",
+        "locator": "Применимость навыка"
+      }
+    },
+    {
+      "from": "skill-router",
+      "to": "graphify-first",
+      "type": "always_routes_to",
+      "evidence": {
+        "path": "configs/codex-skill-router.directions.json",
+        "locator": "graphify-first"
+      }
+    },
+    {
+      "from": "skill-router",
+      "to": "context-engineering",
+      "type": "routes_to",
+      "evidence": {
+        "path": "configs/codex-skill-router.directions.json",
+        "locator": "для нетривиальных Slider AI QA/SDET задач сначала Graphify, Context7, AGENTS.md и fallback reason"
+      }
+    },
+    {
+      "from": "context-engineering",
+      "to": "graphify-first",
+      "type": "requires",
+      "evidence": {
+        "path": "agents/slider-ai-qa/skills/graphify-first/SKILL.md",
+        "locator": "`context-engineering` использует этот навык"
+      }
+    },
+    {
+      "from": "slider-qa-loop",
+      "to": "intake-channels",
+      "type": "uses",
+      "evidence": {
+        "path": "agents/slider-ai-qa/skills/slider-qa-loop/SKILL.md",
+        "locator": "../../references/intake-channel-matrix.md"
+      }
+    },
+    {
+      "from": "full-cycle-prompt",
+      "to": "slider-qa-loop",
+      "type": "invokes",
+      "evidence": {
+        "path": "agents/slider-ai-qa/prompts/slider-qa-task-full-cycle.md",
+        "locator": "Используй `$slider-qa-loop` для одной или нескольких задач Slider AI"
+      }
+    },
+    {
+      "from": "slider-qa-loop",
+      "to": "context-engineering",
+      "type": "requires",
+      "evidence": {
+        "path": "agents/slider-ai-qa/skills/slider-qa-loop/SKILL.md",
+        "locator": "context-engineering"
+      }
+    },
+    {
+      "from": "slider-qa-loop",
+      "to": "qa-run-preparation",
+      "type": "transitions_to",
+      "evidence": {
+        "path": "agents/slider-ai-qa/skills/slider-qa-loop/SKILL.md",
+        "locator": "## Фаза 0. QA_RUN_PREPARATION"
+      }
+    },
+    {
+      "from": "slider-qa-loop",
+      "to": "scope-orchestration",
+      "type": "orders_tasks",
+      "evidence": {
+        "path": "agents/slider-ai-qa/skills/slider-qa-loop/SKILL.md",
+        "locator": "Карточки Битрикс выполнять последовательно"
+      }
+    },
+    {
+      "from": "scope-orchestration",
+      "to": "qa-run-preparation",
+      "type": "requires",
+      "evidence": {
+        "path": "agents/slider-ai-qa/skills/slider-qa-loop/SKILL.md",
+        "locator": "Подготовка запуска: context gate, ветка задачи, SHA и receipt."
+      }
+    },
+    {
+      "from": "qa-run-preparation",
+      "to": "task-state-contract",
+      "type": "produces",
+      "evidence": {
+        "path": "agents/slider-ai-qa/references/slider-qa-task-state.md",
+        "locator": "До runtime обязательны CONFIRMED merge, preparation CURRENT с evidence_ref"
+      }
+    },
+    {
+      "from": "slider-qa-loop",
+      "to": "api-testing",
+      "type": "invokes",
+      "evidence": {
+        "path": "agents/slider-ai-qa/skills/slider-qa-loop/SKILL.md",
+        "locator": "slider-api-testing"
+      }
+    },
+    {
+      "from": "slider-qa-loop",
+      "to": "ui-testing",
+      "type": "invokes",
+      "evidence": {
+        "path": "agents/slider-ai-qa/skills/slider-qa-loop/SKILL.md",
+        "locator": "slider-ui-testing"
+      }
+    },
+    {
+      "from": "browser-evidence",
+      "to": "ui-testing",
+      "type": "delegates_permanent_coverage",
+      "evidence": {
+        "path": "agents/slider-ai-qa/skills/browser-runtime-evidence/SKILL.md",
+        "locator": "slider-ui-testing"
+      }
+    },
+    {
+      "from": "ui-testing",
+      "to": "fixture-registry",
+      "type": "uses",
+      "evidence": {
+        "path": "agents/slider-ai-qa/skills/slider-ui-testing/SKILL.md",
+        "locator": "qa_fixture_registry.yaml"
+      }
+    },
+    {
+      "from": "task-state-contract",
+      "to": "state-validator",
+      "type": "validated_by",
+      "evidence": {
+        "path": "agents/slider-ai-qa/references/slider-qa-task-state.md",
+        "locator": "validate-slider-qa-task-state.mjs"
+      }
+    },
+    {
+      "from": "skill-router",
+      "to": "completion-validator",
+      "type": "routes_to",
+      "evidence": {
+        "path": "configs/codex-skill-router.directions.json",
+        "locator": "финальный gate перед acceptance и delivery"
+      }
+    },
+    {
+      "from": "completion-validator",
+      "to": "state-validator",
+      "type": "uses",
+      "evidence": {
+        "path": "agents/slider-ai-qa/skills/qa-task-completion-validator/SKILL.md",
+        "locator": "validate-slider-qa-task-state.mjs"
+      }
+    },
+    {
+      "from": "state-validator",
+      "to": "agent-layer-gate",
+      "type": "executed_by",
+      "evidence": {
+        "path": "scripts/check-agent-layer.sh",
+        "locator": "test-slider-qa-task-state.mjs"
+      }
+    },
+    {
+      "from": "governance",
+      "to": "skill-review",
+      "type": "requires_retrospective",
+      "evidence": {
+        "path": "AGENTS.md",
+        "locator": "В конце работы подведи ретроспективно, что пошло не по плану"
+      }
+    }
+  ],
+  "flows": [
+    {
+      "id": "client-initialization",
+      "label": "Инициализация выбранного клиента",
+      "stages": [
+        {
+          "kind": "sequence",
+          "node": "execution-policy"
+        },
+        {
+          "kind": "sequence",
+          "node": "governance"
+        },
+        {
+          "kind": "sequence",
+          "node": "skills-manifest"
+        },
+        {
+          "kind": "sequence",
+          "node": "skill-router"
+        },
+        {
+          "kind": "gate",
+          "node": "graphify-first",
+          "condition": "source intelligence нужен для задачи"
+        },
+        {
+          "kind": "gate",
+          "node": "agent-layer-gate",
+          "condition": "клиент и управляющий слой подготовлены"
+        }
+      ],
+      "transitions": [
+        {
+          "from": "execution-policy",
+          "to": "governance",
+          "type": "required",
+          "evidence": {
+            "path": "docs/agent-execution-policy.md",
+            "locator": "Основной клиент и модель выбираются пользователем"
+          }
+        },
+        {
+          "from": "governance",
+          "to": "skills-manifest",
+          "type": "required",
+          "evidence": {
+            "path": "AGENTS.md",
+            "locator": "`configs/skills-manifest.json`: обязательность явного вызова"
+          }
+        },
+        {
+          "from": "skills-manifest",
+          "to": "skill-router",
+          "type": "required",
+          "evidence": {
+            "path": "AGENTS.md",
+            "locator": "Применимость навыка — какой навык нужен на каком шаге"
+          }
+        },
+        {
+          "from": "skill-router",
+          "to": "graphify-first",
+          "type": "required",
+          "evidence": {
+            "path": "configs/codex-skill-router.directions.json",
+            "locator": "source intelligence — сначала локальный Graphify"
+          }
+        },
+        {
+          "from": "graphify-first",
+          "to": "agent-layer-gate",
+          "type": "required",
+          "evidence": {
+            "path": "scripts/check-agent-layer.sh",
+            "locator": "test-agent-flow-codemap.mjs"
+          }
+        }
+      ],
+      "outcome": "Делегирование только native subagents; OpenCode по прямому указанию пользователя"
+    },
+    {
+      "id": "context-review",
+      "label": "Контекст до runtime",
+      "stages": [
+        {
+          "kind": "sequence",
+          "node": "full-cycle-prompt"
+        },
+        {
+          "kind": "sequence",
+          "node": "slider-qa-loop"
+        },
+        {
+          "kind": "gate",
+          "node": "context-engineering",
+          "condition": "задача нетривиальна"
+        },
+        {
+          "kind": "gate",
+          "node": "graphify-first",
+          "condition": "нужна source intelligence"
+        },
+        {
+          "kind": "sequence",
+          "node": "intake-channels"
+        },
+        {
+          "kind": "sequence",
+          "node": "task-state-contract"
+        },
+        {
+          "kind": "gate",
+          "node": "state-validator",
+          "condition": "context-review подготовлен к согласованию"
+        }
+      ],
+      "transitions": [
+        {
+          "from": "full-cycle-prompt",
+          "to": "slider-qa-loop",
+          "type": "required",
+          "evidence": {
+            "path": "agents/slider-ai-qa/prompts/slider-qa-task-full-cycle.md",
+            "locator": "Используй `$slider-qa-loop`"
+          }
+        },
+        {
+          "from": "slider-qa-loop",
+          "to": "context-engineering",
+          "type": "required",
+          "evidence": {
+            "path": "agents/slider-ai-qa/skills/slider-qa-loop/SKILL.md",
+            "locator": "context-engineering\n→ slider-test-design"
+          }
+        },
+        {
+          "from": "context-engineering",
+          "to": "graphify-first",
+          "type": "required",
+          "evidence": {
+            "path": "agents/slider-ai-qa/skills/graphify-first/SKILL.md",
+            "locator": "`context-engineering` использует этот навык"
+          }
+        },
+        {
+          "from": "graphify-first",
+          "to": "intake-channels",
+          "type": "required",
+          "evidence": {
+            "path": "agents/slider-ai-qa/skills/slider-qa-loop/SKILL.md",
+            "locator": "Матрица каналов — `../../references/intake-channel-matrix.md`"
+          }
+        },
+        {
+          "from": "intake-channels",
+          "to": "task-state-contract",
+          "type": "required",
+          "evidence": {
+            "path": "agents/slider-ai-qa/references/intake-channel-matrix.md",
+            "locator": "Выбранный канал и основание фиксируются в state"
+          }
+        },
+        {
+          "from": "task-state-contract",
+          "to": "state-validator",
+          "type": "required",
+          "evidence": {
+            "path": "agents/slider-ai-qa/references/slider-qa-task-state.md",
+            "locator": "validate-slider-qa-task-state.mjs"
+          }
+        }
+      ],
+      "outcome": "CONTEXT_REVIEW_READY или точный typed blocker"
+    },
+    {
+      "id": "testing",
+      "label": "Полный testing scope",
+      "stages": [
+        {
+          "kind": "gate",
+          "node": "deployment-gate",
+          "condition": "stage merge и deployment подтверждены"
+        },
+        {
+          "kind": "sequence",
+          "node": "scope-orchestration"
+        },
+        {
+          "kind": "sequence",
+          "node": "qa-run-preparation"
+        },
+        {
+          "kind": "sequence",
+          "node": "test-design"
+        },
+        {
+          "kind": "one_of",
+          "nodes": [
+            "api-testing",
+            "ui-testing"
+          ],
+          "condition": "выбран fastest sufficient layer по риску"
+        },
+        {
+          "kind": "optional",
+          "node": "browser-evidence",
+          "condition": "применим UI/browser runtime"
+        },
+        {
+          "kind": "sequence",
+          "node": "aggregate-run"
+        },
+        {
+          "kind": "sequence",
+          "node": "product-verdict"
+        },
+        {
+          "kind": "sequence",
+          "node": "task-state-contract"
+        },
+        {
+          "kind": "gate",
+          "node": "state-validator",
+          "condition": "verdict terminal и согласован"
+        }
+      ],
+      "transitions": [
+        {
+          "from": "deployment-gate",
+          "to": "scope-orchestration",
+          "type": "required",
+          "evidence": {
+            "path": "agents/slider-ai-qa/skills/slider-qa-loop/SKILL.md",
+            "locator": "Сначала проверь deploy_source: branch требует frozen SHA и deploy receipt;"
+          }
+        },
+        {
+          "from": "scope-orchestration",
+          "to": "qa-run-preparation",
+          "type": "required",
+          "evidence": {
+            "path": "agents/slider-ai-qa/skills/slider-qa-loop/SKILL.md",
+            "locator": "Подготовка запуска: context gate, ветка задачи, SHA и receipt."
+          }
+        },
+        {
+          "from": "qa-run-preparation",
+          "to": "test-design",
+          "type": "required",
+          "evidence": {
+            "path": "agents/slider-ai-qa/skills/slider-qa-loop/SKILL.md",
+            "locator": "## Фаза 2. МОДЕЛЬ ПОВЕДЕНИЯ + НАБЛЮДЕНИЕ + ГИПОТЕЗА + TEST DESIGN"
+          }
+        },
+        {
+          "from": "test-design",
+          "to": "api-testing",
+          "type": "conditional",
+          "evidence": {
+            "path": "agents/slider-ai-qa/skills/slider-qa-loop/SKILL.md",
+            "locator": "slider-api-testing ИЛИ slider-ui-testing"
+          }
+        },
+        {
+          "from": "test-design",
+          "to": "ui-testing",
+          "type": "conditional",
+          "evidence": {
+            "path": "agents/slider-ai-qa/skills/slider-qa-loop/SKILL.md",
+            "locator": "Для каждого применимого класса выбрать техники по риску"
+          }
+        },
+        {
+          "from": "ui-testing",
+          "to": "browser-evidence",
+          "type": "conditional",
+          "evidence": {
+            "path": "agents/slider-ai-qa/skills/browser-runtime-evidence/SKILL.md",
+            "locator": "# Browser runtime evidence"
+          }
+        },
+        {
+          "from": "api-testing",
+          "to": "aggregate-run",
+          "type": "conditional",
+          "evidence": {
+            "path": "agents/slider-ai-qa/skills/slider-qa-loop/SKILL.md",
+            "locator": "сведи актуальные результаты по сценариям и профилям"
+          }
+        },
+        {
+          "from": "ui-testing",
+          "to": "aggregate-run",
+          "type": "conditional",
+          "evidence": {
+            "path": "agents/slider-ai-qa/skills/slider-qa-loop/SKILL.md",
+            "locator": "сведи актуальные результаты по сценариям и профилям"
+          }
+        },
+        {
+          "from": "browser-evidence",
+          "to": "aggregate-run",
+          "type": "conditional",
+          "evidence": {
+            "path": "agents/slider-ai-qa/skills/slider-qa-loop/SKILL.md",
+            "locator": "Повторяй только недостающее и затронутое"
+          }
+        },
+        {
+          "from": "aggregate-run",
+          "to": "product-verdict",
+          "type": "required",
+          "evidence": {
+            "path": "agents/slider-ai-qa/skills/slider-qa-loop/SKILL.md",
+            "locator": "## Фаза 4. VERDICT + DELTA"
+          }
+        },
+        {
+          "from": "product-verdict",
+          "to": "task-state-contract",
+          "type": "required",
+          "evidence": {
+            "path": "agents/slider-ai-qa/references/slider-qa-task-state.md",
+            "locator": "## Статус пользователю"
+          }
+        },
+        {
+          "from": "task-state-contract",
+          "to": "state-validator",
+          "type": "required",
+          "evidence": {
+            "path": "scripts/validate-slider-qa-task-state.mjs",
+            "locator": "export function validateTaskState"
+          }
+        }
+      ],
+      "outcome": "Функциональное заключение по каждой задаче и передача пакета после проверки интеграции"
+    },
+    {
+      "id": "acceptance-delivery",
+      "label": "Приёмка и доставка",
+      "stages": [
+        {
+          "kind": "sequence",
+          "node": "product-verdict"
+        },
+        {
+          "kind": "gate",
+          "node": "approval-gate",
+          "condition": "PASS и действующее разрешение"
+        },
+        {
+          "kind": "gate",
+          "node": "completion-validator",
+          "condition": "обязательные проверки завершены"
+        },
+        {
+          "kind": "sequence",
+          "node": "git-delivery"
+        },
+        {
+          "kind": "optional",
+          "node": "docs-publication",
+          "condition": "результат принят и tests уже в main"
+        },
+        {
+          "kind": "gate",
+          "node": "artifact-cleanup",
+          "condition": "постоянные результаты переданы владельцам"
+        },
+        {
+          "kind": "gate",
+          "node": "agent-layer-gate",
+          "condition": "управляющий слой изменён"
+        }
+      ],
+      "transitions": [
+        {
+          "from": "product-verdict",
+          "to": "approval-gate",
+          "type": "required",
+          "evidence": {
+            "path": "agents/slider-ai-qa/references/slider-qa-task-state.md",
+            "locator": "`approvals` хранит исходное решение пользователя, не выводится из PASS"
+          }
+        },
+        {
+          "from": "approval-gate",
+          "to": "completion-validator",
+          "type": "required",
+          "evidence": {
+            "path": "agents/slider-ai-qa/skills/qa-task-completion-validator/SKILL.md",
+            "locator": "# QA Task Completion Validator"
+          }
+        },
+        {
+          "from": "completion-validator",
+          "to": "git-delivery",
+          "type": "required",
+          "evidence": {
+            "path": "AGENTS.md",
+            "locator": "После явной приёмки задачи закройте её task-ветку"
+          }
+        },
+        {
+          "from": "git-delivery",
+          "to": "docs-publication",
+          "type": "conditional",
+          "evidence": {
+            "path": "AGENTS.md",
+            "locator": "после приёмки и доставки автотестов в `slider-autotests/main`"
+          }
+        },
+        {
+          "from": "docs-publication",
+          "to": "artifact-cleanup",
+          "type": "conditional",
+          "evidence": {
+            "path": "docs/codexcli-artifact-lifecycle-policy.md",
+            "locator": "## Правило завершения задачи"
+          }
+        },
+        {
+          "from": "artifact-cleanup",
+          "to": "agent-layer-gate",
+          "type": "required",
+          "evidence": {
+            "path": "scripts/check-agent-layer.sh",
+            "locator": "AGENT LAYER SMOKE: PASS"
+          }
+        }
+      ],
+      "outcome": "Раздельные acceptance, Git delivery, публикация QA-базы и cleanup"
+    },
+    {
+      "id": "process-improvement",
+      "label": "Ретроспектива инструментария",
+      "stages": [
+        {
+          "kind": "sequence",
+          "node": "product-verdict"
+        },
+        {
+          "kind": "sequence",
+          "node": "skill-review"
+        },
+        {
+          "kind": "gate",
+          "node": "knowledge-promotion",
+          "condition": "reusable lesson классифицирован"
+        },
+        {
+          "kind": "gate",
+          "node": "artifact-cleanup",
+          "condition": "observation перенесён или отклонён"
+        },
+        {
+          "kind": "gate",
+          "node": "agent-layer-gate",
+          "condition": "принятая правка внесена"
+        }
+      ],
+      "transitions": [
+        {
+          "from": "product-verdict",
+          "to": "skill-review",
+          "type": "required",
+          "evidence": {
+            "path": "agents/slider-ai-qa/skills/slider-qa-loop/SKILL.md",
+            "locator": "`artifact_cleanup` и `skill_review_observation` либо явный `SKIP(reason)`"
+          }
+        },
+        {
+          "from": "skill-review",
+          "to": "knowledge-promotion",
+          "type": "required",
+          "evidence": {
+            "path": "agents/slider-ai-qa/skills/skill-review-loop/SKILL.md",
+            "locator": "Итог review отразить в `knowledge_review` task state"
+          }
+        },
+        {
+          "from": "knowledge-promotion",
+          "to": "artifact-cleanup",
+          "type": "required",
+          "evidence": {
+            "path": "agents/slider-ai-qa/references/knowledge-promotion-contract.md",
+            "locator": "proposal удаляется через artifact_cleanup после переноса решения"
+          }
+        },
+        {
+          "from": "artifact-cleanup",
+          "to": "agent-layer-gate",
+          "type": "required",
+          "evidence": {
+            "path": "scripts/check-agent-layer.sh",
+            "locator": "AGENT LAYER SMOKE: PASS"
+          }
+        }
+      ],
+      "outcome": "Проверенная точечная правка или открытое observation"
+    }
+  ]
+}

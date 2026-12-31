@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "knowledge_id": "K-JAIN-API-DATA-INDEPENDENCE",
+  "title_ru": "Делать API-тесты независимыми от порядка и общих данных",
+  "statement_ru": "Каждый mutation получает явный setup, owned данные и bounded teardown без зависимости от результата предыдущего теста.",
+  "source_refs": [
+    {
+      "source_id": "SRC-JAIN-API-2022",
+      "locator": "локальный PDF, страницы PDF 151–153, раздел о test data management"
+    }
+  ],
+  "risk_tags": [
+    "retry-conflict"
+  ],
+  "technique_ids": [
+    "scenario-testing"
+  ],
+  "coverage_criteria": [
+    "async-convergence-recovery"
+  ],
+  "applicability": [
+    "Тесты изменяют общие API-ресурсы или запускаются повторно."
+  ],
+  "rejection_conditions": [
+    "Endpoint read-only и вход полностью задан запросом."
+  ],
+  "limitations": [
+    "Изоляция данных не устраняет внешнюю нестабильность сервиса."
+  ],
+  "conflict_ids": [],
+  "freshness": {
+    "status": "current",
+    "normative": true,
+    "reviewed_at": "2026-07-30"
+  },
+  "copyright": {
+    "form": "own-paraphrase",
+    "verbatim_quote": false
+  },
+  "slider_example_ids": [
+    "EX-RETRY-OFFLINE-MEDIA"
+  ]
+}

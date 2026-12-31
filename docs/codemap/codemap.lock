@@ -1,0 +1,60 @@
+{
+  "current_commit": "5545c18e1e251f258f8c06d92c2cdd9a1f35cde5",
+  "working_tree_dirty": true,
+  "generated_at": "2026-12-24T23:50:32Z",
+  "scanned_scope": [
+    "AGENTS.md",
+    ".agents/",
+    "agents/",
+    "configs/",
+    "docs/",
+    "scripts/",
+    "qa-agent-methodology/",
+    ".opencode/",
+    "tools/agent-telemetry-dashboard/"
+  ],
+  "excluded_directories": [
+    ".git",
+    ".venv",
+    ".tmp-xlsx-links",
+    "node_modules",
+    "vendor",
+    "build",
+    "dist",
+    "cache",
+    ".cache",
+    ".reports",
+    "docs/codemap"
+  ],
+  "fingerprint_algorithm": "sha256(path UTF-8 + NUL + current file bytes + NUL), files sorted lexicographically",
+  "module_fingerprints": {
+    ".agents": "0b11dd3d982ac62d38abbe0063c76c46be0faef38da16421957cb8f6aceb11d9",
+    ".codex": "86fd0c253ff9783744bff9e7f8aa369e91e39972332cd8a777f3dbe217a875ac",
+    ".githooks": "653db169a981045d81c7eebce053226ce654579bdec6d4e6cf52c056a46cbd75",
+    ".opencode": "bce54979e836e7ddb54e0480aaf821447c39d1548b93e73fcef6bd7562cd62db",
+    ".vscode": "42f014b6480ffc2be08852506f7e35057df539b1a50e70f3d964801cb9ad3d3d",
+    "agents": "5d78cea8ea6ba0d213935b1fa25b3654628b1777f9354f2e9fc776f30097c93d",
+    "configs": "dcab15c67abb427d69a5126e99265e66c11a90e351c4953f345627cb1a2e4c8b",
+    "docs": "35c5f9c0806c0655d91488f54a6dd334586bd374be764f77e39b05533c5730b1",
+    "qa-agent-methodology": "a64559e9980a786708c27a8b0eed3c386968a1c28c2cd11717308ca4b11aec32",
+    "root": "5a32cf16da078a59f7bcb1c7413ad9c5f4771f1f076e2a2461238bdc58fe630d",
+    "scripts": "984e072d0d691f05b10a0ff56519c50ad6fdb3c0cf15af224fc6860147fb6d48",
+    "tools": "2dc8a5a0d0076ce6a4267893ab24e7d63bad26ad8c9709ca64af4c5c3351447f"
+  },
+  "generated_from_commit": "5545c18e1e251f258f8c06d92c2cdd9a1f35cde5",
+  "included_untracked_authored_paths": [],
+  "dirty_authored_paths": [
+    "AGENTS.md",
+    "docs/agent-commands.md",
+    "docs/agent-flow-codemap/agent-docgraph.html",
+    "docs/agent-flow-codemap/agent-docgraph.json",
+    "docs/agent-flow-codemap/agent-docgraph.lock",
+    "docs/agent-flow-codemap/agent-flow-codemap.html",
+    "docs/agent-flow-codemap/agent-flow-codemap.json",
+    "docs/agent-flow-codemap/agent-flow-codemap.lock",
+    "scripts/run-slider-qa-task-tests.mjs",
+    "scripts/tests/test-run-slider-qa-task-tests.mjs"
+  ],
+  "included_path_count": 929,
+  "repository_fingerprint": "f77bcccacd935bc263540c084c09b1ec35458e77c78da2ee16c5669e1c491fe3"
+}

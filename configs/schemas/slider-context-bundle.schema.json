@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://slider-ai.local/schemas/slider-context-bundle.schema.json",
+  "title": "Slider context bundle manifest",
+  "description": "Единый переносимый контракт контекстного bundle Slider AI. Описывает manifest.json, который собирает scripts/context_fetch.py и потребляют любые клиенты (Codex, OpenCode, Claude Code). Не содержит значений секретов.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["schema_version", "task_id", "generated_at", "sources"],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "task_id": {
+      "oneOf": [
+        { "type": "integer" },
+        { "type": "string", "pattern": "^[0-9]+$" }
+      ],
+      "description": "Bitrix ID задачи (число либо строка цифр — producer context_fetch пишет строку)."
+    },
+    "task_url": {
+      "type": ["string", "null"],
+      "description": "Канонический URL задачи (group-16 view)."
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "sources": {
+      "type": "array",
+      "description": "Все источники контекста, включая частично недоступные (typed_gap).",
+      "items": { "$ref": "#/$defs/source" }
+    },
+    "changed_sources": {
+      "type": "array",
+      "description": "id источников, чьи sha256 изменились с прошлого запуска.",
+      "items": { "type": "string" }
+    },
+    "gaps": {
+      "type": "array",
+      "description": "Плоский список '<id>:<typed_gap>' для быстрого контроля полноты.",
+      "items": { "type": "string" }
+    },
+    "coverage": {
+      "type": "object",
+      "description": "Подтверждённый охват. Отсутствующие поля означают UNKNOWN, а не полноту.",
+      "properties": {
+        "discovery": { "enum": ["COMPLETE", "INCOMPLETE", "UNKNOWN"] },
+        "attachments": { "enum": ["READ", "NOT_READ", "EVIDENCED_EMPTY", "UNKNOWN"] },
+        "designs": { "enum": ["READ", "PARTIAL", "UNKNOWN"] }
+      }
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["id", "kind", "status", "channel", "retrieved_at"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Стабильный идентификатор: 'bitrix:card', 'chat:chatNNN', 'bitrix:file:<id>', 'wiki:<slug>', 'figma:<file_key>:<node_id>'."
+        },
+        "kind": {
+          "type": "string",
+          "description": "Категория источника.",
+          "examples": [
+            "BITRIX_CARD",
+            "BITRIX_CHAT",
+            "BITRIX_ATTACHMENT",
+            "YANDEX_WIKI_REQUIREMENT",
+            "FIGMA_DESIGN"
+          ]
+        },
+        "url": { "type": ["string", "null"] },
+        "status": {
+          "type": "string",
+          "description": "Честный статус чтения; 'пусто' отличимо от 'не прочитано'.",
+          "examples": [
+            "RESOLVED",
+            "MESSAGES_READ",
+            "EVIDENCED_EMPTY",
+            "NOT_READ",
+            "FILES_READ",
+            "READ_EMPTY",
+            "INCOMPLETE_CONTEXT",
+            "AUTH",
+            "CONNECTIVITY"
+          ]
+        },
+        "channel": {
+          "type": "string",
+          "description": "Фактически использованный канал доставки.",
+          "examples": [
+            "bitrix-rest",
+            "bitrix-rest-embedded",
+            "bitrix-iab",
+            "figma-rest",
+            "figma-browser",
+            "yandex-wiki-public-api-v1",
+            "yandex-wiki-browser-readonly"
+          ]
+        },
+        "sha256": {
+          "type": ["string", "null"],
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "path": {
+          "type": ["string", "null"],
+          "description": "Путь к артефакту внутри ignored bundle."
+        },
+        "retrieved_at": {
+          "type": ["string", "null"],
+          "format": "date-time",
+          "description": "Время получения содержимого; null, если происхождение времени неизвестно. Чтение кэша не обновляет его."
+        },
+        "last_successful_check": {
+          "type": ["string", "null"],
+          "format": "date-time",
+          "description": "Время успешной проверки источника. Не выводится из generated_at/retrieved_at; кэш сохраняет прежнее значение."
+        },
+        "typed_gap": {
+          "type": ["string", "null"],
+          "description": "Типизированная причина неполноты источника."
+        }
+      }
+    }
+  }
+}
